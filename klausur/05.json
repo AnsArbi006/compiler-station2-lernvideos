@@ -1,0 +1,498 @@
+{
+  "title": "ANTLR verstehen: Von der Grammatik zum eigenen AST",
+  "subtitle": "Mini.g4, Java-Visitor und vier Aufgaben mit begründeten Lösungen",
+  "source": [
+    "lecture/03-lexpr/03-antlr-grammar.md",
+    "lecture/03-lexpr/04-antlr-visitor.md",
+    "homework/sheet04-lexpr.md"
+  ],
+  "scenes": [
+    {
+      "title": "Warum ergibt ein richtiger Baum null?",
+      "kind": "explain",
+      "tag": "Fehlersuche",
+      "voice": "Ein Test liest die Eingabe Klammer auf, zwölf plus drei, Klammer zu. Der Parser meldet keinen Fehler. Trotzdem bekommt der Interpreter null. Wir verfolgen genau diese Eingabe durch den Compiler. Am Ende kannst du zeigen, welche Zeile im Visitor das Ergebnis rettet. Dabei beantwortest du drei verschiedene Fragen. Welche Zeichen gehören zusammen? Welche Regeln hat der Parser angewendet? Und welchen Baum brauchen wir für die Rechnung?",
+      "steps": [
+        {
+          "line": "(12 + 3)",
+          "note": "Eine vollständige Eingabe"
+        },
+        {
+          "line": "Parse-Tree vorhanden",
+          "note": "Der Parser konnte die Eingabe lesen"
+        },
+        {
+          "line": "AST = null",
+          "note": "An welcher Übergabe geht das Ergebnis verloren?"
+        }
+      ],
+      "start": 0,
+      "marks": [
+        0.0,
+        9.456,
+        18.912
+      ],
+      "voiceEnd": 28.368,
+      "end": 28.85
+    },
+    {
+      "title": "Eine ausführbare Grammatik, Teil eins",
+      "kind": "explain",
+      "tag": "Mini.g4",
+      "voice": "Wir bauen dafür einen kleinen Ausschnitt von C-Expr, den du vollständig überblicken kannst. Die Datei heißt Mini Punkt g vier. Der Name hinter grammar stimmt mit dem Dateinamen überein. Start verlangt zuerst einen Ausdruck, dann das Ende. In expr steht zuerst eine Basis. Danach dürfen beliebig viele weitere Basen folgen, jeweils mit einem Plus davor. Das Plus in Anführungszeichen ist ein Zeichen der Eingabe. Das Sternchen dahinter beschreibt eine Wiederholung in der Grammatik.",
+      "steps": [
+        {
+          "line": "grammar Mini;",
+          "note": "Grammatikname bestimmt den Klassennamen"
+        },
+        {
+          "line": "start : expr EOF ;",
+          "note": "Ganze Eingabe prüfen"
+        },
+        {
+          "line": "expr : atom ('+' atom)* ;",
+          "note": "Nach dem ersten atom folgen null oder mehr Plus-Paare"
+        }
+      ],
+      "start": 28.85,
+      "marks": [
+        0.0,
+        9.927999999999999,
+        19.855999999999998
+      ],
+      "voiceEnd": 58.634,
+      "end": 59.1
+    },
+    {
+      "title": "Eine ausführbare Grammatik, Teil zwei",
+      "kind": "explain",
+      "tag": "Mini.g4",
+      "voice": "Für atom gibt es genau zwei Möglichkeiten. Wir lesen eine Zahl oder einen vollständigen Ausdruck in Klammern. Das Rautezeichen benennt jede Alternative. Später liefert uns ANTLR für eine Zahl eine andere Besuchsmethode als für eine Klammer. Der großgeschriebene Name INT ist eine Lexerregel. Das Plus hinter der Ziffernklasse fordert mindestens eine Ziffer. Leerzeichen, Tabs und Zeilenumbrüche erkennt der Lexer ebenfalls. Skip überspringt diesen gesamten Treffer.",
+      "steps": [
+        {
+          "line": "atom : INT #num",
+          "note": "Label für den Zahlenfall"
+        },
+        {
+          "line": "     | '(' expr ')' #group ;",
+          "note": "Label für die Klammer"
+        },
+        {
+          "line": "INT : [0-9]+ ;",
+          "note": "Eine oder mehr Ziffern"
+        },
+        {
+          "line": "WS : [ \\t\\r\\n]+ -> skip ;",
+          "note": "Leerraum verbrauchen und überspringen"
+        }
+      ],
+      "start": 59.1,
+      "marks": [
+        0.0,
+        7.133999999999999,
+        14.267999999999997,
+        21.401999999999994
+      ],
+      "voiceEnd": 87.636,
+      "end": 88.1
+    },
+    {
+      "title": "Aufgabe 1 · Liefere die vier Tokens",
+      "kind": "task",
+      "tag": "Selber verfolgen",
+      "voice": "Dein Lexer bekommt die Zeichenfolge zwölf, zwei Leerzeichen, Plus, ein Leerzeichen und drei. Schreibe für jeden sichtbaren Bestandteil seinen Tokentyp und sein Lexem auf. Lexem heißt der tatsächlich gelesene Text. Zähle das Eingabeende als letztes Token mit. Begründe ausdrücklich, weshalb die ersten beiden Zeichen als Einheit weitergegeben werden, und was am Leerraum passiert. Pausiere kurz und notiere deine vier Einträge.",
+      "steps": [
+        {
+          "line": "12  + 3",
+          "note": "Eingabetext"
+        },
+        {
+          "line": "INT : [0-9]+ ;",
+          "note": "Was passt an Position null?"
+        },
+        {
+          "line": "WS → skip",
+          "note": "Welche Treffer erreichen den Parser?"
+        }
+      ],
+      "start": 88.1,
+      "marks": [
+        0.0,
+        8.728,
+        17.456
+      ],
+      "voiceEnd": 114.28399999999999,
+      "end": 120.3
+    },
+    {
+      "title": "Auflösung · Wer darf wie weit lesen?",
+      "kind": "solve",
+      "tag": "Tokenstrom",
+      "voice": "Am Anfang sieht der Lexer die Eins. Die INT-Regel kann die Eins alleine und auch die beiden Zeichen zwölf zusammen erkennen. Er nimmt den längsten Treffer. Deshalb steckt die ganze Zeichenfolge zwölf in einem Token. Danach verbraucht die Leerraumregel die beiden Leerzeichen. Skip sorgt dafür, dass der Parser davon kein Token erhält. Das Plus hat durch sein Literal in der Parserregel ein implizites Token. Hinter der Drei folgt das Eingabeende.",
+      "steps": [
+        {
+          "line": "INT('12')",
+          "note": "Die längste passende Ziffernfolge"
+        },
+        {
+          "line": "'+'  ·  INT('3')",
+          "note": "Zwei sichtbare Tokens nach dem Leerraum"
+        },
+        {
+          "line": "EOF",
+          "note": "Hier endet der Tokenstrom"
+        }
+      ],
+      "start": 120.3,
+      "marks": [
+        0.0,
+        9.055999999999997,
+        18.111999999999995
+      ],
+      "voiceEnd": 147.468,
+      "end": 147.95
+    },
+    {
+      "title": "Vom String zum Parse-Tree",
+      "kind": "explain",
+      "tag": "Java · Startpunkt",
+      "voice": "Mit generiertem Lexer, Parser und Visitor führen diese Java-Zeilen die Grammatik aus. Aus dem String erzeugen wir einen Zeichenstrom. Der Lexer liest ihn und liefert Tokens, der Parser erhält einen Tokenstrom. Der Aufruf start prüft die benannte Startregel und liefert ihren Kontext als Wurzel des Parse-Trees. In einer echten Anwendung prüfen wir die Fehler beider Komponenten, bevor wir den Baum weiterverwenden. Bei der Fehlererholung kann ANTLR einen Baum trotz Fehlermeldung liefern.",
+      "steps": [
+        {
+          "line": "var input = CharStreams.fromString(text);",
+          "note": "text ist die Eingabe"
+        },
+        {
+          "line": "var lexer = new MiniLexer(input);",
+          "note": "Zeichen lesen"
+        },
+        {
+          "line": "var tokens = new CommonTokenStream(lexer);",
+          "note": "Tokens für den Parser"
+        },
+        {
+          "line": "var tree = new MiniParser(tokens).start();",
+          "note": "Wurzel vom Typ StartContext"
+        }
+      ],
+      "start": 147.95,
+      "marks": [
+        0.0,
+        7.079999999999998,
+        14.159999999999997,
+        21.239999999999995
+      ],
+      "voiceEnd": 176.26999999999998,
+      "end": 176.75
+    },
+    {
+      "title": "Zwei Bäume für dieselbe Eingabe",
+      "kind": "explain",
+      "tag": "Parse-Tree und AST",
+      "voice": "Im Parse-Tree kannst du die angewendeten Regeln wiederfinden. Unter start liegen der Ausdruck und das Ende. In der Klammeralternative liegen links eine Klammer, innen ein Ausdruck und rechts eine Klammer. Die Addition ist im Inneren verschachtelt. Für den Interpreter genügt ein Additionsknoten mit zwei Zahlenkindern. Der AST-Builder übersetzt die konkrete Grammatikstruktur in diesen eigenen Ausdrucksbaum. Der Interpreter bekommt ihn danach zum Auswerten.",
+      "steps": [
+        {
+          "line": "start → expr EOF",
+          "note": "Startkontext bewahrt das Eingabeende"
+        },
+        {
+          "line": "group → '(' expr ')'",
+          "note": "Klammerkontext bewahrt Satzzeichen"
+        },
+        {
+          "line": "AddExpr(12, 3)",
+          "note": "Kurzschreibweise für zwei IntLiteral-Kinder"
+        }
+      ],
+      "start": 176.75,
+      "marks": [
+        0.0,
+        9.064000000000002,
+        18.128000000000004
+      ],
+      "voiceEnd": 203.942,
+      "end": 204.4
+    },
+    {
+      "title": "Was liefert eine Besuchsmethode?",
+      "kind": "explain",
+      "tag": "Java · Builder",
+      "voice": "Unser kleiner Builder erbt von Mini Base Visitor mit dem Typparameter Expr. Damit muss jede überschriebene Besuchsmethode einen Ausdrucksknoten liefern. Das Kontextobjekt beschreibt die erkannte Regelalternative. In der Zahlenalternative liefert der Aufruf INT das Terminal. getText liefert etwa die Zeichenfolge zwölf. parseInt wandelt sie in eine ganze Zahl um. Schließlich verpacken wir diese in einen IntLiteral-Knoten. In der erweiterbaren Kurshierarchie wird auch Object verwendet, dann überprüft ein Helfer eingehende Ergebnisse auf Expr.",
+      "steps": [
+        {
+          "line": "class Builder extends MiniBaseVisitor<Expr>",
+          "note": "Expr ist der Rückgabetyp; Klassenausschnitt"
+        },
+        {
+          "line": "public Expr visitNum(MiniParser.NumContext ctx) {",
+          "note": "num stammt vom Label #num"
+        },
+        {
+          "line": "  String text = ctx.INT().getText();",
+          "note": "Beispielwert: \"12\""
+        },
+        {
+          "line": "  return new IntLiteral(Integer.parseInt(text)); }",
+          "note": "Hier entsteht das Blatt"
+        }
+      ],
+      "start": 204.4,
+      "marks": [
+        0.0,
+        8.219999999999999,
+        16.439999999999998,
+        24.659999999999997
+      ],
+      "voiceEnd": 237.28,
+      "end": 237.75
+    },
+    {
+      "title": "Aufgabe 2 · Baue eine Pluskette",
+      "kind": "task",
+      "tag": "Visitor entwerfen",
+      "voice": "Du schreibst visitExpr. Die Grammatik hat ein atom und danach beliebig viele Plus-atom-Paare. Bei zwei plus drei plus vier enthält der Kontext drei atom-Kinder. Jedes dieser Kinder kann auch eine Klammer sein. Deshalb muss seine Besuchsmethode zuerst seinen eigenen AST bauen. Welche Variable speichert den wachsenden Baum? Bei welchem Index sollte die Schleife beginnen? Und was muss bei einer einzelnen Zahl zurückkommen?",
+      "steps": [
+        {
+          "line": "expr : atom ('+' atom)* ;",
+          "note": "Auch eine einzelne Zahl ist erlaubt"
+        },
+        {
+          "line": "ctx.atom(0), ctx.atom(1), ctx.atom(2)",
+          "note": "Geordnete Liste der Operanden"
+        },
+        {
+          "line": "2 + 3 + 4",
+          "note": "Zeichne den Baum nach jedem Plus"
+        }
+      ],
+      "start": 237.75,
+      "marks": [
+        0.0,
+        8.895999999999995,
+        17.79199999999999
+      ],
+      "voiceEnd": 264.438,
+      "end": 270.45
+    },
+    {
+      "title": "Auflösung · Der bisherige Baum bleibt links",
+      "kind": "solve",
+      "tag": "Java · Rumpf von visitExpr",
+      "voice": "Zuerst besuchen wir das Kind mit Index null. Das ist unsere Anfangslösung, selbst wenn kein Plus folgt. Die Schleife beginnt bei eins. Bei jedem Durchlauf erzeugt der Besuch des neuen Kindes genau den nächsten Operanden. Links übergeben wir den bisherigen Teilbaum, rechts den neuen. Bereits nach dem ersten Schritt steht dort die Addition von zwei und drei. Beim zweiten Schritt hängt dieser ganze Knoten links an der nächsten Addition. Dadurch bleiben alle drei Zahlen erhalten.",
+      "steps": [
+        {
+          "line": "Expr acc = visit(ctx.atom(0));",
+          "note": "acc enthält das erste Blatt oder den ersten Teilbaum"
+        },
+        {
+          "line": "for (int i = 1; i < ctx.atom().size(); i++) {",
+          "note": "Nur die weiteren Operanden besuchen"
+        },
+        {
+          "line": "  acc = new AddExpr(acc, visit(ctx.atom(i))); }",
+          "note": "Alt links, neu rechts"
+        },
+        {
+          "line": "return acc;",
+          "note": "Ein einzelnes atom durchläuft die Schleife nullmal"
+        }
+      ],
+      "start": 270.45,
+      "marks": [
+        0.0,
+        7.182000000000002,
+        14.364000000000004,
+        21.546000000000006
+      ],
+      "voiceEnd": 299.178,
+      "end": 299.65
+    },
+    {
+      "title": "Aufgabe 3 · Wer liefert null?",
+      "kind": "task",
+      "tag": "Rückgabe verfolgen",
+      "voice": "Zurück zum Anfangsfehler. visitNum und visitExpr arbeiten bereits richtig. Der Builder hat für die Klammeralternative und die Startregel bisher die geerbte Standardmethode. Sie besucht alle Kinder und übernimmt nach jedem Besuch dessen Ergebnis. Ein gewöhnliches Terminal liefert dabei standardmäßig null. Verfolge beide Regeln von links nach rechts. Welches Kind wird jeweils zuletzt besucht? An welchen beiden Stellen muss der Code den inneren Ausdruck gezielt zurückgeben?",
+      "steps": [
+        {
+          "line": "group → '(' expr ')'",
+          "note": "Welche Rückgabe kommt nach expr?"
+        },
+        {
+          "line": "start → expr EOF",
+          "note": "Welches Kind kommt nach dem fertigen AST?"
+        },
+        {
+          "line": "visitChildren(ctx)",
+          "note": "Standard: Letztes Kindergebnis bleibt übrig"
+        }
+      ],
+      "start": 299.65,
+      "marks": [
+        0.0,
+        9.640000000000006,
+        19.280000000000012
+      ],
+      "voiceEnd": 328.57,
+      "end": 334.6
+    },
+    {
+      "title": "Auflösung · Zwei gezielte Rückgaben",
+      "kind": "solve",
+      "tag": "Java · Klammer und Start",
+      "voice": "Beim Besuch der Klammer bekommt der Builder vom inneren Ausdruck zunächst einen echten Additionsknoten. Anschließend besucht die Standardmethode die schließende Klammer. Ihr Nullwert überschreibt das nützliche Ergebnis. Bei start passiert dasselbe mit EOF. Schreibe in beide Methoden die Rückgabe des besuchten Ausdrucks. EOF bleibt in der Grammatik, damit nach einer gültigen Rechnung kein zusätzliches Token durchrutscht. Der Visitor entscheidet nur, welchen Teil er für den AST übernimmt.",
+      "steps": [
+        {
+          "line": "public Expr visitGroup(MiniParser.GroupContext ctx) {",
+          "note": "Die Klammern haben die Gruppierung festgelegt"
+        },
+        {
+          "line": "  return visit(ctx.expr()); }",
+          "note": "Der Baum für den Inhalt reicht aus"
+        },
+        {
+          "line": "public Expr visitStart(MiniParser.StartContext ctx) {",
+          "note": "EOF bleibt Teil der Syntaxprüfung"
+        },
+        {
+          "line": "  return visit(ctx.expr()); }",
+          "note": "Der Interpreter erhält den AST"
+        }
+      ],
+      "start": 334.6,
+      "marks": [
+        0.0,
+        7.109999999999999,
+        14.219999999999999,
+        21.33
+      ],
+      "voiceEnd": 363.04,
+      "end": 363.5
+    },
+    {
+      "title": "Aufgabe 4 · Warum scheitert die Null?",
+      "kind": "task",
+      "tag": "Blatt 4 · Variante",
+      "voice": "Jetzt ein Fehler aus der Aufgabenart von Blatt vier. In einer kombinierten Grammatik darf eine Zuweisung an einen Funktionsaufruf auf die wörtliche Null enden. Als eigenständige Eingabe erlaubt eine andere Alternative ein NUM-Token. Die NUM-Regel akzeptiert eine oder mehrere Ziffern. Vergleiche die Eingaben null, null eins und a Klammer auf Klammer zu gleich null. Entscheide für jede Eingabe zuerst den Tokentyp der Ziffern, erst danach die Gültigkeit.",
+      "steps": [
+        {
+          "line": "foo : (ID '(' ')' '=' '0' | ID | NUM) EOF ;",
+          "note": "Ausschnitt einer kombinierten Grammatik"
+        },
+        {
+          "line": "NUM : [0-9]+ ;",
+          "note": "Auch null passt zur NUM-Regel"
+        },
+        {
+          "line": "0   ·   01   ·   a()=0",
+          "note": "Welche Parseralternative passt tatsächlich?"
+        }
+      ],
+      "start": 363.5,
+      "marks": [
+        0.0,
+        9.040000000000001,
+        18.080000000000002
+      ],
+      "voiceEnd": 390.62,
+      "end": 396.65
+    },
+    {
+      "title": "Auflösung · Erst Länge, dann Priorität",
+      "kind": "solve",
+      "tag": "Lexerdiagnose",
+      "voice": "Bei null passen das implizite Literal und die NUM-Regel genau ein Zeichen weit. In einer kombinierten ANTLR-Grammatik gewinnt bei diesem Gleichstand das implizite Literal. Deshalb hat die alleinstehende Null den falschen Tokentyp für die Alternative NUM. Bei null eins kann NUM beide Zeichen verbrauchen. Dieser längere Treffer gewinnt sofort. Bei der vollständigen Zuweisung verlangt die erste Alternative an genau dieser Stelle das Literal. Eine auf dem Bildschirm gleich aussehende Null kann also an einer Parserregel scheitern, obwohl ein Lexer sie problemlos erkannt hat.",
+      "steps": [
+        {
+          "line": "0 → Literal '0' → Fehler bei foo",
+          "note": "Standalone verlangt ID oder NUM"
+        },
+        {
+          "line": "01 → NUM('01') → gültig",
+          "note": "Länge zwei schlägt Länge eins"
+        },
+        {
+          "line": "a()=0 → … '=' '0' EOF → gültig",
+          "note": "Das Sondertoken passt hier genau"
+        }
+      ],
+      "start": 396.65,
+      "marks": [
+        0.0,
+        10.823999999999993,
+        21.647999999999985
+      ],
+      "voiceEnd": 429.12199999999996,
+      "end": 429.6
+    },
+    {
+      "title": "Der letzte Besuch zählt",
+      "tag": "Den Ausdruck über EOF retten",
+      "kind": "explain",
+      "lab": 5,
+      "voice": "Die Startregel erwartet erst einen Ausdruck und dann das Eingabeende. So fällt eine zusätzliche Zahl nach einer sonst gültigen Rechnung auf. Der Parsebaum hat entsprechend zwei Kinder unter der Startregel. Der Visitor besucht den Ausdruck. Seine Methode hat einen eigenen Additionsknoten mit zwei Zahlenkindern gebaut. Dieser Rückgabewert ist genau das, was der Interpreter später benötigt. Beim normalen Weiterbesuchen folgt noch das Terminal für das Eingabeende. Im Standardvisitor von ANTLR für Java ist dessen Ergebnis null. Bei der Standardaggregation gewinnt das letzte Kindergebnis. Der zuvor gebaute Knoten geht als Rückgabewert verloren. Wir überschreiben die Methode der Startregel und besuchen ausdrücklich den Ausdruck. Die Prüfung auf vollständige Eingabe bleibt Aufgabe des Parsers. Der Visitor entscheidet lediglich, welches Kind den Wert für unseren Baum liefert.",
+      "segments": [
+        "Die Startregel erwartet erst einen Ausdruck und dann das Eingabeende. So fällt eine zusätzliche Zahl nach einer sonst gültigen Rechnung auf. Der Parsebaum hat entsprechend zwei Kinder unter der Startregel.",
+        "Der Visitor besucht den Ausdruck. Seine Methode hat einen eigenen Additionsknoten mit zwei Zahlenkindern gebaut. Dieser Rückgabewert ist genau das, was der Interpreter später benötigt.",
+        "Beim normalen Weiterbesuchen folgt noch das Terminal für das Eingabeende. Im Standardvisitor von ANTLR für Java ist dessen Ergebnis null. Bei der Standardaggregation gewinnt das letzte Kindergebnis. Der zuvor gebaute Knoten geht als Rückgabewert verloren.",
+        "Wir überschreiben die Methode der Startregel und besuchen ausdrücklich den Ausdruck. Die Prüfung auf vollständige Eingabe bleibt Aufgabe des Parsers. Der Visitor entscheidet lediglich, welches Kind den Wert für unseren Baum liefert."
+      ],
+      "steps": [
+        {
+          "line": "start : expr EOF ;",
+          "note": "Vollständige Eingabe verlangen"
+        },
+        {
+          "line": "visit(expr) → Add(2, 3)",
+          "note": "Erstes Kind liefert den gewünschten AST."
+        },
+        {
+          "line": "visit(EOF) → null",
+          "note": "Standardverhalten kann das Ergebnis verlieren."
+        },
+        {
+          "line": "return visit(ctx.expr());",
+          "note": "visitStart gibt den Ausdruck gezielt zurück."
+        }
+      ],
+      "start": 429.6,
+      "marks": [
+        0.0,
+        11.975999999999999,
+        23.423999999999978,
+        39.168000000000006
+      ],
+      "voiceEnd": 482.088,
+      "end": 482.55
+    },
+    {
+      "title": "Was du bei ANTLR begründen kannst",
+      "kind": "memory",
+      "tag": "Merksätze",
+      "voice": "Wenn eine ANTLR-Aufgabe unübersichtlich wirkt, schreibe ein konkretes Beispiel neben die Grammatik. Beim Lexer entscheidest du, wie weit jede passende Regel liest. Beim Parser zeigst du die gewählte Alternative und das Eingabeende. Erst dann erklärst du, welche Kindbesuche einen eigenen AST-Knoten ergeben. Lässt eine Besuchsmethode einen Wert verschwinden, prüfst du den Rückgabewert ihres letzten Kindes. Diese Schritte geben dir auch Teilantworten, wenn dir ein Methodenname gerade fehlt.",
+      "steps": [
+        {
+          "line": "Lexer: erst Länge, dann Priorität.",
+          "note": "Teste Grenzfälle wie 0 und 01"
+        },
+        {
+          "line": "Parser: Regel und Eingabeende zeigen.",
+          "note": "Parse-Tree dokumentiert die Struktur"
+        },
+        {
+          "line": "Visitor: Kinder besuchen, Baum zurückgeben.",
+          "note": "Bei Klammer und Start das expr-Kind wählen"
+        }
+      ],
+      "start": 482.55,
+      "marks": [
+        0.0,
+        9.455999999999998,
+        18.911999999999995
+      ],
+      "voiceEnd": 510.918,
+      "end": 511.4
+    }
+  ],
+  "duration": 511.4,
+  "number": 5
+}

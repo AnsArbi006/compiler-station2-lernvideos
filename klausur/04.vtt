@@ -1,0 +1,409 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.450
+Du bekommst die Eingabe eins plus zwei mal drei.
+
+00:00:02.450 --> 00:00:05.796
+Der Lexer liefert in beiden Fällen dieselben fünf Tokens.
+
+00:00:05.796 --> 00:00:09.923
+Mit Mal an der Wurzel würdest du zuerst eins plus zwei auswerten und
+
+00:00:09.923 --> 00:00:13.164
+danach mit drei multiplizieren. Das ergibt neun.
+
+00:00:13.164 --> 00:00:16.228
+Mit Plus an der Wurzel ergibt die Rechnung sieben.
+
+00:00:16.228 --> 00:00:20.232
+Beides passt zu einer flachen Grammatik, die links und rechts von
+
+00:00:20.232 --> 00:00:22.821
+jedem Operator wieder einen beliebigen Ausdruck zulässt.
+
+00:00:22.821 --> 00:00:26.427
+Unser C-Expr-Parser soll genau den zweiten Baum bauen.
+
+00:00:26.427 --> 00:00:29.469
+Dafür schreiben wir die Rangfolge in die Grammatik.
+
+00:00:30.700 --> 00:00:33.051
+Oben steht expr für einen ganzen Ausdruck.
+
+00:00:33.051 --> 00:00:36.176
+Ein Ausdruck beginnt mit einem vollständigen term.
+
+00:00:36.176 --> 00:00:40.280
+Danach dürfen Plus oder Minus sowie jeweils ein weiterer term folgen.
+
+00:00:40.280 --> 00:00:44.339
+Das Sternchen außerhalb der Gruppe bedeutet null oder mehr Wiederholungen.
+
+00:00:44.339 --> 00:00:48.819
+Auf der term-Stufe gilt dasselbe Muster für Multiplikation und Division.
+
+00:00:48.819 --> 00:00:53.521
+Die Bausteine eines Terms heißen atom. Ein Atom nimmt eine Zahl,
+
+00:00:53.521 --> 00:00:57.027
+ein Vorzeichen vor einem Atom oder einen ganzen Ausdruck in Klammern
+
+00:00:57.027 --> 00:01:01.253
+auf. So kann selbst eine einzelne Zahl alle drei Ebenen durchlaufen.
+
+00:01:02.500 --> 00:01:06.267
+Der Parser besitzt eine Tokenliste und einen gemeinsamen Positionszeiger.
+
+00:01:06.267 --> 00:01:11.316
+parseExpr ruft parseTerm auf. parseTerm ruft parseAtom auf.
+
+00:01:11.316 --> 00:01:15.619
+Steht dort zweiundvierzig, liest parseAtom das komplette Zahlentoken,
+
+00:01:15.619 --> 00:01:19.325
+wandelt dessen Text in eine ganze Zahl um und erzeugt einen Blattknoten.
+
+00:01:19.325 --> 00:01:22.378
+Bei der Rückgabe wandert der Baum an den Aufrufer,
+
+00:01:22.378 --> 00:01:25.321
+während der Positionszeiger auf dem folgenden Token bleibt.
+
+00:01:25.321 --> 00:01:29.237
+Darum muss eine zurückkehrende Methode ihrem Aufrufer die Position
+
+00:01:29.237 --> 00:01:30.310
+nicht eigens mitteilen.
+
+00:01:31.550 --> 00:01:33.790
+Du liest zwei plus drei mal vier minus fünf.
+
+00:01:33.790 --> 00:01:38.475
+Die erste Zwei ist erledigt. Das Plus ist ebenfalls verbraucht.
+
+00:01:38.475 --> 00:01:40.953
+Jetzt steht der Cursor auf der Drei.
+
+00:01:40.953 --> 00:01:44.260
+Notiere für die nächsten drei Tokens jeweils die Methode,
+
+00:01:44.260 --> 00:01:48.519
+die das Token verbraucht. Markiere, auf welchem Token der Cursor steht,
+
+00:01:48.519 --> 00:01:52.888
+sobald parseTerm seinen Teilbaum zurückgibt. Eine gute Antwort nennt
+
+00:01:52.888 --> 00:01:56.196
+den zurückgegebenen Knoten und erklärt, warum das folgende Zeichen
+
+00:01:56.196 --> 00:01:57.103
+noch verfügbar ist.
+
+00:02:03.900 --> 00:02:07.390
+parseAtom verbraucht die Drei und gibt den ersten Zahlenknoten zurück.
+
+00:02:07.390 --> 00:02:11.975
+parseTerm sieht das Sternchen. Es verbraucht das Sternchen selbst
+
+00:02:11.975 --> 00:02:14.331
+und ruft parseAtom für den rechten Operanden auf.
+
+00:02:14.331 --> 00:02:19.177
+Dieser Aufruf verbraucht die Vier. Jetzt sieht parseTerm ein Minus.
+
+00:02:19.177 --> 00:02:22.329
+Die Schleifenbedingung für Mal oder Geteilt ist falsch.
+
+00:02:22.329 --> 00:02:27.562
+Der Cursor bleibt auf dem Minus. parseTerm liefert einen Multiplikationsknoten
+
+00:02:27.562 --> 00:02:31.754
+aus Drei und Vier. parseExpr kann ihn nun als rechten Operanden des
+
+00:02:31.754 --> 00:02:32.617
+Plus einhängen.
+
+00:02:33.850 --> 00:02:38.297
+Übersetze die Grammatik Zeile für Zeile. Der erste Operand ist Pflicht.
+
+00:02:38.297 --> 00:02:40.830
+Deshalb liest du ihn vor der Schleife.
+
+00:02:40.830 --> 00:02:43.972
+check betrachtet das aktuelle Token ohne Verbrauch.
+
+00:02:43.972 --> 00:02:47.910
+Sobald eines der beiden Rechenzeichen passt, verbraucht advance den
+
+00:02:47.910 --> 00:02:51.792
+Operator und gibt sein Token zurück. parseAtom liest den nächsten
+
+00:02:51.792 --> 00:02:55.598
+vollständigen Operanden. Aus den beiden Kindern und dem gemerkten
+
+00:02:55.598 --> 00:02:59.646
+Operator entsteht jeweils ein neuer Baum. Rückgabe ist der gesamte
+
+00:02:59.646 --> 00:03:02.777
+bisherige Baum, auch wenn die Schleife bei einer einzelnen Zahl kein
+
+00:03:02.777 --> 00:03:03.728
+einziges Mal lief.
+
+00:03:04.950 --> 00:03:08.296
+Jetzt gibt es nur Divisionen, also entscheidet der Vorrang zwischen
+
+00:03:08.296 --> 00:03:12.129
+Plus und Mal hier gar nichts. Zeichne für acht geteilt durch vier
+
+00:03:12.129 --> 00:03:15.702
+geteilt durch zwei den Baum, den die gezeigte Term-Schleife erzeugt.
+
+00:03:15.702 --> 00:03:19.165
+Benenne das linke Kind des zweiten Divisionsknotens.
+
+00:03:19.165 --> 00:03:23.047
+Vergleiche dann das Ergebnis mit acht geteilt durch Klammer auf vier
+
+00:03:23.047 --> 00:03:26.985
+geteilt durch zwei Klammer zu. Schreibe beide Ergebnisse auf.
+
+00:03:26.985 --> 00:03:30.746
+Wieso erkennt dieser Test einen falschen Baum deutlicher als zwei
+
+00:03:30.746 --> 00:03:33.258
+Multiplikationen mit kleinen positiven Zahlen?
+
+00:03:40.050 --> 00:03:41.804
+Am Anfang zeigt left auf die Acht.
+
+00:03:41.804 --> 00:03:45.769
+Im ersten Durchlauf wird daraus ein Divisionsknoten mit Acht links
+
+00:03:45.769 --> 00:03:49.707
+und Vier rechts. Der zweite Durchlauf setzt diesen kompletten Knoten
+
+00:03:49.707 --> 00:03:53.789
+links in einen neuen Divisionsknoten. Die Zwei kommt rechts dazu.
+
+00:03:53.789 --> 00:03:57.450
+Acht durch vier ergibt zwei, zwei durch zwei ergibt eins.
+
+00:03:57.450 --> 00:04:01.123
+In der ausdrücklich geklammerten Variante ist vier durch zwei der
+
+00:04:01.123 --> 00:04:04.176
+rechte Operand. Acht durch zwei ergibt vier.
+
+00:04:04.176 --> 00:04:07.827
+Genau dieser Unterschied macht Division zu einem guten Test für die
+
+00:04:07.827 --> 00:04:08.756
+Assoziativität.
+
+00:04:10.000 --> 00:04:12.904
+Für parseExpr bleibt das Muster der Schleife erhalten.
+
+00:04:12.904 --> 00:04:15.896
+Hier kommt der erste Operand aus parseTerm.
+
+00:04:15.896 --> 00:04:19.602
+Nach einem Plus oder Minus wird wieder parseTerm aufgerufen.
+
+00:04:19.602 --> 00:04:22.234
+Das ist die wichtige Stelle im Java-Code.
+
+00:04:22.234 --> 00:04:24.823
+Würdest du stattdessen nur ein Atom lesen,
+
+00:04:24.823 --> 00:04:28.230
+wäre bei zwei plus drei mal vier die Drei bereits der komplette rechte
+
+00:04:28.230 --> 00:04:32.998
+Operand. Das Sternchen bliebe unberücksichtigt. Mit dem Term-Aufruf
+
+00:04:32.998 --> 00:04:36.726
+gehört der Multiplikationsbaum bereits zusammen, wenn du den Additionsknoten
+
+00:04:36.726 --> 00:04:37.124
+baust.
+
+00:04:38.350 --> 00:04:41.508
+Bei einer öffnenden Klammer verbraucht parseAtom zunächst diese Klammer
+
+00:04:41.508 --> 00:04:45.706
+und ruft dann parseExpr auf. In der Klammer darf nämlich der vollständige
+
+00:04:45.706 --> 00:04:50.031
+Ausdruck zwei plus drei stehen. Der innere Aufruf stoppt vor der schließenden
+
+00:04:50.031 --> 00:04:54.489
+Klammer und gibt einen Plusknoten zurück. Genau der Aufruf von parseAtom,
+
+00:04:54.489 --> 00:04:57.719
+der die öffnende Klammer gelesen hat, prüft jetzt die schließende.
+
+00:04:57.719 --> 00:05:02.399
+Der Plusknoten wird weitergereicht. Das nachfolgende Mal bekommt damit
+
+00:05:02.399 --> 00:05:04.390
+die gesamte Summe als linken Operanden.
+
+00:05:05.650 --> 00:05:09.561
+In einer Klausurlösung steht nach einem unären Minus der Aufruf parseExpr.
+
+00:05:09.561 --> 00:05:12.530
+Verwende die Eingabe minus eins plus zwei.
+
+00:05:12.530 --> 00:05:16.579
+Verfolge, welche Tokens dieser Aufruf nach dem Minus einsammelt.
+
+00:05:16.579 --> 00:05:20.915
+Zeichne den tatsächlich entstehenden Baum. Vergleiche ihn mit dem
+
+00:05:20.915 --> 00:05:23.039
+Baum, den wir für unsere Sprache wollen.
+
+00:05:23.039 --> 00:05:28.150
+Welche Parsermethode muss hier stehen? Prüfe deinen Vorschlag anschließend
+
+00:05:28.150 --> 00:05:30.307
+an minus Klammer eins plus zwei Klammer zu.
+
+00:05:30.307 --> 00:05:33.515
+Die beiden Eingaben sollen verschiedene Ergebnisse haben.
+
+00:05:40.300 --> 00:05:43.823
+Nach dem ersten Minus liest parseExpr die komplette Summe eins plus
+
+00:05:43.823 --> 00:05:47.026
+zwei. Der falsche Code baut null minus die Summe.
+
+00:05:47.026 --> 00:05:51.484
+Das ergibt minus drei, während die unklammerte Eingabe plus eins ergeben
+
+00:05:51.484 --> 00:05:55.709
+muss. Die Reparatur ist ein Aufruf von parseAtom für den Operanden.
+
+00:05:55.709 --> 00:05:58.674
+Dieser liest bei der ersten Eingabe nur die Eins.
+
+00:05:58.674 --> 00:06:01.904
+Bei der zweiten Eingabe sieht er eine öffnende Klammer,
+
+00:06:01.904 --> 00:06:04.846
+liest deren ganzen Inhalt und gibt den Plusknoten zurück.
+
+00:06:04.846 --> 00:06:09.327
+Der rekursive Aufruf ist hier sicher: Das Minus wurde vorher verbraucht.
+
+00:06:10.600 --> 00:06:13.393
+Dein Parser akzeptiert die Eingabe eins plus zwei drei.
+
+00:06:13.393 --> 00:06:16.916
+Er liefert den Baum für eins plus zwei und meldet Erfolg.
+
+00:06:16.916 --> 00:06:20.379
+Der Kommilitone meint, das müsse ein Lexerfehler sein.
+
+00:06:20.379 --> 00:06:23.675
+Die Tokenliste enthält jedoch ganz regulär drei Zahlen,
+
+00:06:23.675 --> 00:06:28.299
+ein Plus und das Endtoken. Welche Stelle hat tatsächlich zu früh Erfolg
+
+00:06:28.299 --> 00:06:32.514
+gemeldet? Vergleiche dies mit eins plus Stern zwei und mit einer fehlenden
+
+00:06:32.514 --> 00:06:36.253
+schließenden Klammer. Ordne jeder Eingabe den frühesten sinnvollen
+
+00:06:36.253 --> 00:06:37.027
+Fehlerort zu.
+
+00:06:43.800 --> 00:06:47.733
+Bei der zusätzlichen Drei darf parseExpr den gültigen Teilbaum zurückreichen.
+
+00:06:47.733 --> 00:06:52.462
+Der Einstieg muss anschließend EOF erwarten. Weil auf dem Cursor noch
+
+00:06:52.462 --> 00:06:55.127
+eine Zahl steht, scheitert match an genau dieser Drei.
+
+00:06:55.127 --> 00:06:59.176
+Beim Sternchen nach dem Plus fehlt dagegen direkt ein gültiger Anfang
+
+00:06:59.176 --> 00:07:03.015
+für ein Atom. Der Fehler wird in parseAtom am Stern gemeldet.
+
+00:07:03.015 --> 00:07:06.820
+Im dritten Fall kommt der innere Ausdruck bis ans Eingabeende.
+
+00:07:06.820 --> 00:07:10.393
+Der Klammerzweig erwartet jetzt die schließende Klammer und meldet
+
+00:07:10.393 --> 00:07:11.588
+sie am Ende als fehlend.
+
+00:07:12.850 --> 00:07:16.877
+Die Ausdrucksmethode fragt nach einem Term. Der Term fragt nach einem
+
+00:07:16.877 --> 00:07:20.737
+Atom. Das Atom liest die Zwei und gibt den Zahlenknoten zurück.
+
+00:07:20.737 --> 00:07:25.770
+Hinter der Zwei steht ein Plus. Damit ist der erste Term vollständig.
+
+00:07:26.554 --> 00:07:29.569
+Die Ausdrucksmethode verbraucht das Plus und fordert einen ganzen
+
+00:07:29.569 --> 00:07:33.479
+rechten Term an. Dieser Term liest über die Atommethode die Drei.
+
+00:07:33.479 --> 00:07:38.291
+Jetzt sieht er das Malzeichen. Deshalb darf er noch nicht zurückkehren.
+
+00:07:39.058 --> 00:07:43.129
+Der Term verbraucht das Sternchen. Ein neuer Aufruf der Atommethode
+
+00:07:43.129 --> 00:07:47.399
+liefert die Vier. Daraus baut die Termmethode einen Multiplikationsknoten
+
+00:07:47.399 --> 00:07:49.412
+und gibt genau diesen ganzen Knoten zurück.
+
+00:07:50.194 --> 00:07:53.319
+Der wartende Aufruf erhält den rechten Teilbaum und verbindet ihn
+
+00:07:53.319 --> 00:07:55.990
+mit der Zwei. Oben steht jetzt Plus,
+
+00:07:55.990 --> 00:07:59.398
+darunter rechts Mal. Im Baum ist bereits festgelegt,
+
+00:07:59.398 --> 00:08:01.389
+dass die beiden Faktoren zusammengehören.
+
+00:08:02.650 --> 00:08:05.333
+Beim Erklären eines Parserlaufs schreibst du vier Dinge auf:
+
+00:08:05.333 --> 00:08:08.906
+Methode, aktuelles Token, Aktion und zurückgegebener Teilbaum.
+
+00:08:08.906 --> 00:08:13.004
+Bei einem Implementierungstest gibst du dem Parser Tokens und vergleichst
+
+00:08:13.004 --> 00:08:16.909
+den entstandenen AST mit dem erwarteten. Ein reiner Werttest kann
+
+00:08:16.909 --> 00:08:19.884
+einen Fehler verdecken, etwa bei einer Kette von Additionen.
+
+00:08:19.884 --> 00:08:24.641
+Die Stufen legen den Vorrang fest. Das Einhängen des bisherigen Baums
+
+00:08:24.641 --> 00:08:27.130
+auf der linken Seite legt die Assoziativität fest.
+
+00:08:27.130 --> 00:08:30.592
+Klammern starten innen erneut beim vollständigen Ausdruck.

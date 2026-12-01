@@ -40,3 +40,11 @@ Keine Musik oder externen Bildbestände. Die Videothek funktioniert lokal ohne K
 Eigene Compilerbau-Oberfläche, inspiriert von Duolingos [Typografie-Richtlinien](https://design.duolingo.com/identity/typography) und der [Gestaltung des Lernpfads](https://blog.duolingo.com/new-duolingo-home-screen-design/). Keine Verbindung zu Duolingo. Die Figur in `assets/code-friend.svg` ist eine eigene Illustration.
 
 Die lokal eingebundene Schrift Nunito stammt aus [Google Fonts](https://github.com/google/fonts/tree/main/ofl/nunito) und steht unter der SIL Open Font License 1.1; siehe `assets/Nunito-OFL.txt`.
+
+## Klausurtraining
+
+Die sechs zusätzlichen Filme sind eine neue Bearbeitung der oben genannten Kursmaterialien von BC George, Carsten Gips und contributors. Sie verbinden selbst formulierte Erläuterungen, Beispiele, Programmier- und Diagnoseaufgaben mit animierten Lösungsschritten und synthetischer deutscher Sprache. Die bearbeiteten Lerninhalte, Drehbücher und Diagramme dieser Reihe werden unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) bereitgestellt. Die zugehörigen Kapitel und Blätter sind bei jedem Film einzeln verlinkt.
+
+Produktionsgrundlage: [LEMO / lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar). Schrift und Lizenz der selbst gestalteten Lernoberfläche siehe oben.
+
+Die Klausurfilme wurden mit dem CSS-Szenenrenderer auf Basis von LEMOs `core/render/page.mjs` und `core/lib.js` (Stand `8ca0dd805e214bcc1d30714cd5b9d21cc02a454b`) gedreht. Deutsche Synthesestimme Conrad Neural mit +13 % Sprechtempo. Die MP4-Dateien enthalten Kapitel. WebVTT und SRT stehen separat bereit.

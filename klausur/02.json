@@ -1,0 +1,466 @@
+{
+  "title": "Einen Lexer selbst schreiben",
+  "subtitle": "Cursor, Zahlentokens, Kommentare und Tests in Java",
+  "source": [
+    "lecture/02-lint/04-lexer.md",
+    "lecture/02-lint/02-grammar.md",
+    "homework/sheet03-lint.md",
+    "homework/sheet04-lexpr.md"
+  ],
+  "scenes": [
+    {
+      "title": "Der Lexer als kleine Programmieraufgabe",
+      "kind": "explain",
+      "tag": "Vom Text zu Tokens",
+      "voice": "Du bekommst die Zeichenfolge zwölf, Plus, neunundachtzig. Der Parser soll später feststellen, ob die Reihenfolge zur gewählten Sprache passt. Dazu braucht er bereits sortierte Bausteine: eine ganze Zahl, ein Plus, eine zweite ganze Zahl. Diesen ersten Schritt baust du jetzt selbst. An diesem Text lässt sich auch der Unterschied zwischen Lexer und Parser sehen: Ein Lispy-Lexer kann sämtliche Zeichen erkennen. Ein L-Int-Parser würde denselben Infixtext ablehnen, weil er die geklammerte Präfixform erwartet.",
+      "steps": [
+        {
+          "line": "12+89",
+          "note": "Vier Ziffern und ein Operator im Eingabetext"
+        },
+        {
+          "line": "INT(\"12\")  PLUS(\"+\")  INT(\"89\")",
+          "note": "Ein lexikalischer Baustein kann mehrere Zeichen enthalten."
+        },
+        {
+          "line": "EOF",
+          "note": "Der Parser bekommt ein ausdrückliches Eingabeende."
+        }
+      ],
+      "start": 0,
+      "marks": [
+        0.0,
+        9.927999999999999,
+        19.855999999999998
+      ],
+      "voiceEnd": 29.784,
+      "end": 30.25
+    },
+    {
+      "title": "Wo steht der Cursor?",
+      "tag": "Zahlentoken am Übergang",
+      "kind": "explain",
+      "lab": 2,
+      "voice": "Wir lesen die Eingabe zwölf plus neunundachtzig. Als Zeichen sind das die Eins, die Zwei, das Plus, die Acht und die Neun. Der Anfang der ersten Zahl liegt bei Index null. Die Schleife hat zwei Ziffern gelesen. Jetzt steht der Cursor auf dem Plus bei Index zwei. Der Test auf eine Ziffer scheitert. Ein fehlgeschlagener Test bewegt den Cursor um genau null Stellen. Wir schneiden von null bis vor zwei aus. Die Zahl zwölf ist damit vollständig. Beim nächsten Token darf der Lexer dasselbe Plus noch einmal ansehen, diesmal als Operator. Er verbraucht es und rückt auf Index drei. Für die zweite Zahl setzen wir den Start neu. Nach der Acht und der Neun liegt der Cursor auf Index fünf, hinter dem letzten Zeichen. Die Längenprüfung beendet die Schleife rechtzeitig. Der Ausschnitt liefert neunundachtzig.",
+      "segments": [
+        "Wir lesen die Eingabe zwölf plus neunundachtzig. Als Zeichen sind das die Eins, die Zwei, das Plus, die Acht und die Neun. Der Anfang der ersten Zahl liegt bei Index null.",
+        "Die Schleife hat zwei Ziffern gelesen. Jetzt steht der Cursor auf dem Plus bei Index zwei. Der Test auf eine Ziffer scheitert. Ein fehlgeschlagener Test bewegt den Cursor um genau null Stellen.",
+        "Wir schneiden von null bis vor zwei aus. Die Zahl zwölf ist damit vollständig. Beim nächsten Token darf der Lexer dasselbe Plus noch einmal ansehen, diesmal als Operator. Er verbraucht es und rückt auf Index drei.",
+        "Für die zweite Zahl setzen wir den Start neu. Nach der Acht und der Neun liegt der Cursor auf Index fünf, hinter dem letzten Zeichen. Die Längenprüfung beendet die Schleife rechtzeitig. Der Ausschnitt liefert neunundachtzig."
+      ],
+      "steps": [
+        {
+          "line": "start = 0, current = 0",
+          "note": "Der Cursor zeigt auf die 1."
+        },
+        {
+          "line": "current = 2",
+          "note": "Das Plus gehört zum nächsten Token."
+        },
+        {
+          "line": "substring(0, 2) → \"12\"",
+          "note": "Ende exklusiv"
+        },
+        {
+          "line": "substring(3, 5) → \"89\"",
+          "note": "Neuer Anfang, gleicher Algorithmus"
+        }
+      ],
+      "start": 30.25,
+      "marks": [
+        0.0,
+        11.088000000000001,
+        23.376000000000005,
+        37.03200000000001
+      ],
+      "voiceEnd": 80.50600000000001,
+      "end": 81.0
+    },
+    {
+      "title": "Tokenart, Lexem und Muster",
+      "kind": "explain",
+      "tag": "Java-Bausteine",
+      "voice": "Stell dir ein Token als zwei Felder vor. Die Art beantwortet die Frage, was der Parser hier vor sich hat. Das Lexem bewahrt den tatsächlich gelesenen Text. Die Zahlen zwölf und neunundachtzig haben also dieselbe Art und verschiedene Lexeme. Die Regel, mit der wir sie erkennen, heißt Muster. Für das Beispiel verwenden wir in Java einen Record mit zwei Strings. Den Typ definierst du einmal. Jedes konkrete Token erzeugst du durch new mit seinen zwei Werten.",
+      "steps": [
+        {
+          "line": "record Token(String art, String lexem) {}",
+          "note": "Einmalige Typdefinition in diesem Java-Beispiel"
+        },
+        {
+          "line": "new Token(\"INT\", \"89\")",
+          "note": "Eine konkrete Instanz: Art INT, Lexem 89"
+        },
+        {
+          "line": "[0-9]+",
+          "note": "Muster: mindestens eine Ziffer aus 0 bis 9"
+        }
+      ],
+      "start": 81.0,
+      "marks": [
+        0.0,
+        9.520000000000001,
+        19.040000000000003
+      ],
+      "voiceEnd": 109.56,
+      "end": 110.05
+    },
+    {
+      "title": "Aufgabe 1 · Eine Grenze vorhersagen",
+      "kind": "task",
+      "tag": "Cursor lesen",
+      "voice": "Nimm ein Blatt und notiere den Index jedes Zeichens. Indizes beginnen bei null. Der Cursor current ist der Index des nächsten ungelesenen Zeichens. Zu Beginn ist er null. Der Lexer liest nur das erste Zahlentoken. Bei welchem Index steht current danach? Was ist das nächste ungelesene Zeichen? Und welche zwei Grenzen musst du an substring übergeben, um exakt die erste Zahl zu erhalten? Halte an, bevor du die Auflösung anschaust.",
+      "steps": [
+        {
+          "line": "Zeichen   1  2  +  8  9",
+          "note": "Eingabe ohne Leerzeichen"
+        },
+        {
+          "line": "Index     0  1  2  3  4",
+          "note": "current startet bei 0."
+        },
+        {
+          "line": "Gesucht: current, nächstes Zeichen, substring",
+          "note": "Beachte die rechte Grenze des Java-Ausschnitts."
+        }
+      ],
+      "start": 110.05,
+      "marks": [
+        0.0,
+        9.448000000000002,
+        18.896000000000004
+      ],
+      "voiceEnd": 138.394,
+      "end": 144.4
+    },
+    {
+      "title": "Die Grenze gehört dem nächsten Token",
+      "kind": "solve",
+      "tag": "Auflösung 1",
+      "voice": "Die Eins liegt bei null. Nach ihrem Verbrauch zeigt current auf die Zwei bei eins. Nach der Zwei steht current auf Index zwei, also beim Plus. Prüfen verbraucht nichts: Die Frage »Ist Plus eine Ziffer?« ergibt falsch; der Schleifenkörper läuft nicht noch einmal. Der Cursor bleibt auf zwei. Java substring schließt den Startindex ein und den Endindex aus. Mit null und zwei erhältst du deshalb beide Ziffern. Das Plus ist für den nächsten Aufruf verfügbar.",
+      "steps": [
+        {
+          "line": "current: 0 → 1 → 2",
+          "note": "Verbraucht wurden genau die Zeichen an Index 0 und 1."
+        },
+        {
+          "line": "source.charAt(2) == '+'",
+          "note": "Die Ziffernprüfung endet hier mit false."
+        },
+        {
+          "line": "source.substring(0, 2) → \"12\"",
+          "note": "Das Ende gehört nicht zum Ausschnitt."
+        }
+      ],
+      "start": 144.4,
+      "marks": [
+        0.0,
+        9.608000000000004,
+        19.216000000000008
+      ],
+      "voiceEnd": 173.22400000000002,
+      "end": 173.7
+    },
+    {
+      "title": "Ein Zahlentoken wirklich programmieren",
+      "kind": "explain",
+      "tag": "Implementierung",
+      "voice": "Hier ist die Zahlenerkennung als vollständiger Java-Ausschnitt. Die umgebende Methode nextToken hat schon festgestellt, dass das aktuelle Zeichen eine Ziffer ist. Wir merken uns den Start. Die Schleifenbedingung prüft zuerst die Länge und erst dann das Zeichen. Java wertet das doppelte Und von links nach rechts aus und beendet die Prüfung bei falsch. Dadurch wird charAt am Eingabeende nicht mehr aufgerufen. Unsere Hilfsfunktion akzeptiert genau die Ziffern, die das Kursmuster null bis neun vorsieht.",
+      "steps": [
+        {
+          "line": "int start = current;",
+          "note": "Einmal vor der Schleife, neu für jedes Zahlentoken."
+        },
+        {
+          "line": "while (current < source.length() && digit(source.charAt(current))) { current++; }",
+          "note": "digit(c) prüft in Java: c >= '0' && c <= '9'"
+        },
+        {
+          "line": "String lexem = source.substring(start, current);",
+          "note": "Ein Aufruf für die gesamte Ziffernfolge."
+        },
+        {
+          "line": "return new Token(\"INT\", lexem);",
+          "note": "Die Methode liefert genau ein Token zurück."
+        }
+      ],
+      "start": 173.7,
+      "marks": [
+        0.0,
+        7.380000000000003,
+        14.760000000000005,
+        22.140000000000008
+      ],
+      "voiceEnd": 203.22,
+      "end": 203.7
+    },
+    {
+      "title": "Aufgabe 2 · Der Fehler bei der zweiten Zahl",
+      "kind": "task",
+      "tag": "Code lesen",
+      "voice": "Ein erster Test mit zwölf am Anfang funktioniert. Dann kommt die Eingabe zwölf plus neunundachtzig. Die zweite Zahl enthält plötzlich die ganze bisherige Eingabe als Lexem. Die Zahlenschleife selbst ist korrekt. Du siehst unten den falschen Rückgabewert. Erkläre ohne Raten, warum der Test mit der ersten Zahl diesen Fehler versteckt. Gib anschließend die zwei richtigen Indizes für die zweite Zahl an. Was ist der Cursorstand, nachdem das Plus verarbeitet wurde?",
+      "steps": [
+        {
+          "line": "return new Token(\"INT\", source.substring(0, current));",
+          "note": "Fehlerhafter Java-Ausschnitt"
+        },
+        {
+          "line": "12+89",
+          "note": "Erstes Token INT(\"12\") passt zufällig."
+        },
+        {
+          "line": "Zweites INT: Welche Grenzen sind richtig?",
+          "note": "Nutze die Indizes des ursprünglichen Eingabetexts."
+        }
+      ],
+      "start": 203.7,
+      "marks": [
+        0.0,
+        9.544000000000002,
+        19.088000000000005
+      ],
+      "voiceEnd": 232.332,
+      "end": 238.35
+    },
+    {
+      "title": "Zwei Aufrufe, zwei verschiedene Starts",
+      "kind": "solve",
+      "tag": "Auflösung 2",
+      "voice": "Die erste Zahl beginnt zufällig bei null. Die fehlerhafte Null ist in diesem Sonderfall genauso gut wie der richtige Startindex. Für das Plus verbrauchst du ein einzelnes Zeichen an Index zwei. Der Cursor steht anschließend auf drei. Beim nächsten Aufruf erhält start deshalb den Wert drei. Nach der Neun liegt current bei fünf, genau am Ende. Substring von drei bis fünf liefert neunundachtzig. Derselbe Programmcode verarbeitet damit eine Zahl am Anfang, in der Mitte oder am Ende.",
+      "steps": [
+        {
+          "line": "12 | + | 89",
+          "note": "Grenzen im Gesamtstring: [0,2), [2,3), [3,5)"
+        },
+        {
+          "line": "start = 3; current = 5;",
+          "note": "Die rechte Grenze darf gleich der Stringlänge sein."
+        },
+        {
+          "line": "source.substring(3, 5) → \"89\"",
+          "note": "Die beiden früheren Tokens sind außerhalb des Bereichs."
+        }
+      ],
+      "start": 238.35,
+      "marks": [
+        0.0,
+        9.752,
+        19.504
+      ],
+      "voiceEnd": 267.606,
+      "end": 268.1
+    },
+    {
+      "title": "Minus und Klammern konsumieren",
+      "kind": "explain",
+      "tag": "Implementierung",
+      "voice": "Für ein einzelnes Satzzeichen reicht ein einziger Schritt. Diese Zeilen kommen nach dem Zahlenzweig, sobald klar ist, dass noch ein Zeichen existiert. Java liest mit charAt den Wert am alten Index. Das nachgestellte Plusplus erhöht current für den nächsten Aufruf. Der switch baut zum Zeichen das passende Token. Für die vollständige L-Int-Sprache gehören Plus, Minus und beide Klammern dazu. Das Minus bleibt zunächst ein eigenes Token. Erst der Parser erkennt aus der Umgebung, welche syntaktische Rolle es hat.",
+      "steps": [
+        {
+          "line": "char c = source.charAt(current++);",
+          "note": "Einzelzeichen an der alten Position holen und Cursor weitersetzen."
+        },
+        {
+          "line": "case '-' -> new Token(\"MINUS\", \"-\");",
+          "note": "Java-Zweig in return switch (c) { ... };"
+        },
+        {
+          "line": "case '(' -> new Token(\"LPAREN\", \"(\");",
+          "note": "Analog: PLUS für + und RPAREN für die rechte Klammer."
+        },
+        {
+          "line": "default -> throw new IllegalArgumentException(\"Zeichen bei \" + (current-1));",
+          "note": "Der Fehler nennt den Index des tatsächlich gelesenen Zeichens."
+        }
+      ],
+      "start": 268.1,
+      "marks": [
+        0.0,
+        7.709999999999994,
+        15.419999999999987,
+        23.12999999999998
+      ],
+      "voiceEnd": 298.94,
+      "end": 299.4
+    },
+    {
+      "title": "Warum überspringen eine Schleife braucht",
+      "kind": "explain",
+      "tag": "Leerraum und Kommentare",
+      "voice": "Das Blatt verlangt skipIrrelevant zu Beginn von nextToken. Der Aufrufer muss beliebig viele Leerzeichen und Kommentare hintereinander tolerieren. Ein einzelnes if wäre zu schwach. Ein Leerzeichen kann vor einem Kommentar stehen, dahinter folgt ein Zeilenumbruch und vielleicht sofort der nächste Kommentar. Der einfachste Ablauf prüft daher immer wieder dieselbe Frage: Liegt vor mir noch etwas Überspringbares? Bei einem normalen Zeichen geht die Kontrolle ohne Verbrauch zurück. Für Lispy beginnt ein Kommentar mit zwei Semikolons; C-Int verwendet zwei Schrägstriche.",
+      "steps": [
+        {
+          "line": "skipIrrelevant();",
+          "note": "Erste Aktion bei jedem Aufruf von nextToken()."
+        },
+        {
+          "line": "while (!isAtEnd()) { ... }",
+          "note": "Leerraum verbrauchen und erneut entscheiden."
+        },
+        {
+          "line": ";; bis Zeilenende     // in C-Int",
+          "note": "Kommentarart gehört zur jeweiligen Sprache."
+        },
+        {
+          "line": "break;",
+          "note": "Beim nächsten echten Token bleibt current unverändert."
+        }
+      ],
+      "start": 299.4,
+      "marks": [
+        0.0,
+        8.141999999999996,
+        16.283999999999992,
+        24.425999999999988
+      ],
+      "voiceEnd": 331.96799999999996,
+      "end": 332.45
+    },
+    {
+      "title": "Aufgabe 3 · Der Kommentar-Test",
+      "kind": "task",
+      "tag": "Implementieren",
+      "voice": "Stelle dir vor, du schreibst den Teil für Lispy-Kommentare. Die Hilfsfunktionen peek und peek mit Abstand lesen ein Zeichen, ohne den Cursor zu verschieben. Außerhalb des Textes liefern sie das Nullzeichen. Advance verbraucht genau ein Zeichen. Wie würdest du sicher die beiden Semikolons erkennen und anschließend bis zum Ende der Zeile laufen? Überlege weiter, was passiert, wenn hinter dem letzten Kommentar kein Zeilenumbruch mehr steht. Sage für den dargestellten Text die verbleibenden Tokens voraus.",
+      "steps": [
+        {
+          "line": "12 ;; +99",
+          "note": "Zeile 1: Hinter dem Kommentarstart zählen auch Ziffern und Plus als Text."
+        },
+        {
+          "line": "   -7 ;; Rest",
+          "note": "Zeile 2: Der letzte Kommentar endet direkt am Eingabeende."
+        },
+        {
+          "line": "Gesucht: Tokenfolge + zwei Schleifengrenzen",
+          "note": "Der Parser soll keinerlei Kommentare erhalten."
+        }
+      ],
+      "start": 332.45,
+      "marks": [
+        0.0,
+        10.104000000000005,
+        20.20800000000001
+      ],
+      "voiceEnd": 362.762,
+      "end": 368.8
+    },
+    {
+      "title": "So endet der Kommentar sicher",
+      "kind": "solve",
+      "tag": "Auflösung 3",
+      "voice": "Zu Beginn steht die gewöhnliche Zwölf, also das erste Zahlentoken. Leerraum verschwindet. Bei zwei Semikolons verbraucht die innere Schleife die Kommentarzeichen und ihren gesamten Rest bis zum Zeilenumbruch. Den Zeilenumbruch kann die nächste Runde als Leerraum verbrauchen. Danach stehen Minus und Sieben als zwei Tokens im Strom. Der letzte Kommentar endet direkt am Eingabeende. Das Ende muss die Schleife auch ohne Zeilenumbruch beenden. Im Kursgerüst mit boolean-Rückgabe merkt man sich den ursprünglichen Cursor und gibt zurück, ob er sich verändert hat.",
+      "steps": [
+        {
+          "line": "if (Character.isWhitespace(peek())) { advance(); continue; }",
+          "note": "Erster Zweig innerhalb der äußeren Schleife."
+        },
+        {
+          "line": "if (peek() == ';' && peek(1) == ';') {",
+          "note": "Nur zwei Semikolons zusammen beginnen einen Lispy-Kommentar."
+        },
+        {
+          "line": "while (!isAtEnd() && peek() != '\\n' && peek() != '\\r') advance(); continue; }",
+          "note": "Kein Überschreiten des Endes; sonst bricht die äußere Schleife am normalen Zeichen ab."
+        },
+        {
+          "line": "INT(\"12\")  MINUS(\"-\")  INT(\"7\")  EOF",
+          "note": "skipIrrelevant: return current != start; mit start vor der äußeren Schleife."
+        }
+      ],
+      "start": 368.8,
+      "marks": [
+        0.0,
+        8.225999999999999,
+        16.451999999999998,
+        24.677999999999997
+      ],
+      "voiceEnd": 401.704,
+      "end": 402.2
+    },
+    {
+      "title": "Aufgabe 4 · Mit Tests drei Defekte finden",
+      "kind": "task",
+      "tag": "Fehler gezielt nachweisen",
+      "voice": "Teste deinen Lexer so, dass du drei verschiedene Programmierfehler unterscheiden kannst. Die Frage ist nicht, wie viele Tests du sammelst, sondern welche Beobachtung jeder Test ermöglicht. Wähle erst eine einzelne Zahl am Dateiende, dann zwei Zahlen mit Operator, dann eine Eingabe mit ungültigem Zeichen. Gib pro Test die gesamte erwartete Tokenfolge oder die genaue Fehlerposition an. Eine bloße Behauptung, dass das Programm durchläuft, übersieht falsche Lexeme und zusätzliche Tokens.",
+      "steps": [
+        {
+          "line": "Fall A    0",
+          "note": "Kann die kleinste erlaubte Ziffer erkannt werden?"
+        },
+        {
+          "line": "Fall B    12+89",
+          "note": "Werden Grenzen und zweites Lexem korrekt gespeichert?"
+        },
+        {
+          "line": "Fall C    12@3",
+          "note": "Wo muss ein unbekanntes Zeichen gemeldet werden?"
+        }
+      ],
+      "start": 402.2,
+      "marks": [
+        0.0,
+        9.343999999999994,
+        18.687999999999988
+      ],
+      "voiceEnd": 430.23199999999997,
+      "end": 436.25
+    },
+    {
+      "title": "Was jeder Test wirklich unterscheidet",
+      "kind": "solve",
+      "tag": "Auflösung 4",
+      "voice": "Null ist bei uns eine Ziffer. Wer seine Ziffern bei eins beginnen lässt, fällt bei genau diesem Test durch. Hinter der Null kommt sofort Ende. Der zweite Test fordert verschiedene Längen und prüft das Plus zwischen den Zahlen. Ein falsch verschobener Cursor würde das Plus schlucken oder am selben Plus hängen bleiben. Der dritte Test prüft die Fehlergrenze: Die Zwölf ist ein gutes Zahlentoken. Beim anschließenden Versuch, das Zeichen an Index zwei zu verarbeiten, muss der Lexer den Fehler melden.",
+      "steps": [
+        {
+          "line": "0 → INT(\"0\"), EOF",
+          "note": "Prüft die Ziffer 0 und ein Ende unmittelbar nach einer Zahl."
+        },
+        {
+          "line": "12+89 → INT(\"12\"), PLUS(\"+\"), INT(\"89\"), EOF",
+          "note": "Alle Arten und alle Lexeme vergleichen."
+        },
+        {
+          "line": "12@3 → Fehler bei Index 2",
+          "note": "Bei nextToken(): erster Aufruf liefert INT, der zweite meldet den Fehler."
+        }
+      ],
+      "start": 436.25,
+      "marks": [
+        0.0,
+        9.704000000000008,
+        19.408000000000015
+      ],
+      "voiceEnd": 465.362,
+      "end": 465.85
+    },
+    {
+      "title": "Transfer · Wann bleibt der Cursor stehen?",
+      "kind": "memory",
+      "tag": "Praktische Kontrolle",
+      "voice": "Wenn du morgen eine Methode schreiben sollst, notiere zuerst den Vertrag. Vor dem Aufruf zeigt current auf das nächste ungelesene Zeichen. Nach einem normalen Token zeigt er auf das erste Zeichen danach. Jeder Durchlauf einer Schleife muss entweder nach vorn gehen oder aussteigen. Ein Blick mit peek allein macht keinen Fortschritt. EOF ist der Sonderfall: Sobald es erreicht ist, endet die sammelnde Außenschleife. Mit diesen Aussagen kannst du die Methode auf Papier prüfen, bevor du Java überhaupt startest.",
+      "steps": [
+        {
+          "line": "peek() schaut. advance() verbraucht.",
+          "note": "Notiere vor und nach jedem Verbrauch den Cursorindex."
+        },
+        {
+          "line": "Lexem = source.substring(start, current)",
+          "note": "Links inklusive, rechts exklusiv."
+        },
+        {
+          "line": "Jedes echte Token verbraucht mindestens ein Zeichen.",
+          "note": "EOF signalisiert Ende; nach EOF endet das Sammeln."
+        }
+      ],
+      "start": 465.85,
+      "marks": [
+        0.0,
+        10.016,
+        20.032
+      ],
+      "voiceEnd": 495.898,
+      "end": 496.35
+    }
+  ],
+  "duration": 496.35,
+  "number": 2
+}

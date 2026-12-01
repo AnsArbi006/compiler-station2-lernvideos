@@ -1,0 +1,453 @@
+{
+  "title": "Von Lispy zum Ergebnis",
+  "subtitle": "Sprachstufen, Syntax, AST und Interpreter",
+  "source": [
+    "lecture/02-lint/01-lint.md",
+    "lecture/02-lint/02-grammar.md",
+    "lecture/02-lint/03-interpreter.md",
+    "lecture/03-lexpr/01-lexpr.md",
+    "homework/sheet03-lint.md",
+    "homework/sheet04-lexpr.md"
+  ],
+  "scenes": [
+    {
+      "title": "Ein Wert, drei verschiedene Dinge",
+      "kind": "explain",
+      "tag": "Der rote Faden",
+      "voice": "Auf dem Bildschirm stehen drei Dinge, die leicht durcheinandergeraten. Oben steht ein Programm in unserer kleinen Sprache. In der Mitte siehst du seine innere Darstellung. Unten steht das Ergebnis. Wenn auf dem Übungsblatt steht »Zeichnen Sie den AST«, wäre die Antwort fünf zu kurz. Gefragt ist die Struktur, aus der sich fünf ergibt. Bei »Werten Sie aus« gehst du einen Schritt weiter und berechnest den Wert. Halte beim Lernen immer fest, was du gerade liefern sollst.",
+      "steps": [
+        {
+          "line": "(- 8 3)",
+          "note": "Eingabetext in der Sprache L-Int"
+        },
+        {
+          "line": "SubExpr(8, 3)",
+          "note": "Rechenbaum in Kurzschrift; 8 und 3 sind Zahlenblätter"
+        },
+        {
+          "line": "IntVal(5)",
+          "note": "Ergebniswert des Interpreters"
+        }
+      ],
+      "start": 0,
+      "marks": [
+        0.0,
+        9.36,
+        18.72
+      ],
+      "voiceEnd": 28.08,
+      "end": 28.55
+    },
+    {
+      "title": "Ein Text, ein Baum, ein Wert",
+      "tag": "Eine Subtraktion verfolgen",
+      "kind": "explain",
+      "lab": 1,
+      "voice": "Am Anfang steht ein Text in unserer kleinen Sprache. Die Klammer und das Minus stehen wirklich in der Eingabe. Überlege, welche davon später noch im Rechenbaum vorkommen müssen. Der Lexer erkennt fünf Tokens. Er weiß an dieser Stelle nichts über das Ergebnis. Dass neun links und vier rechts stehen, bleibt durch ihre Reihenfolge erhalten. Der Parser hat die vollständige Form erkannt. Schau auf die beiden Äste. Die Neun wird das linke Kind, die Vier das rechte. Das Klammerpaar hat seine Aufgabe erfüllt. Jetzt erst rechnen wir. Der Interpreter folgt beiden Ästen, holt links neun und rechts vier und zieht rechts von links ab. Vertauschte Äste würden minus fünf liefern, obwohl dieselben Zahlen im Baum stehen.",
+      "segments": [
+        "Am Anfang steht ein Text in unserer kleinen Sprache. Die Klammer und das Minus stehen wirklich in der Eingabe. Überlege, welche davon später noch im Rechenbaum vorkommen müssen.",
+        "Der Lexer erkennt fünf Tokens. Er weiß an dieser Stelle nichts über das Ergebnis. Dass neun links und vier rechts stehen, bleibt durch ihre Reihenfolge erhalten.",
+        "Der Parser hat die vollständige Form erkannt. Schau auf die beiden Äste. Die Neun wird das linke Kind, die Vier das rechte. Das Klammerpaar hat seine Aufgabe erfüllt.",
+        "Jetzt erst rechnen wir. Der Interpreter folgt beiden Ästen, holt links neun und rechts vier und zieht rechts von links ab. Vertauschte Äste würden minus fünf liefern, obwohl dieselben Zahlen im Baum stehen."
+      ],
+      "steps": [
+        {
+          "line": "(- 9 4)",
+          "note": "Was bekommt der Interpreter?"
+        },
+        {
+          "line": "LPAREN  MINUS  INT(9)  INT(4)  RPAREN",
+          "note": "Lexer → Tokens"
+        },
+        {
+          "line": "Sub(9, 4)",
+          "note": "Parser → Baum"
+        },
+        {
+          "line": "5",
+          "note": "Interpreter → Wert"
+        }
+      ],
+      "start": 28.55,
+      "marks": [
+        0.0,
+        10.632000000000001,
+        20.496000000000006,
+        31.344000000000005
+      ],
+      "voiceEnd": 72.278,
+      "end": 72.75
+    },
+    {
+      "title": "Welche Sprache soll ich schreiben?",
+      "kind": "explain",
+      "tag": "Sprachstufen",
+      "voice": "Die Buchstaben beantworten zwei verschiedene Fragen. Beim L steht der Operator in einer Klammer vor seinen Operanden, wie bei Lispy. Beim C steht er zwischen ihnen, wie in C-ähnlichen Ausdrücken. Die Stufe Int enthält Ganzzahlen, Plus und Minus. Die Erweiterung Expr behält diese Möglichkeiten und ergänzt unter anderem Mal, Geteilt und das Minus als Vorzeichen. Java kommt als dritte Ebene dazu: In Java schreibst du die Klassen für Lexer, Parser und Interpreter.",
+      "steps": [
+        {
+          "line": "L-Int: (- 8 3)     C-Int: 8 - 3",
+          "note": "Präfix und Infix drücken denselben Abzug aus."
+        },
+        {
+          "line": "L-Expr: (* 2 3)     C-Expr: 2 * 3",
+          "note": "Multiplikation setzt hier die höhere Sprachstufe voraus."
+        },
+        {
+          "line": "Java: new IntLiteral(8)",
+          "note": "So erzeugt die Implementierung ein Zahlenblatt."
+        }
+      ],
+      "start": 72.75,
+      "marks": [
+        0.0,
+        9.447999999999999,
+        18.895999999999997
+      ],
+      "voiceEnd": 101.094,
+      "end": 101.55
+    },
+    {
+      "title": "Aufgabe 1 · Ordne die Eingaben zu",
+      "kind": "task",
+      "tag": "Sprachdetektiv",
+      "voice": "Gesucht ist die kleinste passende Sprachstufe. Du siehst drei Texte. Entscheide für jeden zuerst, wo der Operator steht. Prüfe danach, ob diese Operation in der Int-Stufe schon existiert. Eine Besonderheit wartet im letzten Beispiel. Dafür musst du zählen, wie viele Operanden am Minus hängen. Sprich deine Entscheidungen aus und begründe mindestens eine. Wenn du noch überlegst, halte hier kurz an.",
+      "steps": [
+        {
+          "line": "A    8 - 3",
+          "note": "Welche kleinste Sprachstufe akzeptiert A?"
+        },
+        {
+          "line": "B    (* 8 3)",
+          "note": "Welche kleinste Sprachstufe akzeptiert B?"
+        },
+        {
+          "line": "C    (- 5)",
+          "note": "Ist das bereits L-Int?"
+        }
+      ],
+      "start": 101.55,
+      "marks": [
+        0.0,
+        8.559999999999997,
+        17.119999999999994
+      ],
+      "voiceEnd": 127.22999999999999,
+      "end": 133.25
+    },
+    {
+      "title": "Warum eine einzige 5 den Unterschied macht",
+      "kind": "solve",
+      "tag": "Auflösung 1",
+      "voice": "A gehört schon zu C-Int: Zwei Zahlen stehen links und rechts vom Minus. B sieht an der Klammer nach Lispy aus. Weil ein Stern vorkommt, brauchst du L-Expr. Bei C steht vorn wieder ein Minus, diesmal mit nur einem Operanden. Das ist eine Vorzeichenumkehr. L-Int erwartet nach seinem Minus mindestens zwei Operanden, deshalb brauchst du für genau diesen Text L-Expr. Der Wert minus fünf war trotzdem bereits in L-Int darstellbar. Dafür schreibst du null minus fünf.",
+      "steps": [
+        {
+          "line": "8 - 3 → C-Int",
+          "note": "Infix mit einer bekannten Int-Operation"
+        },
+        {
+          "line": "(* 8 3) → L-Expr",
+          "note": "Präfix mit Multiplikation"
+        },
+        {
+          "line": "(- 5) → L-Expr; (- 0 5) → L-Int",
+          "note": "Gleicher Wert, unterschiedliche erlaubte Formen"
+        }
+      ],
+      "start": 133.25,
+      "marks": [
+        0.0,
+        9.863999999999995,
+        19.72799999999999
+      ],
+      "voiceEnd": 162.84199999999998,
+      "end": 163.3
+    },
+    {
+      "title": "Eine Grammatik lesen wie eine Anleitung",
+      "kind": "explain",
+      "tag": "Syntax",
+      "voice": "Hier ist die L-Int-Regel für Addition. Lies von links nach rechts. Die zitierten Zeichen müssen wirklich im Programmtext vorkommen. Das Wort eform steht für irgendeinen gültigen Ausdruck. Nach dem Plus brauchst du erst einen Ausdruck und dann einen oder mehrere weitere. Damit ist eine Summe mit zwei Operanden gültig, mit einem einzigen nicht. Da eform wieder vorkommen darf, kann auch eine ganze Subtraktion ein Operand sein. Die Startregel verlangt anschließend das Eingabeende.",
+      "steps": [
+        {
+          "line": "eform ::= '(' '+' eform eform+ ')'",
+          "note": "Gezeigt ist die Additionsalternative von L-Int."
+        },
+        {
+          "line": "(+ 1 (- 7 3))",
+          "note": "Die rechte Teilrechnung zählt als EIN Operand."
+        },
+        {
+          "line": "lint ::= eform EOF",
+          "note": "Genau ein vollständiger Ausdruck, dann Eingabeende"
+        }
+      ],
+      "start": 163.3,
+      "marks": [
+        0.0,
+        9.703999999999999,
+        19.407999999999998
+      ],
+      "voiceEnd": 192.412,
+      "end": 192.9
+    },
+    {
+      "title": "Aufgabe 2 · Akzeptieren oder ablehnen?",
+      "kind": "task",
+      "tag": "Grammatiktest",
+      "voice": "Spiele für drei Eingaben den L-Int-Parser. Eine ist gültig, obwohl in ihr vier Zahlenzeichen vorkommen. Bei einer anderen fehlt etwas, obwohl alle Klammern geschlossen sind. Und in der letzten ist der erste Ausdruck vollständig. Gesucht ist für jeden Text ein kurzer Beweis. Zähle auf der äußersten Ebene komplette Ausdrücke, nicht einzelne Ziffern. Benenne bei jeder Ablehnung die Regel, an der der Versuch scheitert.",
+      "steps": [
+        {
+          "line": "A    (+ 12 (- 7 3))",
+          "note": "Wie viele Operanden hat das äußere Plus?"
+        },
+        {
+          "line": "B    (+ 12)",
+          "note": "Was fehlt vor der rechten Klammer?"
+        },
+        {
+          "line": "C    (+ 1 2) 3",
+          "note": "Was erwartet die Startregel nach der Klammer?"
+        }
+      ],
+      "start": 192.9,
+      "marks": [
+        0.0,
+        8.344000000000003,
+        16.688000000000006
+      ],
+      "voiceEnd": 217.93200000000002,
+      "end": 223.95
+    },
+    {
+      "title": "Den Fehler am ersten falschen Token erklären",
+      "kind": "solve",
+      "tag": "Auflösung 2",
+      "voice": "In A stehen direkt unter dem Plus die Zwölf und der gesamte Ausdruck sieben minus drei. Das sind zwei erlaubte Operanden. B beginnt gut, endet aber zu früh. Nachdem die Zwölf gelesen ist, fordert die Grammatik noch einen weiteren Ausdruck. Stattdessen sieht der Parser eine schließende Klammer. In C ist die Summe fertig. Jetzt erwartet die Startregel Ende der Eingabe. Das nächste Token ist aber eine Drei. Der Lexer darf alle Zeichen erfolgreich erkennen und der Parser trotzdem ablehnen.",
+      "steps": [
+        {
+          "line": "A   [12] + [(- 7 3)] → gültig",
+          "note": "Die eckigen Klammern markieren hier nur die zwei Operanden."
+        },
+        {
+          "line": "B   nach 12: erwartet eform, sieht )",
+          "note": "Die Mindestanzahl der Operanden ist verletzt."
+        },
+        {
+          "line": "C   nach (+ 1 2): erwartet EOF, sieht INT(3)",
+          "note": "Die 3 gehört zu keinem vollständigen Einzelprogramm."
+        }
+      ],
+      "start": 223.95,
+      "marks": [
+        0.0,
+        10.072000000000003,
+        20.144000000000005
+      ],
+      "voiceEnd": 254.166,
+      "end": 254.65
+    },
+    {
+      "title": "Der Baum erklärt die Bedeutung",
+      "kind": "explain",
+      "tag": "AST und Auswertung",
+      "voice": "Nimm die Subtraktion mit zwanzig, fünf und drei. In Lispy dürfen hier mehrere Operanden stehen. Im AST haben unsere Rechenknoten aber immer zwei Kinder. Baue zuerst einen Knoten aus zwanzig und fünf. Danach wird dieser ganze Knoten das linke Kind einer neuen Subtraktion mit drei. Das heißt Linksfaltung. Der Interpreter folgt anschließend dem Baum: Er wertet das linke Kind zu fünfzehn aus, das rechte zu drei und bildet die Differenz zwölf. Eine andere Gruppierung wäre ein anderer Baum.",
+      "steps": [
+        {
+          "line": "(- 20 5 3)",
+          "note": "Ein Operator, drei Operanden im Text"
+        },
+        {
+          "line": "Sub(Sub(20, 5), 3)",
+          "note": "Der bisherige Baum wird das linke Kind des nächsten Knotens."
+        },
+        {
+          "line": "(20 - 5) - 3 = 12",
+          "note": "Mit 20 - (5 - 3) käme stattdessen 18 heraus."
+        }
+      ],
+      "start": 254.65,
+      "marks": [
+        0.0,
+        10.264000000000001,
+        20.528000000000002
+      ],
+      "voiceEnd": 285.442,
+      "end": 285.9
+    },
+    {
+      "title": "Der Java-Zweig für die Subtraktion",
+      "kind": "explain",
+      "tag": "Praktische Umsetzung",
+      "voice": "Das Übungsblatt verlangt die Auswertung der Subtraktion. Im Java-Zweig zerlegt das Record-Pattern den Knoten in seine zwei Kinder. Links kann ein ganzer Baum stehen. Darum muss eval erst den Wert des linken Kindes berechnen; dasselbe gilt rechts. Die Hilfsmethode asInt holt die Zahl aus dem zurückgegebenen Wertobjekt. Erst mit diesen zwei Zahlen funktioniert die Java-Subtraktion. Yield liefert den Ergebniswert des Zweigs an die umgebende switch-Expression.",
+      "steps": [
+        {
+          "line": "case SubExpr(var l, var r) -> {",
+          "note": "Ausschnitt aus dem switch in eval(Expr expr)"
+        },
+        {
+          "line": "int a = asInt(eval(l));",
+          "note": "Zahlenwert des ganzen linken Teilbaums holen."
+        },
+        {
+          "line": "int b = asInt(eval(r));",
+          "note": "Rechten Teilbaum separat auswerten."
+        },
+        {
+          "line": "yield new IntVal(a - b); }",
+          "note": "Die Reihenfolge links minus rechts bleibt erhalten."
+        }
+      ],
+      "start": 285.9,
+      "marks": [
+        0.0,
+        6.798000000000002,
+        13.596000000000004,
+        20.394000000000005
+      ],
+      "voiceEnd": 313.092,
+      "end": 313.55
+    },
+    {
+      "title": "Aufgabe 3 · Vom Text bis zum Wert",
+      "kind": "task",
+      "tag": "Transfer",
+      "voice": "Schreibe für diese Eingabe erst die Sprache hin. Bestimme dann die äußerste Operation, ihre beiden Kinder und den Ergebniswert. Achte besonders auf das Minus vor der Sieben: Dieses Minus hat nur einen Operanden. Der Kurs übersetzt es beim Bauen des AST in eine normale Subtraktion. Bei der Division gelten Ganzzahlen wie in Java. Mache eine Vorhersage, bevor du den Lösungsweg siehst. Fallen dir zwei verschiedene Stellen ein, an denen eine falsche Reihenfolge das Ergebnis verändert?",
+      "steps": [
+        {
+          "line": "(/ (- 7) (+ 1 2))",
+          "note": "Gesucht: Sprachstufe, AST, Ergebnis"
+        },
+        {
+          "line": "Schritt 1   Äußerste Operation benennen",
+          "note": "Was liegt links, was liegt rechts?"
+        },
+        {
+          "line": "Schritt 2   Vorzeichen und Division beachten",
+          "note": "Wohin wird bei negativen Werten gekürzt?"
+        }
+      ],
+      "start": 313.55,
+      "marks": [
+        0.0,
+        9.767999999999992,
+        19.535999999999984
+      ],
+      "voiceEnd": 342.854,
+      "end": 348.9
+    },
+    {
+      "title": "Warum hier minus zwei herauskommt",
+      "kind": "solve",
+      "tag": "Auflösung 3",
+      "voice": "Das ist L-Expr. Die äußere Klammer beginnt mit Geteilt, also steht die Division an der Wurzel. Links wurde nur ein Operand mit Minus geschrieben. Beim Erzeugen des Baums bekommt die vorhandene Subtraktion eine Null links und die Sieben rechts. Diese Umformung heißt Desugaring. Rechts ist eine gewöhnliche Addition mit dem Wert drei. Nun rechnet der Interpreter minus sieben geteilt durch drei. Bei Ganzzahldivision wird der Nachkommateil in Richtung null abgeschnitten. Das liefert minus zwei. Vertauschst du die Divisionskinder, erhieltest du null.",
+      "steps": [
+        {
+          "line": "Div(Sub(0, 7), Add(1, 2))",
+          "note": "Die gesamte Summe ist das rechte Kind der Division."
+        },
+        {
+          "line": "Sub(0, 7) → -7     Add(1, 2) → 3",
+          "note": "Desugaring nutzt vorhandene Baumtypen."
+        },
+        {
+          "line": "-7 / 3 → -2",
+          "note": "Kürzen in Richtung 0, auch bei negativem Ergebnis"
+        }
+      ],
+      "start": 348.9,
+      "marks": [
+        0.0,
+        11.272000000000011,
+        22.544000000000022
+      ],
+      "voiceEnd": 382.716,
+      "end": 383.2
+    },
+    {
+      "title": "Aufgabe 4 · Wo sitzt der Fehler?",
+      "kind": "task",
+      "tag": "Diagnose",
+      "voice": "Jetzt kommt die typische Diagnosefrage. Du schickst zwei Programme durch die L-Expr-Pipeline. Beim ersten lässt sich jedes Zeichen einem bekannten Token zuordnen. Beim zweiten sind sogar alle Operanden an ihrem Platz. Trotzdem gibt es bei beiden kein gültiges Ergebnis. Zeige für jeden Fehler die früheste zuständige Phase. Formuliere außerdem einen Test, der zwei Interpreter unterscheidet, von denen einer versehentlich immer rechts durch links teilt.",
+      "steps": [
+        {
+          "line": "A    (* 2)",
+          "note": "Welche Phase erkennt das Problem?"
+        },
+        {
+          "line": "B    (/ 1 (- 3 3))",
+          "note": "Wann wird das Problem überhaupt sichtbar?"
+        },
+        {
+          "line": "Test gegen vertauschte Kinder",
+          "note": "Suche verschiedene Operanden."
+        }
+      ],
+      "start": 383.2,
+      "marks": [
+        0.0,
+        9.064000000000002,
+        18.128000000000004
+      ],
+      "voiceEnd": 410.392,
+      "end": 416.4
+    },
+    {
+      "title": "Klausurantwort mit überprüfbarem Grund",
+      "kind": "solve",
+      "tag": "Auflösung 4",
+      "voice": "Bei A liefert der Lexer Klammer, Stern, Zwei und Klammer. Die Zeichen sind bekannt. Dem Parser fehlt ein zweiter Operand der Multiplikation. Bei B kann der Parser einen Baum bauen. Das rechte Kind ergibt beim Auswerten null. Erst die Ausführung der Ganzzahldivision löst den Laufzeitfehler aus. Für den Vertauschungstest reicht zwölf geteilt durch drei. Korrekt kommt vier heraus. Falsch herum würde drei durch zwölf auf null gekürzt. Damit beweist ein einziger gezielter Test den Unterschied.",
+      "steps": [
+        {
+          "line": "(* 2) → Syntaxfehler",
+          "note": "Nach dem ersten Operanden folgt bereits die schließende Klammer."
+        },
+        {
+          "line": "(/ 1 (- 3 3)) → Laufzeitfehler",
+          "note": "Die Auswertung des rechten Kindes ergibt den Teiler 0."
+        },
+        {
+          "line": "(/ 12 3) → 4; vertauscht: 3 / 12 → 0",
+          "note": "Ein guter Test unterscheidet richtige und fehlerhafte Implementierung."
+        }
+      ],
+      "start": 416.4,
+      "marks": [
+        0.0,
+        10.512,
+        21.024
+      ],
+      "voiceEnd": 447.936,
+      "end": 448.4
+    },
+    {
+      "title": "Drei Sätze für eine freie Antwort",
+      "kind": "memory",
+      "tag": "Abruftraining",
+      "voice": "Wenn du morgen eine Erklärung schreiben musst, benenne zuerst die Eingabesprache und die konkrete Regel. Zeige dann den kleinsten Baum, der die Gruppierung sichtbar macht. Zum Schluss werte genau diesen Baum von den Kindern zur Wurzel aus. An minus sieben durch drei kannst du alle drei Ebenen üben: geklammerte Präfixschreibweise, Divisionsknoten mit einer Subtraktion links, ganzzahliger Wert minus zwei. Kannst du den Weg in beide Richtungen erklären, hast du mehr als das Rechenergebnis gelernt.",
+      "steps": [
+        {
+          "line": "Syntax: Welche Form darf ich schreiben?",
+          "note": "L-Int und L-Expr haben unterschiedliche erlaubte Formen."
+        },
+        {
+          "line": "AST: Was gehört zusammen?",
+          "note": "Operanden und ihre Reihenfolge bleiben im Baum sichtbar."
+        },
+        {
+          "line": "Semantik: Welchen Wert liefert dieser Baum?",
+          "note": "eval wertet die Kinder aus und führt die Operation aus."
+        }
+      ],
+      "start": 448.4,
+      "marks": [
+        0.0,
+        9.335999999999993,
+        18.671999999999986
+      ],
+      "voiceEnd": 476.40799999999996,
+      "end": 476.9
+    }
+  ],
+  "duration": 476.9,
+  "number": 1
+}

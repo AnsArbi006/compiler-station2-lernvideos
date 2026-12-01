@@ -1,0 +1,424 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.417
+Auf deinem Blatt steht achtzehn minus minus drei mal,
+
+00:00:02.417 --> 00:00:06.792
+in Klammern, vier minus eins. In der Klausur könnte daraus eine Frage
+
+00:00:06.792 --> 00:00:10.752
+zur Sprache, eine Lexeraufgabe, eine Baumskizze oder ein Programmierauftrag
+
+00:00:10.752 --> 00:00:14.878
+werden. Wir lösen eigene Aufgaben nach dem Muster von Blatt drei und
+
+00:00:14.878 --> 00:00:19.801
+vier. Lege Papier bereit. Pausiere bei jeder Frage und schreib deine
+
+00:00:19.801 --> 00:00:23.949
+Begründung auf. Wir überprüfen anschließend vier sichtbare Ergebnisse,
+
+00:00:23.949 --> 00:00:27.920
+den gültigen Text, den Tokenstrom, die Baumform und den Zahlenwert.
+
+00:00:29.200 --> 00:00:31.872
+Lass alle drei Eingaben durch dieselbe Sprache laufen.
+
+00:00:31.872 --> 00:00:35.926
+Beim ersten Fall ist das Atzeichen für unsere Rechensprache unbekannt.
+
+00:00:35.926 --> 00:00:39.842
+Schon beim Erkennen der Tokens muss ein Lexerfehler gemeldet werden.
+
+00:00:40.624 --> 00:00:43.318
+Beim zweiten Fall ist jedes Zeichen als Token bekannt.
+
+00:00:43.318 --> 00:00:47.394
+Nach dem Plus erwartet die Grammatik aber den Anfang eines Operanden.
+
+00:00:47.394 --> 00:00:51.752
+Die schließende Klammer passt nicht. Hier meldet der Parser einen
+
+00:00:51.752 --> 00:00:52.505
+Syntaxfehler.
+
+00:00:53.272 --> 00:00:55.922
+Beim dritten Fall sind Zeichen und Reihenfolge gültig.
+
+00:00:55.922 --> 00:01:00.717
+Auch der Baum ist vollständig. Erst beim Auswerten des rechten Teilbaums
+
+00:01:00.717 --> 00:01:04.345
+entsteht null. Durch diesen Wert kann unser Ganzzahlinterpreter nicht
+
+00:01:04.345 --> 00:01:04.754
+teilen.
+
+00:01:05.512 --> 00:01:08.184
+Schreibe im Test jeweils die erwartete Fehlerart auf.
+
+00:01:08.184 --> 00:01:11.242
+Ein Test, der bloß irgendeinen Fehler verlangt,
+
+00:01:11.242 --> 00:01:14.771
+könnte sogar bestehen, wenn der Parser eine gültige Rechnung zu Unrecht
+
+00:01:14.771 --> 00:01:18.642
+abweist. Die genaue Stufe gehört deshalb zur erwarteten Lösung.
+
+00:01:19.900 --> 00:01:23.860
+Hier sind drei kleine Programme. Ordne jeder Eingabe die früheste
+
+00:01:23.860 --> 00:01:28.008
+passende Sprachstufe aus L-Int, L-Expr, C-Int und C-Expr zu.
+
+00:01:28.008 --> 00:01:32.190
+Zwei meiner Beispiele bekommen für denselben Zahlenwert eine unterschiedliche
+
+00:01:32.190 --> 00:01:36.327
+Einstufung. Suche deshalb nach Merkmalen, die du im Text nachweisen
+
+00:01:36.327 --> 00:01:40.376
+kannst. Zeige für jede Antwort erst die Position des Operators,
+
+00:01:40.376 --> 00:01:43.484
+dann die verwendete Operation. Wenn du meinst,
+
+00:01:43.484 --> 00:01:46.449
+eine Klammer allein genüge zum Erkennen der Sprachfamilie,
+
+00:01:46.449 --> 00:01:48.219
+teste das am dritten Beispiel.
+
+00:01:55.050 --> 00:01:58.430
+Die erste Eingabe hat vorne in der Klammer ein Minus und danach zwei
+
+00:01:58.430 --> 00:02:03.479
+vollständige Operanden. L-Int reicht. Beim zweiten Text stehen beide
+
+00:02:03.479 --> 00:02:07.550
+Operatoren ebenfalls vorne. Das Sternchen und das Minus mit nur einem
+
+00:02:07.550 --> 00:02:11.931
+Operanden verlangen L-Expr. In der dritten Eingabe steht das Malzeichen
+
+00:02:11.931 --> 00:02:16.068
+zwischen zwei Operanden. Das Minus vor drei hat nur einen Operanden.
+
+00:02:16.068 --> 00:02:21.090
+Dafür genügt C-Expr. Dass die zweite und dritte Rechnung beide minus
+
+00:02:21.090 --> 00:02:25.194
+sechs ergeben, folgt aus ihrer Bedeutung. Die Grammatik legt jeweils
+
+00:02:25.194 --> 00:02:27.926
+separat fest, welche Schreibweise dafür erlaubt ist.
+
+00:02:29.150 --> 00:02:33.077
+Betrachte den Anfang unseres längeren Beispiels. Der Cursor zeigt
+
+00:02:33.077 --> 00:02:35.112
+auf die erste Eins, also Index null.
+
+00:02:35.112 --> 00:02:38.531
+Eine Ziffernschleife rückt bis zum ersten Zeichen weiter,
+
+00:02:38.531 --> 00:02:42.059
+das nicht zur Zahl gehört. Notiere den Startindex,
+
+00:02:42.059 --> 00:02:44.637
+den Endindex und das Lexem der ersten Zahl.
+
+00:02:44.637 --> 00:02:47.745
+Dann gib die nächsten drei Tokens nach dieser Zahl an.
+
+00:02:47.745 --> 00:02:52.269
+Die Leerzeichen werden übersprungen. Überlege, ob der Lexer schon
+
+00:02:52.269 --> 00:02:55.345
+entscheiden muss, welches der beiden Minuszeichen eine Subtraktion
+
+00:02:55.345 --> 00:02:55.964
+bezeichnet.
+
+00:03:02.750 --> 00:03:05.333
+Die Eins hat Index null, die Acht Index eins.
+
+00:03:05.333 --> 00:03:08.281
+Danach steht bei Index zwei das Leerzeichen.
+
+00:03:08.281 --> 00:03:11.898
+Als der Lexer es prüft, beendet er die Ziffernschleife.
+
+00:03:11.898 --> 00:03:14.841
+Der Endindex für substring ist genau zwei.
+
+00:03:14.841 --> 00:03:18.303
+Die Eins und die Acht ergeben zusammen das Lexem achtzehn.
+
+00:03:18.303 --> 00:03:22.164
+Die äußere Schleife behandelt jetzt das Leerzeichen und anschließend
+
+00:03:22.164 --> 00:03:26.135
+beide Minuszeichen. Ob ein Minus zwischen zwei Ausdrücken steht oder
+
+00:03:26.135 --> 00:03:29.332
+einen einzelnen Ausdruck einleitet, erkennt der Parser erst an der
+
+00:03:29.332 --> 00:03:30.416
+jeweiligen Position.
+
+00:03:31.650 --> 00:03:34.277
+Unser Parser verwendet expr für Plus und Minus,
+
+00:03:34.277 --> 00:03:36.645
+term für Mal und Geteilt, atom für Zahl,
+
+00:03:36.645 --> 00:03:41.174
+Klammer und Vorzeichen. Verfolge beide Minuszeichen direkt nach achtzehn.
+
+00:03:41.174 --> 00:03:45.234
+Welche Methode sieht das erste und wer erhält danach das zweite?
+
+00:03:45.234 --> 00:03:49.117
+Skizziere anschließend nur die Wurzel des gesamten Baums und deren
+
+00:03:49.117 --> 00:03:52.911
+zwei Kinder. Bei dem rechten Kind darfst du Platz für eine weitere
+
+00:03:52.911 --> 00:03:56.871
+Teilrechnung lassen. Gefragt ist die Struktur, die der Interpreter
+
+00:03:56.871 --> 00:03:57.878
+später auswertet.
+
+00:04:04.700 --> 00:04:07.582
+Zuerst liefert parseTerm an parseExpr die achtzehn.
+
+00:04:07.582 --> 00:04:11.846
+Jetzt darf parseExpr ein binäres Minus verbrauchen und fordert einen
+
+00:04:11.846 --> 00:04:15.187
+vollständigen rechten Term. Der ruft parseAtom auf.
+
+00:04:15.187 --> 00:04:18.660
+An dieser Position erwartet der Parser einen Operanden.
+
+00:04:18.660 --> 00:04:21.746
+Das nächste Minus startet deshalb ein Vorzeichen.
+
+00:04:21.746 --> 00:04:24.910
+Der Baustein für minus drei wird null minus drei.
+
+00:04:24.910 --> 00:04:29.977
+Das Sternchen gehört zur Termmethode. Sie verbindet diesen Vorzeichenbaum
+
+00:04:29.977 --> 00:04:34.014
+mit dem Klammerinhalt. Erst jetzt besitzt die äußere Subtraktion ihren
+
+00:04:34.014 --> 00:04:35.618
+vollständigen rechten Operanden.
+
+00:04:36.850 --> 00:04:39.997
+In einer kleinen Zusatzsprache kann ein Bezeichner allein als Wert
+
+00:04:39.997 --> 00:04:43.294
+stehen oder zusammen mit Klammern einen parameterlosen Aufruf bilden.
+
+00:04:43.294 --> 00:04:48.045
+Die Startregel verlangt anschließend das Eingabeende. Prüfe die Regel
+
+00:04:48.045 --> 00:04:51.662
+mit genau einem Token Vorschau. Nenne das konkrete Token,
+
+00:04:51.662 --> 00:04:55.390
+bei dem zwei Alternativen passen. Ändere die Grammatik so,
+
+00:04:55.390 --> 00:04:57.812
+dass der Parser dieses Token nur einmal verbraucht.
+
+00:04:57.812 --> 00:05:01.872
+Entscheide anschließend, ob du dazu Linksrekursion entfernen musst.
+
+00:05:01.872 --> 00:05:05.722
+Begründe das durch einen Blick auf die linken Seiten der Alternativen.
+
+00:05:12.500 --> 00:05:15.216
+Beide Alternativen beginnen mit demselben Terminal ID.
+
+00:05:15.216 --> 00:05:18.628
+Das eine Vorschautoken reicht dort für die Auswahl nicht aus.
+
+00:05:18.628 --> 00:05:22.124
+Ziehen wir dieses gemeinsame Präfix vor die Alternative,
+
+00:05:22.124 --> 00:05:25.133
+bleibt nur noch die Entscheidung über das optionale Klammerpaar.
+
+00:05:25.133 --> 00:05:29.325
+Nach ID sehen wir entweder eine öffnende Klammer oder in dieser Startregel
+
+00:05:29.325 --> 00:05:33.142
+das Eingabeende. Bei einer Klammer muss anschließend auch die schließende
+
+00:05:33.142 --> 00:05:37.223
+erscheinen. Somit akzeptiert die neue Grammatik f und f Klammer auf
+
+00:05:37.223 --> 00:05:40.254
+Klammer zu, während eine offene Klammer ohne Abschluss einen Fehler
+
+00:05:40.254 --> 00:05:40.686
+liefert.
+
+00:05:41.950 --> 00:05:45.164
+Du erweiterst einen Java-Interpreter für ganzzahlige Ausdrücke.
+
+00:05:45.164 --> 00:05:48.665
+In einem Switch mit Pattern Matching steht bereits der Fall für die
+
+00:05:48.665 --> 00:05:53.222
+Multiplikation. Ein DivExpr enthält links und rechts jeweils einen
+
+00:05:53.222 --> 00:05:57.370
+Ausdruck, möglicherweise selbst wieder einen Baum. Schreibe den Rumpf
+
+00:05:57.370 --> 00:06:01.408
+für den neuen Divisionsfall. Die vorhandene Methode eval liefert einen
+
+00:06:01.408 --> 00:06:05.755
+Value; asInt entnimmt dessen Ganzzahl. Nenne anschließend die Ergebnisse
+
+00:06:05.755 --> 00:06:08.510
+für minus neun durch zwei und neun durch minus zwei.
+
+00:06:08.510 --> 00:06:10.977
+Was passiert bei drei durch null?
+
+00:06:17.800 --> 00:06:21.672
+Die Operanden sind zunächst Bäume. Werte beide rekursiv aus,
+
+00:06:21.672 --> 00:06:25.211
+damit auch Summen oder weitere Divisionen als Operanden funktionieren.
+
+00:06:25.211 --> 00:06:29.835
+asInt liefert daraus die zwei Java-int-Werte. Im Switchblock gibt
+
+00:06:29.835 --> 00:06:33.021
+yield den verpackten Quotienten als Ergebnis dieses Falls zurück.
+
+00:06:33.021 --> 00:06:37.158
+Bei einem negativen Operanden ist der Quotient hier minus viereinhalb
+
+00:06:37.158 --> 00:06:41.030
+vor dem Abschneiden. Beide Beispiele ergeben deshalb minus vier.
+
+00:06:41.030 --> 00:06:45.256
+Durch null teilen mit int löst in Java eine ArithmeticException aus.
+
+00:06:45.256 --> 00:06:49.105
+Die Grammatik kann die Zeichenfolge drei geteilt durch null trotzdem
+
+00:06:49.105 --> 00:06:50.621
+als gültigen Ausdruck erkennen.
+
+00:06:51.900 --> 00:06:54.749
+Ein Student testet die Eingabe acht durch vier durch zwei.
+
+00:06:54.749 --> 00:06:58.050
+Er erwartet eins, aber die Ausgabe lautet vier.
+
+00:06:58.050 --> 00:07:02.475
+Der Lexer liefert die abgebildeten Tokens. Außerdem kannst du den
+
+00:07:02.475 --> 00:07:06.524
+fertigen AST inspizieren. Entscheide zuerst, ob du den Lexer,
+
+00:07:06.524 --> 00:07:09.787
+den Aufbau des Baums oder die Division im Interpreter untersuchen
+
+00:07:09.787 --> 00:07:13.935
+würdest. Begründe deine Entscheidung mit dem frühesten falschen Zwischenstand.
+
+00:07:13.935 --> 00:07:17.873
+Erfinde danach einen zweiten Testfall, dessen Ergebnis die beiden
+
+00:07:17.873 --> 00:07:19.953
+möglichen Gruppierungen ebenfalls unterscheidet.
+
+00:07:26.750 --> 00:07:30.832
+Der Tokenstrom stimmt. Der beobachtete Baum verlangt innen vier durch
+
+00:07:30.832 --> 00:07:35.257
+zwei, dann acht durch zwei. Für genau diesen Baum rechnet der Interpreter
+
+00:07:35.257 --> 00:07:38.575
+korrekt vier. Der Fehler liegt beim Aufbau des Baums.
+
+00:07:38.575 --> 00:07:42.524
+Bei einer Divisionskette soll der bisherige Teilbaum links bleiben.
+
+00:07:42.524 --> 00:07:46.473
+Ein direkter Parsertest vergleicht den erwarteten AST mit dem gebauten.
+
+00:07:46.473 --> 00:07:50.400
+Ein separater Interpretertest bekommt den erwarteten AST direkt.
+
+00:07:50.400 --> 00:07:55.345
+Probiere zwölf durch drei durch zwei. Links gruppiert ergibt das zwei,
+
+00:07:55.345 --> 00:07:59.858
+rechts gruppiert wegen ganzzahliger Division zwölf. Dieser Test unterscheidet
+
+00:07:59.858 --> 00:08:01.130
+die Gruppierungen ebenfalls.
+
+00:08:02.400 --> 00:08:05.791
+Zum Schluss drei kurze Fehlerfälle für die gleiche C-Expr-Sprache.
+
+00:08:05.791 --> 00:08:09.557
+Ein Fragezeichen gehört nicht zu unserem Alphabet von Zahlen,
+
+00:08:09.557 --> 00:08:13.119
+Operatoren und Klammern. Entscheide für jede Eingabe,
+
+00:08:13.119 --> 00:08:15.719
+in welcher Phase zuerst ein Fehler auffallen muss.
+
+00:08:15.719 --> 00:08:18.938
+Bei Fall zwei sind alle einzelnen Zeichen erlaubt.
+
+00:08:18.938 --> 00:08:23.141
+Überlege deshalb genauer, welche Forderung des Parsers verletzt wird.
+
+00:08:23.141 --> 00:08:27.146
+Notiere zu jeder Entscheidung einen Satz, der eine konkrete Regel
+
+00:08:27.146 --> 00:08:28.871
+oder eine konkrete Operation nennt.
+
+00:08:35.650 --> 00:08:38.642
+Beim Fragezeichen findet der Lexer keine passende Tokenregel.
+
+00:08:38.642 --> 00:08:42.154
+Bei vier plus eins zwei kann der Lexer alle Tokens liefern.
+
+00:08:42.154 --> 00:08:46.214
+Der Parser erkennt vier plus eins und verlangt danach das Eingabeende.
+
+00:08:46.214 --> 00:08:50.993
+Stattdessen wartet ein weiteres Zahlentoken. Bei der letzten Eingabe
+
+00:08:50.993 --> 00:08:53.471
+sind sowohl die Zeichen als auch die Baumform gültig.
+
+00:08:53.471 --> 00:08:56.502
+Erst die Auswertung des rechten Kindes ergibt null.
+
+00:08:56.502 --> 00:09:01.026
+Die Division scheitert zur Laufzeit. Wenn in der Prüfung nach einem
+
+00:09:01.026 --> 00:09:04.666
+Test gefragt wird, schreibe die Eingabe, die erwartete Phase und das
+
+00:09:04.666 --> 00:09:05.993
+konkrete Fehlersignal hin.

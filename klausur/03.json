@@ -1,0 +1,431 @@
+{
+  "title": "LL(1) entscheiden: zwei Konflikte, zwei Reparaturen",
+  "subtitle": "Lookahead, Linksfaktorisierung, Linksrekursion und FIRST/FOLLOW",
+  "source": [
+    "lecture/02-lint/05-rdparser.md",
+    "lecture/02-lint/02-grammar.md"
+  ],
+  "scenes": [
+    {
+      "kind": "explain",
+      "title": "Die Entscheidung an der Klammer",
+      "tag": "Einstieg",
+      "voice": "Du sollst einen Parser für Lispy schreiben. Auf dem Tisch liegen die Tokens für Klammer auf, Plus, acht, drei, Klammer zu. Eine zweite gültige Eingabe beginnt mit Klammer auf, Minus. Dein Java-Code soll schon an der ersten Klammer zwischen Addition und Subtraktion wählen. Welche Beobachtung spricht dagegen? Beide Eingaben zeigen dir an dieser Position genau dasselbe Token. Das ist der Konflikt. Um ihn zu begründen, brauchen wir die konkrete Stelle, das sichtbare Token und die beiden möglichen Regeln.",
+      "steps": [
+        {
+          "line": "(+ 8 3)     (- 8 3)",
+          "note": "Zwei gültige Eingaben mit verschiedenen Operatoren"
+        },
+        {
+          "line": "LPAREN · PLUS …",
+          "note": "Beim Start ist nur LPAREN sichtbar."
+        },
+        {
+          "line": "LPAREN · MINUS …",
+          "note": "Welche Alternative beginnt ebenfalls mit LPAREN?"
+        }
+      ],
+      "start": 0,
+      "marks": [
+        0.0,
+        10.376,
+        20.752
+      ],
+      "voiceEnd": 31.128,
+      "end": 31.6
+    },
+    {
+      "title": "Eine Entscheidung verschieben",
+      "tag": "Gemeinsamen Anfang ausklammern",
+      "kind": "explain",
+      "lab": 3,
+      "voice": "Zwei Regeln können mit einem Namen anfangen. Wir sehen nur diesen Namen. Die Eingabe könnte eine Zuweisung sein oder ein Aufruf. Keine der beiden Alternativen darf der Parser hier schon ausschließen. Beide Wege beginnen gleich. Wir schreiben den gemeinsamen Teil einmal hin und lassen den Rest offen. Jetzt wird das Namenstoken verbraucht. Zum ersten Mal steht der Cursor auf einem unterscheidenden Zeichen. Steht hier ein Gleichheitszeichen, wählt der Parser den oberen Ast. Steht eine öffnende Klammer da, nimmt er den unteren. In beiden Fällen reicht jetzt genau ein Token Vorschau. Probiere den Aufruf aus. Der Name ist bereits weg, die öffnende Klammer bestimmt den Ast, und eine schließende Klammer muss folgen. Ein fehlendes Ende bleibt ein Syntaxfehler. Faktorisieren schenkt der Sprache keine zusätzlichen Eingaben.",
+      "segments": [
+        "Zwei Regeln können mit einem Namen anfangen. Wir sehen nur diesen Namen. Die Eingabe könnte eine Zuweisung sein oder ein Aufruf. Keine der beiden Alternativen darf der Parser hier schon ausschließen.",
+        "Beide Wege beginnen gleich. Wir schreiben den gemeinsamen Teil einmal hin und lassen den Rest offen. Jetzt wird das Namenstoken verbraucht. Zum ersten Mal steht der Cursor auf einem unterscheidenden Zeichen.",
+        "Steht hier ein Gleichheitszeichen, wählt der Parser den oberen Ast. Steht eine öffnende Klammer da, nimmt er den unteren. In beiden Fällen reicht jetzt genau ein Token Vorschau.",
+        "Probiere den Aufruf aus. Der Name ist bereits weg, die öffnende Klammer bestimmt den Ast, und eine schließende Klammer muss folgen. Ein fehlendes Ende bleibt ein Syntaxfehler. Faktorisieren schenkt der Sprache keine zusätzlichen Eingaben."
+      ],
+      "steps": [
+        {
+          "line": "S → ID '=' INT | ID '(' ')'",
+          "note": "Ein Blick auf ID reicht noch nicht."
+        },
+        {
+          "line": "S → ID Rest",
+          "note": "Der Parser liest ID genau einmal."
+        },
+        {
+          "line": "Rest → '=' INT | '(' ')'",
+          "note": "Das nächste Token entscheidet."
+        },
+        {
+          "line": "ID '(' ')' → Aufruf",
+          "note": "Gleiche Sprache, später entschieden"
+        }
+      ],
+      "start": 31.6,
+      "marks": [
+        0.0,
+        12.36,
+        25.008000000000003,
+        35.61600000000001
+      ],
+      "voiceEnd": 81.83200000000001,
+      "end": 82.3
+    },
+    {
+      "kind": "explain",
+      "title": "Was die Eins in LL(1) zählt",
+      "tag": "Grundlage",
+      "voice": "LL eins liest den Tokenstrom von links nach rechts und entwickelt jeweils das linkeste offene Nichtterminal weiter. Ein Nichtterminal ist der Name einer Regel, zum Beispiel Ausdruck. Die Eins zählt genau ein Token für die aktuelle Entscheidung. Der Lexer hat zwei Ziffern in zweiundvierzig bereits zu einem Zahlentoken zusammengefasst. Ein Blick auf dieses Token reicht, um die Alternative Zahl zu wählen. Nach dem Verbrauchen rückt der Blick weiter. Der Parser darf also im ganzen Programm beliebig viele Tokens lesen.",
+      "steps": [
+        {
+          "line": "expr → INT | \"(\" expr \")\"",
+          "note": "expr ist eine Regel; INT und die Klammern sind Tokens."
+        },
+        {
+          "line": "42 → INT(\"42\")",
+          "note": "Ein Lookahead kann mehrere Zeichen umfassen."
+        },
+        {
+          "line": "peek() → ansehen",
+          "note": "match(INT) → erwarten und verbrauchen"
+        }
+      ],
+      "start": 82.3,
+      "marks": [
+        0.0,
+        9.944000000000003,
+        19.888000000000005
+      ],
+      "voiceEnd": 112.132,
+      "end": 112.6
+    },
+    {
+      "kind": "task",
+      "title": "Du entscheidest am Einstieg",
+      "tag": "Aufgabe 1",
+      "voice": "Du bekommst die Regel Atom gleich Zahl oder Klammer auf, Ausdruck, Klammer zu. Stell dir vor, du schreibst den Einstieg als Verzweigung in Java. Welche Alternative wählst du bei einem Zahlentoken? Welche bei einer öffnenden Klammer? Und was meldest du, wenn direkt am Anfang eine schließende Klammer kommt? Formuliere bei jeder Entscheidung auch einen Grund. Pausiere jetzt und schreibe drei kurze Antworten auf.",
+      "steps": [
+        {
+          "line": "atom → INT | \"(\" expr \")\"",
+          "note": "Jeder senkrechte Strich trennt Alternativen."
+        },
+        {
+          "line": "Lookahead: INT   /   LPAREN   /   RPAREN",
+          "note": "Wähle die Produktion oder melde einen Fehler."
+        },
+        {
+          "line": "Begründe jede Entscheidung.",
+          "note": "Welche Tokens können hier tatsächlich beginnen?"
+        }
+      ],
+      "start": 112.6,
+      "marks": [
+        0.0,
+        8.415999999999997,
+        16.831999999999994
+      ],
+      "voiceEnd": 137.84799999999998,
+      "end": 143.85
+    },
+    {
+      "kind": "solve",
+      "title": "FIRST liefert die Starts",
+      "tag": "Auflösung 1",
+      "voice": "Bei einer Zahl wählt der Parser den Zahlenzweig, denn dessen erstes Token ist immer INT. Die zweite Alternative beginnt zwingend mit einer öffnenden Klammer. Eine schließende Klammer kann am Anfang keiner Alternative stehen. Hier meldet der Parser also einen Syntaxfehler, etwa Zahl oder öffnende Klammer erwartet. Wir haben gerade FIRST-Mengen bestimmt. Sie enthalten mögliche erste Tokens einer Ableitung. Sind die Startmengen dieser beiden Alternativen getrennt, lässt sich die Entscheidung mit einem Token begründen.",
+      "steps": [
+        {
+          "line": "FIRST(INT) = {INT}",
+          "note": "INT → Zahlenzweig"
+        },
+        {
+          "line": "FIRST(\"(\" expr \")\") = {LPAREN}",
+          "note": "LPAREN → Klammerzweig"
+        },
+        {
+          "line": "RPAREN gehört zu keiner Startmenge.",
+          "note": "Syntaxfehler am aktuellen Token"
+        }
+      ],
+      "start": 143.85,
+      "marks": [
+        0.0,
+        9.832000000000003,
+        19.664000000000005
+      ],
+      "voiceEnd": 173.346,
+      "end": 173.8
+    },
+    {
+      "kind": "task",
+      "title": "Ein gemeinsamer Anfang",
+      "tag": "Aufgabe 2",
+      "voice": "Jetzt die schwierigere Lispy-Regel. Ein Ausdruck ist eine Zahl, eine geklammerte Addition oder eine geklammerte Subtraktion. In beiden Operationen müssen mindestens zwei Ausdrücke stehen. Zeige den Konflikt mit einem konkreten Token. Schreibe danach die Regel so um, dass die Entscheidung mit einem Token auskommt. Achtung auf die Anzahl der Operanden. Prüfe deinen Vorschlag mit einer Addition aus nur einem Operanden. Muss sie vorher und nachher dieselbe Behandlung erfahren?",
+      "steps": [
+        {
+          "line": "e → INT | \"(\" \"+\" args \")\" | \"(\" \"-\" args \")\"",
+          "note": "args steht für die Folge der Operanden."
+        },
+        {
+          "line": "args → e e (e)*",
+          "note": "Mindestens zwei vollständige Ausdrücke"
+        },
+        {
+          "line": "(+ 8 3)   /   (+ 8)",
+          "note": "Beide Fälle an der neuen Regel prüfen."
+        }
+      ],
+      "start": 173.8,
+      "marks": [
+        0.0,
+        9.655999999999997,
+        19.311999999999994
+      ],
+      "voiceEnd": 202.768,
+      "end": 208.8
+    },
+    {
+      "kind": "solve",
+      "title": "Den gemeinsamen Teil einmal lesen",
+      "tag": "Auflösung 2",
+      "voice": "In der ursprünglichen Regel beanspruchen die Additions- und die Subtraktionsalternative beide die öffnende Klammer als Start. Wir schreiben die Klammer einmal und ziehen die Wahl des Operators an die Stelle dahinter. Nach dem Verbrauchen der Klammer ist Plus oder Minus das aktuelle Token. Die Entscheidung gelingt jetzt mit einem einzigen Blick. Zwei Ausdrücke in der Operandenregel bleiben Pflicht. Bei Plus acht und schließender Klammer fehlt deshalb der zweite Operand. Das Umformen heißt Linksfaktorisierung.",
+      "steps": [
+        {
+          "line": "e → INT | \"(\" op args \")\"",
+          "note": "Am Einstieg unterscheiden sich INT und LPAREN."
+        },
+        {
+          "line": "op → \"+\" | \"-\"",
+          "note": "Nach LPAREN entscheidet das neue Lookahead."
+        },
+        {
+          "line": "args → e e (e)*",
+          "note": "(+ 8) scheitert, weil ein zweiter Ausdruck fehlt."
+        }
+      ],
+      "start": 208.8,
+      "marks": [
+        0.0,
+        9.744,
+        19.488
+      ],
+      "voiceEnd": 238.032,
+      "end": 238.5
+    },
+    {
+      "kind": "explain",
+      "title": "Eine Regel wird zu Java",
+      "tag": "Umsetzung",
+      "voice": "So setzt du die neue Operatorregel in Java um. Im Beispiel gibt peekKind die Art des aktuellen Tokens zurück. Im Pluszweig prüft und verbraucht match das Plus. Danach gibt die Methode die passende Tokenart an den Aufrufer zurück. Der Minuszweig funktioniert genauso. Im Fehlerfall nennt die Meldung die erwarteten Operatoren. Beim Aufruf von parseOp wurde die öffnende Klammer schon verbraucht. Wer sie hier ein zweites Mal erwartet, verwirft jede gültige Addition.",
+      "steps": [
+        {
+          "line": "if (peekKind() == PLUS) {",
+          "note": "Methode parseOp, Rückgabetyp Kind"
+        },
+        {
+          "line": "  match(PLUS); return PLUS; }",
+          "note": "Beim Rücksprung steht der Cursor nach dem Operator."
+        },
+        {
+          "line": "if (peekKind() == MINUS) { match(MINUS); return MINUS; }",
+          "note": "Zweite zulässige Alternative"
+        },
+        {
+          "line": "throw new IllegalArgumentException(\"Operator erwartet\");",
+          "note": "Alle übrigen Tokens sind hier ein Fehler."
+        }
+      ],
+      "start": 238.5,
+      "marks": [
+        0.0,
+        7.182000000000002,
+        14.364000000000004,
+        21.546000000000006
+      ],
+      "voiceEnd": 267.228,
+      "end": 267.7
+    },
+    {
+      "kind": "task",
+      "title": "Ein Parser, der beim ersten Token bleibt",
+      "tag": "Aufgabe 3",
+      "voice": "Ein anderer Parser soll eine Kette aus Zahlen und Minuszeichen lesen. Seine Grammatik lautet E wird zu E minus INT oder INT. Der Programmierer setzt die erste Alternative wörtlich um. Links ruft er sofort wieder parse E auf. Die Eingabe beginnt mit zehn. Zeichne auf, welches Token beim ersten und beim zweiten Aufruf jeweils sichtbar ist. Welcher Schritt müsste als Erstes passieren, damit der Cursor überhaupt vorankommt? Suche dann eine wiederholbare Fortsetzung.",
+      "steps": [
+        {
+          "line": "E → E \"-\" INT | INT",
+          "note": "E ist dieselbe Regel, die gerade bearbeitet wird."
+        },
+        {
+          "line": "10 - 3 - 2",
+          "note": "Verfolge den Cursor in den ersten zwei Aufrufen."
+        },
+        {
+          "line": "Expr left = parseE();",
+          "note": "Welche Anweisung könnte vor diesem Aufruf etwas verbrauchen?"
+        }
+      ],
+      "start": 267.7,
+      "marks": [
+        0.0,
+        9.680000000000007,
+        19.360000000000014
+      ],
+      "voiceEnd": 296.74,
+      "end": 302.75
+    },
+    {
+      "kind": "solve",
+      "title": "Zuerst eine Basis, dann die Fortsetzung",
+      "tag": "Auflösung 3",
+      "voice": "Der erste Aufruf sieht das Zahlentoken zehn. Der zweite Aufruf sieht ebenfalls zehn. Kein Aufruf kam bis zum Minus oder zur Zahl. Bei wörtlicher Umsetzung wächst der Aufrufstapel an, bis der Parser scheitert. Hier liegt direkte Linksrekursion vor. Beginne mit der Alternative, die eine echte Basis liefert, also INT. Dahinter darf die Folge Minus und INT beliebig oft vorkommen. Damit akzeptiert die neue Grammatik zehn allein, zehn minus drei und jede längere gültige Kette.",
+      "steps": [
+        {
+          "line": "parseE@0 → parseE@0 → …",
+          "note": "Der Index bleibt gleich."
+        },
+        {
+          "line": "E → INT Rest",
+          "note": "Die erste Zahl erzeugt sofort Fortschritt."
+        },
+        {
+          "line": "Rest → \"-\" INT Rest | ε",
+          "note": "ε ist das leere Wort; hier endet die Kette."
+        },
+        {
+          "line": "E → INT (\"-\" INT)*",
+          "note": "EBNF-Kurzform derselben Folge"
+        }
+      ],
+      "start": 302.75,
+      "marks": [
+        0.0,
+        7.403999999999996,
+        14.807999999999993,
+        22.21199999999999
+      ],
+      "voiceEnd": 332.366,
+      "end": 332.85
+    },
+    {
+      "kind": "explain",
+      "title": "Die Baumform nach der Reparatur",
+      "tag": "Baumaufbau",
+      "voice": "Die Wiederholung erklärt, was nach einer Zahl folgen darf. Für den binären Baum entscheidest du nun, welches Kind nach links kommt. Nenne den bisher gebauten Baum left. Anfangs ist das die zehn. Nach dem ersten Minus wird left zu zehn minus drei. Beim nächsten Minus hängt dieser ganze bisherige Baum links, rechts hängt die zwei. Die Auswertung ergibt fünf. Rechts gruppiert ergäbe die Rechnung neun. Damit prüft ein einziger Test zugleich die Baumform und den Unterschied im Ergebnis.",
+      "steps": [
+        {
+          "line": "Expr left = parseInt();",
+          "note": "Zuerst den Blattknoten für 10 bauen."
+        },
+        {
+          "line": "while (check(MINUS)) { match(MINUS);",
+          "note": "So lange fortsetzen, wie ein Minus folgt."
+        },
+        {
+          "line": "  left = new SubExpr(left, parseInt()); }",
+          "note": "Baum wächst mit jedem weiteren Operanden."
+        },
+        {
+          "line": "return left;",
+          "note": "(10 − 3) − 2 = 5"
+        }
+      ],
+      "start": 332.85,
+      "marks": [
+        0.0,
+        7.536000000000001,
+        15.072000000000003,
+        22.608000000000004
+      ],
+      "voiceEnd": 362.994,
+      "end": 363.45
+    },
+    {
+      "kind": "task",
+      "title": "Wann darf eine leere Alternative gelten?",
+      "tag": "Aufgabe 4",
+      "voice": "Wir ändern das Beispiel so, dass die gesamte Zahlenkette in Klammern steht. Nach der Zahl zehn sieht die Restregel ein Minus, eine schließende Klammer oder aus Versehen noch eine Zahl. Bei welchem Token muss sie weiterarbeiten? Bei welchem darf sie leer zurückkehren? Und bei welchem muss die Eingabe scheitern? Stelle dir die Testfälle Klammer zehn minus drei, Klammer zehn allein und Klammer zehn drei vor. Ergänze jeweils die schließende Klammer und prüfe deine Vermutung.",
+      "steps": [
+        {
+          "line": "S → \"(\" E \")\" EOF",
+          "note": "Eine vollständige Eingabe mit Klammerpaar"
+        },
+        {
+          "line": "E → INT R     R → \"-\" INT R | ε",
+          "note": "Nach der ersten Zahl entscheidet R."
+        },
+        {
+          "line": "Lookahead bei R: MINUS | RPAREN | INT",
+          "note": "Fortsetzen, leer zurückkehren oder Fehler?"
+        }
+      ],
+      "start": 363.45,
+      "marks": [
+        0.0,
+        9.255999999999991,
+        18.511999999999983
+      ],
+      "voiceEnd": 391.21799999999996,
+      "end": 397.25
+    },
+    {
+      "kind": "solve",
+      "title": "FOLLOW ist der erlaubte Anschluss",
+      "tag": "Auflösung 4",
+      "voice": "Minus startet die nichtleere Fortsetzung. Eine schließende Klammer darf auf E und damit auch auf seinen Rest folgen. In genau diesem Fall kann R die leere Alternative wählen. Die Klammer bleibt liegen, denn die äußere Regel S erwartet und verbraucht sie. Eine weitere Zahl ist weder ein Minus noch ein erlaubter Anschluss. Die Eingabe ist ungültig. FOLLOW beschreibt, welche Tokens nach dem vollständig gelesenen Nichtterminal stehen dürfen. Bei einer leeren Alternative entscheidet diese Menge, wann die leere Wahl zulässig ist.",
+      "steps": [
+        {
+          "line": "FIRST(\"-\" INT R) = {MINUS}",
+          "note": "MINUS → Fortsetzung lesen"
+        },
+        {
+          "line": "FOLLOW(R) = {RPAREN}",
+          "note": "RPAREN → ε wählen; Cursor bleibt stehen"
+        },
+        {
+          "line": "INT → kein passender Zweig",
+          "note": "(10 3) ist ungültig."
+        }
+      ],
+      "start": 397.25,
+      "marks": [
+        0.0,
+        10.375999999999996,
+        20.751999999999992
+      ],
+      "voiceEnd": 428.378,
+      "end": 428.85
+    },
+    {
+      "kind": "memory",
+      "title": "Ein Konflikt braucht einen Zeugen",
+      "tag": "Prüfungsantwort",
+      "voice": "Formuliere deine Begründung morgen in drei Schritten. Benenne die Regel und das konkrete Token, an dem die Wahl unklar wird. Nenne anschließend die beiden Alternativen, die auf dieses Token passen. Beschreibe zum Schluss die passende Änderung. Gleicher Anfang: gemeinsamen Teil vorziehen und später entscheiden. Selbstaufruf ohne Fortschritt: Basis lesen und Fortsetzung wiederholen. Gibt es eine leere Alternative, überprüfe zusätzlich die zulässigen Folgetokens. Ein einzelner gemeinsamer Anfang beweist übrigens noch keine Mehrdeutigkeit der Sprache.",
+      "steps": [
+        {
+          "line": "Gemeinsamer Start → linksfaktorisieren",
+          "note": "Entscheidung hinter den gemeinsamen Teil verschieben."
+        },
+        {
+          "line": "Selbstaufruf vor Verbrauch → Linksrekursion beseitigen",
+          "note": "Basis + wiederholbare Fortsetzung"
+        },
+        {
+          "line": "Leere Alternative → FOLLOW berücksichtigen",
+          "note": "Pro Regel und Lookahead höchstens eine Wahl."
+        }
+      ],
+      "start": 428.85,
+      "marks": [
+        0.0,
+        11.0,
+        22.0
+      ],
+      "voiceEnd": 461.85,
+      "end": 462.3
+    }
+  ],
+  "duration": 462.3,
+  "number": 3
+}

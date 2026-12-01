@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Compilerbau · Java-Praxis</title>
+<style>
+:root { color-scheme: light; font-family: Nunito,ui-rounded,system-ui,sans-serif; color:#253323; background:#f6faf1 } *{box-sizing:border-box} body{max-width:48rem;margin:auto;padding:1.2rem;line-height:1.6} h1,h2,h3{line-height:1.15} h1{font-size:clamp(2rem,7vw,3rem)} h2{margin-top:2rem} a{color:#175b46} .zip{display:inline-block;background:#285e25;color:white;border-radius:12px;padding:.7rem 1rem;font-weight:700;text-decoration:none;box-shadow:0 3px #153d16} article,details{border:2px solid #d2dfc8;border-radius:15px;background:white;padding:1rem;margin:1rem 0} article h3{margin:0} details{border-width:1px;background:#f8fbf6} summary{cursor:pointer;font-weight:700} pre{background:#1b2c26;color:white;border-radius:10px;padding:.9rem;overflow:auto;line-height:1.5} code{font-size:.94em} a:focus-visible,summary:focus-visible{outline:3px solid #1477a9;outline-offset:3px} .note{font-size:.94rem;color:#42513d}
+</style>
+<main><h1>Vom Text bis zum Wert</h1><p>Schreibe fünf fehlende Teile eines kleinen Compilers in Java. Die Eingabe <code>-(1+2)*4 + 19/3</code> gehört zu C-Expr. Der fertige Interpreter soll dafür <strong>−6</strong> liefern.</p><a class="zip" href="Compilerbau-Praxis.zip" download>Java-Übung mit Tests herunterladen</a>
+<h2>Im Terminal beginnen</h2><p>Entpacke die ZIP-Datei und öffne den Ordner <code>Compilerbau-Praxis</code> in VS Code. Voraussetzung ist ein JDK ab Version 17. Führe diese Befehle im Terminal dieses Ordners aus.</p>
+<pre>mkdir out
+javac -encoding UTF-8 -d out starter/MiniCompiler.java tests/PraxisTests.java
+java -cp out PraxisTests</pre>
+<p>Der Starter kompiliert. Einige Tests schlagen zunächst wegen der offenen Aufgaben fehl. Bearbeite <code>starter/MiniCompiler.java</code>, kompiliere nach jeder Änderung erneut und starte die Tests. Die Gruppen A bis E helfen dir, einen Fehler einzugrenzen. Für die Parser-Tests brauchst du A und C. E kannst du anhand eines fertigen Testbaums auch separat lösen.</p>
+<h2>Die Regeln der Übung</h2>
+<pre>start = expr EOF
+expr  = term (('+' | '-') term)*
+term  = atom (('*' | '/') atom)*
+atom  = INT | '-' atom | '(' expr ')'</pre>
+<p>Zahlen bestehen aus den Ziffern <code>0</code> bis <code>9</code>. Wir üben mit Literalen und Rechenergebnissen im Java-<code>int</code>-Bereich. Leerraum und Zeilenkommentare ab <code>//</code> werden übersprungen. Ein einzelner Schrägstrich bleibt das Divisionstoken.</p>
+<article><h3>A · Ein Zahlentoken lesen</h3><p>Für <code>12+89</code> soll der Lexer <code>INT("12")</code>, <code>PLUS("+")</code>, <code>INT("89")</code> und <code>EOF</code> liefern. Ergänze den Zweig <code>if (ziffer(c))</code>. Das Zeichen an <code>current</code> ist beim Eintritt noch ungelesen.</p><details><summary>Hinweis 1 · Cursorposition</summary><p>Nach der ersten Zahl soll <code>current</code> auf Index 2 stehen. Das Plus ist das erste ungelesene Zeichen. Prüfe vor jedem <code>charAt</code>, ob der Index noch innerhalb der Eingabe liegt.</p></details><details><summary>Auflösung A</summary><pre>while (current &lt; text.length() &amp;&amp; ziffer(text.charAt(current))) {
+    current++;
+}
+String lexem = text.substring(start, current);
+tokens.add(new Token(Art.INT, lexem, start));
+continue;</pre><p>Beim Plus wird die Bedingung falsch. Der Schleifenkörper bleibt aus und das Plus unverbraucht. Die rechte Grenze von <code>substring</code> ist exklusiv. Für das zweite Zahlentoken ist <code>start</code> jetzt 3. So entsteht aus dem Bereich [3,5) der Text <code>89</code>. Das <code>continue</code> beginnt die nächste Runde der äußeren Tokensammlung.</p></details></article>
+<article><h3>B · Das Ende verlangen</h3><p>Der Ausdruck <code>1+2</code> ist gültig. Welche zusätzliche Prüfung braucht der Parser, damit <code>1+2 3</code> abgelehnt wird? Ergänze die Methode <code>parse()</code>.</p><details><summary>Auflösung B</summary><pre>Expr baum = parseExpr();
+erwarte(Art.EOF);
+return baum;</pre><p>Nach dem ersten Ausdruck zeigt der Parser bei der fehlerhaften Eingabe auf das übrige Zahlentoken <code>3</code>. <code>erwarte</code> erkennt die Abweichung von EOF und meldet die Stelle. Der Lexer hat zuvor alle Zeichen erfolgreich erkannt.</p></details></article>
+<article><h3>C · Punkt vor Strich im Parser</h3><p>Schreibe <code>parseTerm()</code>. Bei <code>1+2*3</code> fordert das Plus einen vollständigen Term an. Dieser soll die Multiplikation als einen Teilbaum zurückgeben. Bei <code>8/4/2</code> soll <code>Div(Div(8,4),2)</code> entstehen.</p><details><summary>Hinweis · Das Muster steht im Starter</summary><p>Lies die fertige Methode <code>parseExpr()</code>. Welche Methode musst du auf der tieferen Stufe aufrufen? Welche zwei Operatoren darfst du in der Schleife verbrauchen?</p></details><details><summary>Auflösung C</summary><pre>Expr links = parseAtom();
+while (peek().art() == Art.MAL || peek().art() == Art.GETEILT) {
+    Art op = lies().art();
+    Expr rechts = parseAtom();
+    links = new Rechen(op, links, rechts);
+}
+return links;</pre><p>Der erste Divisionsknoten verbindet 8 und 4. Bei der nächsten Runde wird genau dieser Knoten zum linken Kind der zweiten Division. Das ergibt (8 ÷ 4) ÷ 2 = 1. Bei Plus oder Minus gibt die Methode ihren Teilbaum zurück. Das nächste Token bleibt für <code>parseExpr()</code> stehen.</p></details></article>
+<article><h3>D · Unäres Minus und Desugaring</h3><p>Ergänze den Minuszweig von <code>parseAtom()</code>. Bei <code>-1+2</code> soll nur die 1 negiert werden. Bei <code>-(1+2)</code> muss die gesamte Summe negiert werden.</p><details><summary>Auflösung D</summary><pre>Expr operand = parseAtom();
+return new Rechen(Art.MINUS, new Zahl(0), operand);</pre><p>Das erste Minus wurde vor der Lücke bereits verbraucht. Im ersten Beispiel erkennt <code>parseAtom()</code> die einzelne 1 und lässt das Plus stehen. Im zweiten Beispiel sieht es eine öffnende Klammer. Deren Regel lässt einen vollständigen inneren Ausdruck lesen und erwartet die schließende Klammer. Der gesamte Plusknoten wird zum rechten Kind von <code>0 − operand</code>.</p></details></article>
+<article><h3>E · Den Divisionsknoten auswerten</h3><p>Beide Kinder wurden in <code>eval</code> bereits rekursiv zu Java-Ganzzahlen ausgewertet. Schreibe den richtigen switch-Zweig. Was ergibt <code>-9/2</code>? Was passiert bei <code>1/(3-3)</code>?</p><details><summary>Auflösung E</summary><pre>case GETEILT -&gt; a / b;</pre><p>Die Java-Operanden <code>a</code> und <code>b</code> sind <code>int</code>. Bei −9 ÷ 2 wird der Nachkommateil in Richtung null abgeschnitten, das Ergebnis ist −4. Im zweiten Beispiel liefert die innere Subtraktion den Teiler null. Die Division löst eine <code>ArithmeticException</code> aus. Die Syntax war trotzdem gültig.</p></details></article>
+<h2>Den ganzen Weg prüfen</h2><pre>java -cp out MiniCompiler "-(1+2)*4 + 19/3"</pre><p>Lies die drei Ausgaben von oben nach unten. Die Klammer ergibt 3, das Vorzeichen −3, die Multiplikation −12. Der rechte Term liefert 6. Erst der oberste Plusknoten verbindet beides zu −6. Ein korrekter Wert allein verrät noch nicht, ob dein Parser den richtigen Baum erzeugt. Die Tests vergleichen deshalb auch konkrete Tokens und Baumformen.</p>
+<p>Mit der Musterlösung:</p><pre>javac -encoding UTF-8 -d out loesung/MiniCompiler.java tests/PraxisTests.java
+java -cp out PraxisTests</pre><p>Die beiden Quellen heißen absichtlich gleich. Kompiliere pro Durchlauf genau eine Variante zusammen mit den Tests.</p>
+<p><a href="starter/MiniCompiler.java">Starter ansehen</a> · <a href="loesung/MiniCompiler.java">Musterlösung ansehen</a> · <a href="tests/PraxisTests.java">Tests ansehen</a></p><p class="note">Eigene Übung zu den Aufgaben der Vorlesung. <a href="https://github.com/Compiler-CampusMinden/CB-Vorlesung-Bachelor-W26/blob/master/homework/sheet03-lint.md">Blatt 3, Lexer und C-Int</a> · <a href="https://github.com/Compiler-CampusMinden/CB-Vorlesung-Bachelor-W26/blob/master/homework/sheet04-lexpr.md">Blatt 4, C-Expr und Division</a></p></main></html>

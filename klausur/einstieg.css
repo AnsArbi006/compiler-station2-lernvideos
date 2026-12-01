@@ -1,0 +1,5 @@
+.exam-entry { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px; padding:16px 20px; margin:18px 0; border:2px solid #d9c7ef; border-radius:17px; background:#f7f2ff; color:#4c365d }
+.exam-entry strong,.exam-entry span { display:block }
+.exam-entry strong { font-size:19px; font-weight:900 }.exam-entry span { margin-top:3px; font-size:14px }
+.exam-entry a { display:inline-flex; align-items:center; min-height:44px; padding:8px 15px; border:2px solid #c9b4e9; border-radius:12px; box-shadow:0 3px 0 #c9b4e9; background:#fff; color:#5f3d87; text-decoration:none; font-weight:900 }
+.exam-entry a:hover { background:#eee2ff }

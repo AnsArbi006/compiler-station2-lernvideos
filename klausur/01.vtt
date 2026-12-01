@@ -1,0 +1,388 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.169
+Auf dem Bildschirm stehen drei Dinge, die leicht durcheinandergeraten.
+
+00:00:03.169 --> 00:00:06.372
+Oben steht ein Programm in unserer kleinen Sprache.
+
+00:00:06.372 --> 00:00:09.137
+In der Mitte siehst du seine innere Darstellung.
+
+00:00:09.137 --> 00:00:13.838
+Unten steht das Ergebnis. Wenn auf dem Übungsblatt steht »Zeichnen
+
+00:00:13.838 --> 00:00:16.139
+Sie den AST«, wäre die Antwort fünf zu kurz.
+
+00:00:16.139 --> 00:00:19.491
+Gefragt ist die Struktur, aus der sich fünf ergibt.
+
+00:00:19.491 --> 00:00:23.186
+Bei »Werten Sie aus« gehst du einen Schritt weiter und berechnest
+
+00:00:23.186 --> 00:00:25.852
+den Wert. Halte beim Lernen immer fest,
+
+00:00:25.852 --> 00:00:27.301
+was du gerade liefern sollst.
+
+00:00:28.550 --> 00:00:31.166
+Am Anfang steht ein Text in unserer kleinen Sprache.
+
+00:00:31.166 --> 00:00:34.369
+Die Klammer und das Minus stehen wirklich in der Eingabe.
+
+00:00:34.369 --> 00:00:38.395
+Überlege, welche davon später noch im Rechenbaum vorkommen müssen.
+
+00:00:39.182 --> 00:00:43.109
+Der Lexer erkennt fünf Tokens. Er weiß an dieser Stelle nichts über
+
+00:00:43.109 --> 00:00:46.372
+das Ergebnis. Dass neun links und vier rechts stehen,
+
+00:00:46.372 --> 00:00:48.275
+bleibt durch ihre Reihenfolge erhalten.
+
+00:00:49.046 --> 00:00:51.142
+Der Parser hat die vollständige Form erkannt.
+
+00:00:51.142 --> 00:00:55.208
+Schau auf die beiden Äste. Die Neun wird das linke Kind,
+
+00:00:55.208 --> 00:00:59.123
+die Vier das rechte. Das Klammerpaar hat seine Aufgabe erfüllt.
+
+00:00:59.894 --> 00:01:03.655
+Jetzt erst rechnen wir. Der Interpreter folgt beiden Ästen,
+
+00:01:03.655 --> 00:01:06.929
+holt links neun und rechts vier und zieht rechts von links ab.
+
+00:01:06.929 --> 00:01:10.801
+Vertauschte Äste würden minus fünf liefern, obwohl dieselben Zahlen
+
+00:01:10.801 --> 00:01:11.509
+im Baum stehen.
+
+00:01:12.750 --> 00:01:16.644
+Die Buchstaben beantworten zwei verschiedene Fragen. Beim L steht
+
+00:01:16.644 --> 00:01:19.000
+der Operator in einer Klammer vor seinen Operanden,
+
+00:01:19.000 --> 00:01:22.142
+wie bei Lispy. Beim C steht er zwischen ihnen,
+
+00:01:22.142 --> 00:01:26.113
+wie in C-ähnlichen Ausdrücken. Die Stufe Int enthält Ganzzahlen,
+
+00:01:26.113 --> 00:01:30.637
+Plus und Minus. Die Erweiterung Expr behält diese Möglichkeiten und
+
+00:01:30.637 --> 00:01:34.166
+ergänzt unter anderem Mal, Geteilt und das Minus als Vorzeichen.
+
+00:01:34.166 --> 00:01:38.314
+Java kommt als dritte Ebene dazu: In Java schreibst du die Klassen
+
+00:01:38.314 --> 00:01:40.327
+für Lexer, Parser und Interpreter.
+
+00:01:41.550 --> 00:01:45.809
+Gesucht ist die kleinste passende Sprachstufe. Du siehst drei Texte.
+
+00:01:45.809 --> 00:01:49.116
+Entscheide für jeden zuerst, wo der Operator steht.
+
+00:01:49.116 --> 00:01:53.309
+Prüfe danach, ob diese Operation in der Int-Stufe schon existiert.
+
+00:01:53.309 --> 00:01:58.043
+Eine Besonderheit wartet im letzten Beispiel. Dafür musst du zählen,
+
+00:01:58.043 --> 00:02:02.015
+wie viele Operanden am Minus hängen. Sprich deine Entscheidungen aus
+
+00:02:02.015 --> 00:02:05.278
+und begründe mindestens eine. Wenn du noch überlegst,
+
+00:02:05.278 --> 00:02:06.461
+halte hier kurz an.
+
+00:02:13.250 --> 00:02:17.116
+A gehört schon zu C-Int: Zwei Zahlen stehen links und rechts vom Minus.
+
+00:02:17.116 --> 00:02:19.666
+B sieht an der Klammer nach Lispy aus.
+
+00:02:19.666 --> 00:02:23.040
+Weil ein Stern vorkommt, brauchst du L-Expr.
+
+00:02:23.040 --> 00:02:25.462
+Bei C steht vorn wieder ein Minus,
+
+00:02:25.462 --> 00:02:29.456
+diesmal mit nur einem Operanden. Das ist eine Vorzeichenumkehr.
+
+00:02:29.456 --> 00:02:33.062
+L-Int erwartet nach seinem Minus mindestens zwei Operanden,
+
+00:02:33.062 --> 00:02:35.750
+deshalb brauchst du für genau diesen Text L-Expr.
+
+00:02:35.750 --> 00:02:39.577
+Der Wert minus fünf war trotzdem bereits in L-Int darstellbar.
+
+00:02:39.577 --> 00:02:42.077
+Dafür schreibst du null minus fünf.
+
+00:02:43.300 --> 00:02:47.360
+Hier ist die L-Int-Regel für Addition. Lies von links nach rechts.
+
+00:02:47.360 --> 00:02:51.077
+Die zitierten Zeichen müssen wirklich im Programmtext vorkommen.
+
+00:02:51.077 --> 00:02:54.484
+Das Wort eform steht für irgendeinen gültigen Ausdruck.
+
+00:02:54.484 --> 00:02:58.101
+Nach dem Plus brauchst du erst einen Ausdruck und dann einen oder
+
+00:02:58.101 --> 00:03:02.183
+mehrere weitere. Damit ist eine Summe mit zwei Operanden gültig,
+
+00:03:02.183 --> 00:03:05.778
+mit einem einzigen nicht. Da eform wieder vorkommen darf,
+
+00:03:05.778 --> 00:03:08.355
+kann auch eine ganze Subtraktion ein Operand sein.
+
+00:03:08.355 --> 00:03:11.630
+Die Startregel verlangt anschließend das Eingabeende.
+
+00:03:12.900 --> 00:03:16.783
+Spiele für drei Eingaben den L-Int-Parser. Eine ist gültig,
+
+00:03:16.783 --> 00:03:20.732
+obwohl in ihr vier Zahlenzeichen vorkommen. Bei einer anderen fehlt
+
+00:03:20.732 --> 00:03:24.537
+etwas, obwohl alle Klammern geschlossen sind. Und in der letzten ist
+
+00:03:24.537 --> 00:03:28.674
+der erste Ausdruck vollständig. Gesucht ist für jeden Text ein kurzer
+
+00:03:28.674 --> 00:03:32.181
+Beweis. Zähle auf der äußersten Ebene komplette Ausdrücke,
+
+00:03:32.181 --> 00:03:35.798
+nicht einzelne Ziffern. Benenne bei jeder Ablehnung die Regel,
+
+00:03:35.798 --> 00:03:37.148
+an der der Versuch scheitert.
+
+00:03:43.950 --> 00:03:47.241
+In A stehen direkt unter dem Plus die Zwölf und der gesamte Ausdruck
+
+00:03:47.241 --> 00:03:50.631
+sieben minus drei. Das sind zwei erlaubte Operanden.
+
+00:03:50.631 --> 00:03:53.297
+B beginnt gut, endet aber zu früh.
+
+00:03:53.297 --> 00:03:57.512
+Nachdem die Zwölf gelesen ist, fordert die Grammatik noch einen weiteren
+
+00:03:57.512 --> 00:04:01.052
+Ausdruck. Stattdessen sieht der Parser eine schließende Klammer.
+
+00:04:01.052 --> 00:04:05.764
+In C ist die Summe fertig. Jetzt erwartet die Startregel Ende der
+
+00:04:05.764 --> 00:04:08.861
+Eingabe. Das nächste Token ist aber eine Drei.
+
+00:04:08.861 --> 00:04:12.866
+Der Lexer darf alle Zeichen erfolgreich erkennen und der Parser trotzdem
+
+00:04:12.866 --> 00:04:13.397
+ablehnen.
+
+00:04:14.650 --> 00:04:17.288
+Nimm die Subtraktion mit zwanzig, fünf und drei.
+
+00:04:17.288 --> 00:04:20.435
+In Lispy dürfen hier mehrere Operanden stehen.
+
+00:04:20.435 --> 00:04:24.008
+Im AST haben unsere Rechenknoten aber immer zwei Kinder.
+
+00:04:24.008 --> 00:04:27.261
+Baue zuerst einen Knoten aus zwanzig und fünf.
+
+00:04:27.261 --> 00:04:31.365
+Danach wird dieser ganze Knoten das linke Kind einer neuen Subtraktion
+
+00:04:31.365 --> 00:04:36.232
+mit drei. Das heißt Linksfaltung. Der Interpreter folgt anschließend
+
+00:04:36.232 --> 00:04:38.831
+dem Baum: Er wertet das linke Kind zu fünfzehn aus,
+
+00:04:38.831 --> 00:04:41.542
+das rechte zu drei und bildet die Differenz zwölf.
+
+00:04:41.542 --> 00:04:44.661
+Eine andere Gruppierung wäre ein anderer Baum.
+
+00:04:45.900 --> 00:04:48.494
+Das Übungsblatt verlangt die Auswertung der Subtraktion.
+
+00:04:48.494 --> 00:04:52.338
+Im Java-Zweig zerlegt das Record-Pattern den Knoten in seine zwei
+
+00:04:52.338 --> 00:04:55.192
+Kinder. Links kann ein ganzer Baum stehen.
+
+00:04:55.192 --> 00:04:58.677
+Darum muss eval erst den Wert des linken Kindes berechnen;
+
+00:04:58.677 --> 00:05:02.880
+dasselbe gilt rechts. Die Hilfsmethode asInt holt die Zahl aus dem
+
+00:05:02.880 --> 00:05:06.774
+zurückgegebenen Wertobjekt. Erst mit diesen zwei Zahlen funktioniert
+
+00:05:06.774 --> 00:05:10.778
+die Java-Subtraktion. Yield liefert den Ergebniswert des Zweigs an
+
+00:05:10.778 --> 00:05:12.316
+die umgebende switch-Expression.
+
+00:05:13.550 --> 00:05:15.746
+Schreibe für diese Eingabe erst die Sprache hin.
+
+00:05:15.746 --> 00:05:20.364
+Bestimme dann die äußerste Operation, ihre beiden Kinder und den Ergebniswert.
+
+00:05:20.364 --> 00:05:23.229
+Achte besonders auf das Minus vor der Sieben:
+
+00:05:23.229 --> 00:05:27.554
+Dieses Minus hat nur einen Operanden. Der Kurs übersetzt es beim Bauen
+
+00:05:27.554 --> 00:05:31.891
+des AST in eine normale Subtraktion. Bei der Division gelten Ganzzahlen
+
+00:05:31.891 --> 00:05:36.216
+wie in Java. Mache eine Vorhersage, bevor du den Lösungsweg siehst.
+
+00:05:36.216 --> 00:05:40.663
+Fallen dir zwei verschiedene Stellen ein, an denen eine falsche Reihenfolge
+
+00:05:40.663 --> 00:05:42.068
+das Ergebnis verändert?
+
+00:05:48.900 --> 00:05:52.550
+Das ist L-Expr. Die äußere Klammer beginnt mit Geteilt,
+
+00:05:52.550 --> 00:05:54.630
+also steht die Division an der Wurzel.
+
+00:05:54.630 --> 00:05:57.827
+Links wurde nur ein Operand mit Minus geschrieben.
+
+00:05:57.827 --> 00:06:01.710
+Beim Erzeugen des Baums bekommt die vorhandene Subtraktion eine Null
+
+00:06:01.710 --> 00:06:05.526
+links und die Sieben rechts. Diese Umformung heißt Desugaring.
+
+00:06:05.526 --> 00:06:08.823
+Rechts ist eine gewöhnliche Addition mit dem Wert drei.
+
+00:06:08.823 --> 00:06:12.340
+Nun rechnet der Interpreter minus sieben geteilt durch drei.
+
+00:06:12.340 --> 00:06:16.643
+Bei Ganzzahldivision wird der Nachkommateil in Richtung null abgeschnitten.
+
+00:06:16.643 --> 00:06:20.902
+Das liefert minus zwei. Vertauschst du die Divisionskinder,
+
+00:06:20.902 --> 00:06:21.953
+erhieltest du null.
+
+00:06:23.200 --> 00:06:27.260
+Jetzt kommt die typische Diagnosefrage. Du schickst zwei Programme
+
+00:06:27.260 --> 00:06:31.187
+durch die L-Expr-Pipeline. Beim ersten lässt sich jedes Zeichen einem
+
+00:06:31.187 --> 00:06:35.246
+bekannten Token zuordnen. Beim zweiten sind sogar alle Operanden an
+
+00:06:35.246 --> 00:06:39.096
+ihrem Platz. Trotzdem gibt es bei beiden kein gültiges Ergebnis.
+
+00:06:39.096 --> 00:06:42.547
+Zeige für jeden Fehler die früheste zuständige Phase.
+
+00:06:42.547 --> 00:06:46.685
+Formuliere außerdem einen Test, der zwei Interpreter unterscheidet,
+
+00:06:46.685 --> 00:06:49.616
+von denen einer versehentlich immer rechts durch links teilt.
+
+00:06:56.400 --> 00:06:58.496
+Bei A liefert der Lexer Klammer, Stern,
+
+00:06:58.496 --> 00:07:01.599
+Zwei und Klammer. Die Zeichen sind bekannt.
+
+00:07:01.599 --> 00:07:05.150
+Dem Parser fehlt ein zweiter Operand der Multiplikation.
+
+00:07:05.150 --> 00:07:07.816
+Bei B kann der Parser einen Baum bauen.
+
+00:07:07.816 --> 00:07:10.504
+Das rechte Kind ergibt beim Auswerten null.
+
+00:07:10.504 --> 00:07:14.586
+Erst die Ausführung der Ganzzahldivision löst den Laufzeitfehler aus.
+
+00:07:14.586 --> 00:07:18.048
+Für den Vertauschungstest reicht zwölf geteilt durch drei.
+
+00:07:18.048 --> 00:07:22.838
+Korrekt kommt vier heraus. Falsch herum würde drei durch zwölf auf
+
+00:07:22.838 --> 00:07:27.174
+null gekürzt. Damit beweist ein einziger gezielter Test den Unterschied.
+
+00:07:28.400 --> 00:07:30.408
+Wenn du morgen eine Erklärung schreiben musst,
+
+00:07:30.408 --> 00:07:33.361
+benenne zuerst die Eingabesprache und die konkrete Regel.
+
+00:07:33.361 --> 00:07:37.371
+Zeige dann den kleinsten Baum, der die Gruppierung sichtbar macht.
+
+00:07:37.371 --> 00:07:41.265
+Zum Schluss werte genau diesen Baum von den Kindern zur Wurzel aus.
+
+00:07:41.265 --> 00:07:44.672
+An minus sieben durch drei kannst du alle drei Ebenen üben:
+
+00:07:44.672 --> 00:07:48.256
+geklammerte Präfixschreibweise, Divisionsknoten mit einer Subtraktion
+
+00:07:48.256 --> 00:07:52.780
+links, ganzzahliger Wert minus zwei. Kannst du den Weg in beide Richtungen
+
+00:07:52.780 --> 00:07:55.623
+erklären, hast du mehr als das Rechenergebnis gelernt.

@@ -1,6 +1,6 @@
 # Compilerbau · Station 2
 
-[Videos ansehen](https://ansarbi006.github.io/compiler-station2-lernvideos/) · [Wissen prüfen](https://ansarbi006.github.io/compiler-station2-lernvideos/quiz.html)
+[Videos ansehen](https://ansarbi006.github.io/compiler-station2-lernvideos/) · [Klausurtraining](https://ansarbi006.github.io/compiler-station2-lernvideos/klausur/) · [Wissen prüfen](https://ansarbi006.github.io/compiler-station2-lernvideos/quiz.html)
 
 23 deutschsprachige Lernvideos zu den Vorlesungen vom 09.11., 16.11. und 23.11.2026 mit Kapitelmarken, Erklärungstexten und gewichteten Video-Häkchen. Dazu 65 Übungen: 18 für Vorlesung 1, 26 für Vorlesung 2 und 21 für Vorlesung 3.
 
@@ -30,3 +30,9 @@ Die Lernwerkstatt hat einen farbigen Lernpfad mit drei Stationen pro Thema: Vers
 Die Übungsprozente messen bearbeitete Aufgaben je Vorlesung und insgesamt. Automatisch richtige Antworten und eigene Einschätzungen werden separat angezeigt. Der Videofortschritt bleibt nach Laufzeit gewichtet. Die Schrift und Illustration liegen lokal im Ordner `assets`, damit die Gestaltung auch in der Offline-Kopie verfügbar ist.
 
 Der Videokopf zeigt Anzahl und Laufzeit der ausgewählten Vorlesung (6 / 8 / 9 Videos). Am Wiedergabeende steht der Player auf 100 % und setzt das Video-Häkchen automatisch. Bereits gesehene Vorlesungen können über „Alle Videos als gesehen markieren“ nachgetragen werden; einzelne Häkchen lassen sich wieder entfernen.
+
+## Klausurtraining
+
+Die sechs vertiefenden Klausurfilme folgen dem Weg vom Quelltext bis zur Auswertung. Jeder Film hat eine eigene Adresse (z. B. `klausur/?film=4`), zuschaltbare deutsche Untertitel, Aufgabensprünge, begründete Lösungen und einen MP4-Download. Filme 5 und 6 behandeln ANTLR und eine Probeprüfung entlang von Blatt 3 und 4. Das [Praxisprojekt](klausur/praxis/) ergänzt die Videos um ausführbare Aufgaben.
+
+Das Klausurtraining führt einen **eigenen lokalen Filmstand**. Jedes der sechs Häkchen zählt gleich viel. Das Wiedergabeende setzt das Häkchen automatisch. Der Export der ursprünglichen Station-2-Videothek umfasst deren 23 Videos und Übungsstand.

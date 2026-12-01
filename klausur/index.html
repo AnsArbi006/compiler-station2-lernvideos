@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Klausurtraining · Compilerbau</title>
+  <link rel="stylesheet" href="kurs.css">
+  <script defer src="kurs.js"></script>
+</head>
+<body>
+  <a class="skip" href="#film">Zum Film</a>
+  <div class="shell">
+    <header>
+      <a class="brand" href="../index.html"><span aria-hidden="true">{ }</span>compilerbau</a>
+      <nav aria-label="Hauptnavigation">
+        <a href="../index.html">Videothek</a><a href="../quiz.html">Lernpfad</a><a aria-current="page" href="./">Klausurtraining</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="course-label">Compilerbau · Station 2</p>
+          <h1>Klausurtraining</h1>
+          <p>Sechs Filme von der ersten Sprachregel bis zur Probeklausur. Löse die Aufgaben selbst und vergleiche dann deinen Weg mit der Auflösung.</p><a class="film-jump" href="#filmauswahl">Film auswählen ↓</a>
+        </div>
+        <div class="progress-box">
+          <div class="progress-row"><strong>Dein Filmfortschritt</strong><output id="percent">0 %</output></div>
+          <progress id="progress" value="0" max="6" aria-label="Abgeschlossene Klausurfilme"></progress>
+          <small id="status">0 von 6 Filmen abgeschlossen</small>
+        </div>
+      </section>
+      <div class="columns">
+        <section class="watch" id="film" aria-labelledby="film-title">
+          <div class="film-heading"><p class="course-label" id="film-number">Film 1 von 6</p><h2 id="film-title">Von Lispy zum Ergebnis</h2><p id="subtitle"></p></div>
+          <video id="player" aria-label="Klausurfilm" playsinline controls preload="metadata"></video>
+          <p id="media-error" class="notice" role="status" hidden></p>
+          <div class="toolbar">
+            <label class="checked"><input type="checkbox" id="complete"> Film gesehen</label>
+            <label class="rate">Tempo <select id="rate"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label>
+            <a id="download" href="01.mp4" download>MP4 laden ↓</a>
+          </div>
+          <section aria-labelledby="chapters-title" class="chapters">
+            <div class="section-top"><h2 id="chapters-title">Kapitel</h2>
+              <label>Zeigen <select id="filter"><option value="all">Alle Kapitel</option><option value="task">Nur Aufgaben</option><option value="solve">Nur Auflösungen</option></select></label>
+            </div>
+            <ol id="chapter-list"></ol><p id="chapter-status" role="status">Kapitel werden geladen …</p>
+          </section>
+          <details id="transcript"><summary>Erklärung nachlesen</summary><div id="transcript-content"></div></details>
+          <details><summary>Untertitel, Material und Kursquellen</summary>
+            <div class="resources"><a id="captions-link" href="01.vtt" download>Deutsche Untertitel (.vtt)</a><a id="script-link" href="01.json" download>Drehbuch mit Zeitmarken (.json)</a></div>
+            <ul id="sources"></ul>
+          </details>
+        </section>
+        <aside>
+          <nav id="filmauswahl" class="playlist" aria-label="Filmauswahl"><h2>Deine Filme</h2><ol id="playlist"></ol></nav>
+          <section class="practice"><h2>Jetzt selbst programmieren</h2><p>Übe mit kleinen Java-Aufgaben und prüfe deinen Code mit den mitgelieferten Tests.</p><a href="praxis/">Zum Aufgabenblatt →</a><a href="praxis/Compilerbau-Praxis.zip" download>Übungsprojekt laden ↓</a><a href="antlr-demo.zip" download>ANTLR-Beispiel zu Film 5 laden ↓</a></section>
+        </aside>
+      </div>
+      <noscript>Bitte aktiviere JavaScript für Filmauswahl, Kapitel und Häkchen. <a href="01.mp4">Ersten Film direkt öffnen</a>.</noscript>
+    </main>
+    <footer><span>Eigene Übungsreihe auf Grundlage der Kurskapitel und Übungsblätter 3 und 4.</span><a href="../CREDITS.md">Quellen und Lizenzen</a></footer>
+  </div>
+</body>
+</html>

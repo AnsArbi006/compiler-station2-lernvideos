@@ -1,0 +1,370 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.030
+Du sollst einen Parser für Lispy schreiben.
+
+00:00:02.030 --> 00:00:04.779
+Auf dem Tisch liegen die Tokens für Klammer auf,
+
+00:00:04.779 --> 00:00:09.668
+Plus, acht, drei, Klammer zu. Eine zweite gültige Eingabe beginnt
+
+00:00:09.668 --> 00:00:13.872
+mit Klammer auf, Minus. Dein Java-Code soll schon an der ersten Klammer
+
+00:00:13.872 --> 00:00:18.064
+zwischen Addition und Subtraktion wählen. Welche Beobachtung spricht
+
+00:00:18.064 --> 00:00:22.234
+dagegen? Beide Eingaben zeigen dir an dieser Position genau dasselbe
+
+00:00:22.234 --> 00:00:26.239
+Token. Das ist der Konflikt. Um ihn zu begründen,
+
+00:00:26.239 --> 00:00:29.502
+brauchen wir die konkrete Stelle, das sichtbare Token und die beiden
+
+00:00:29.502 --> 00:00:30.343
+möglichen Regeln.
+
+00:00:31.600 --> 00:00:33.741
+Zwei Regeln können mit einem Namen anfangen.
+
+00:00:33.741 --> 00:00:38.436
+Wir sehen nur diesen Namen. Die Eingabe könnte eine Zuweisung sein
+
+00:00:38.436 --> 00:00:42.352
+oder ein Aufruf. Keine der beiden Alternativen darf der Parser hier
+
+00:00:42.352 --> 00:00:43.193
+schon ausschließen.
+
+00:00:43.960 --> 00:00:47.976
+Beide Wege beginnen gleich. Wir schreiben den gemeinsamen Teil einmal
+
+00:00:47.976 --> 00:00:52.102
+hin und lassen den Rest offen. Jetzt wird das Namenstoken verbraucht.
+
+00:00:52.102 --> 00:00:55.807
+Zum ersten Mal steht der Cursor auf einem unterscheidenden Zeichen.
+
+00:00:56.608 --> 00:00:59.910
+Steht hier ein Gleichheitszeichen, wählt der Parser den oberen Ast.
+
+00:00:59.910 --> 00:01:03.312
+Steht eine öffnende Klammer da, nimmt er den unteren.
+
+00:01:03.312 --> 00:01:06.442
+In beiden Fällen reicht jetzt genau ein Token Vorschau.
+
+00:01:07.216 --> 00:01:10.601
+Probiere den Aufruf aus. Der Name ist bereits weg,
+
+00:01:10.601 --> 00:01:13.676
+die öffnende Klammer bestimmt den Ast, und eine schließende Klammer
+
+00:01:13.676 --> 00:01:17.227
+muss folgen. Ein fehlendes Ende bleibt ein Syntaxfehler.
+
+00:01:17.227 --> 00:01:21.043
+Faktorisieren schenkt der Sprache keine zusätzlichen Eingaben.
+
+00:01:22.300 --> 00:01:25.602
+LL eins liest den Tokenstrom von links nach rechts und entwickelt
+
+00:01:25.602 --> 00:01:29.689
+jeweils das linkeste offene Nichtterminal weiter. Ein Nichtterminal
+
+00:01:29.689 --> 00:01:32.101
+ist der Name einer Regel, zum Beispiel Ausdruck.
+
+00:01:32.101 --> 00:01:35.619
+Die Eins zählt genau ein Token für die aktuelle Entscheidung.
+
+00:01:35.619 --> 00:01:39.723
+Der Lexer hat zwei Ziffern in zweiundvierzig bereits zu einem Zahlentoken
+
+00:01:39.723 --> 00:01:42.787
+zusammengefasst. Ein Blick auf dieses Token reicht,
+
+00:01:42.787 --> 00:01:46.559
+um die Alternative Zahl zu wählen. Nach dem Verbrauchen rückt der
+
+00:01:46.559 --> 00:01:50.574
+Blick weiter. Der Parser darf also im ganzen Programm beliebig viele
+
+00:01:50.574 --> 00:01:51.371
+Tokens lesen.
+
+00:01:52.600 --> 00:01:55.205
+Du bekommst die Regel Atom gleich Zahl oder Klammer auf,
+
+00:01:55.205 --> 00:01:59.458
+Ausdruck, Klammer zu. Stell dir vor, du schreibst den Einstieg als
+
+00:01:59.458 --> 00:02:03.994
+Verzweigung in Java. Welche Alternative wählst du bei einem Zahlentoken?
+
+00:02:03.994 --> 00:02:08.153
+Welche bei einer öffnenden Klammer? Und was meldest du,
+
+00:02:08.153 --> 00:02:10.753
+wenn direkt am Anfang eine schließende Klammer kommt?
+
+00:02:10.753 --> 00:02:13.750
+Formuliere bei jeder Entscheidung auch einen Grund.
+
+00:02:13.750 --> 00:02:17.080
+Pausiere jetzt und schreibe drei kurze Antworten auf.
+
+00:02:23.850 --> 00:02:26.046
+Bei einer Zahl wählt der Parser den Zahlenzweig,
+
+00:02:26.046 --> 00:02:28.015
+denn dessen erstes Token ist immer INT.
+
+00:02:28.015 --> 00:02:31.826
+Die zweite Alternative beginnt zwingend mit einer öffnenden Klammer.
+
+00:02:31.826 --> 00:02:35.675
+Eine schließende Klammer kann am Anfang keiner Alternative stehen.
+
+00:02:35.675 --> 00:02:38.607
+Hier meldet der Parser also einen Syntaxfehler,
+
+00:02:38.607 --> 00:02:42.888
+etwa Zahl oder öffnende Klammer erwartet. Wir haben gerade FIRST-Mengen
+
+00:02:42.888 --> 00:02:46.660
+bestimmt. Sie enthalten mögliche erste Tokens einer Ableitung.
+
+00:02:46.660 --> 00:02:49.989
+Sind die Startmengen dieser beiden Alternativen getrennt,
+
+00:02:49.989 --> 00:02:52.567
+lässt sich die Entscheidung mit einem Token begründen.
+
+00:02:53.800 --> 00:02:57.694
+Jetzt die schwierigere Lispy-Regel. Ein Ausdruck ist eine Zahl,
+
+00:02:57.694 --> 00:03:00.758
+eine geklammerte Addition oder eine geklammerte Subtraktion.
+
+00:03:00.758 --> 00:03:04.431
+In beiden Operationen müssen mindestens zwei Ausdrücke stehen.
+
+00:03:04.431 --> 00:03:07.461
+Zeige den Konflikt mit einem konkreten Token.
+
+00:03:07.461 --> 00:03:11.433
+Schreibe danach die Regel so um, dass die Entscheidung mit einem Token
+
+00:03:11.433 --> 00:03:14.397
+auskommt. Achtung auf die Anzahl der Operanden.
+
+00:03:14.397 --> 00:03:18.413
+Prüfe deinen Vorschlag mit einer Addition aus nur einem Operanden.
+
+00:03:18.413 --> 00:03:21.986
+Muss sie vorher und nachher dieselbe Behandlung erfahren?
+
+00:03:28.800 --> 00:03:33.087
+In der ursprünglichen Regel beanspruchen die Additions- und die Subtraktionsalternative
+
+00:03:33.087 --> 00:03:36.964
+beide die öffnende Klammer als Start. Wir schreiben die Klammer einmal
+
+00:03:36.964 --> 00:03:39.674
+und ziehen die Wahl des Operators an die Stelle dahinter.
+
+00:03:39.674 --> 00:03:43.579
+Nach dem Verbrauchen der Klammer ist Plus oder Minus das aktuelle
+
+00:03:43.579 --> 00:03:47.174
+Token. Die Entscheidung gelingt jetzt mit einem einzigen Blick.
+
+00:03:47.174 --> 00:03:50.382
+Zwei Ausdrücke in der Operandenregel bleiben Pflicht.
+
+00:03:50.382 --> 00:03:54.464
+Bei Plus acht und schließender Klammer fehlt deshalb der zweite Operand.
+
+00:03:54.464 --> 00:03:57.251
+Das Umformen heißt Linksfaktorisierung.
+
+00:03:58.500 --> 00:04:00.939
+So setzt du die neue Operatorregel in Java um.
+
+00:04:00.939 --> 00:04:04.938
+Im Beispiel gibt peekKind die Art des aktuellen Tokens zurück.
+
+00:04:04.938 --> 00:04:08.013
+Im Pluszweig prüft und verbraucht match das Plus.
+
+00:04:08.013 --> 00:04:12.150
+Danach gibt die Methode die passende Tokenart an den Aufrufer zurück.
+
+00:04:12.150 --> 00:04:16.841
+Der Minuszweig funktioniert genauso. Im Fehlerfall nennt die Meldung
+
+00:04:16.841 --> 00:04:21.022
+die erwarteten Operatoren. Beim Aufruf von parseOp wurde die öffnende
+
+00:04:21.022 --> 00:04:24.639
+Klammer schon verbraucht. Wer sie hier ein zweites Mal erwartet,
+
+00:04:24.639 --> 00:04:26.454
+verwirft jede gültige Addition.
+
+00:04:27.700 --> 00:04:31.146
+Ein anderer Parser soll eine Kette aus Zahlen und Minuszeichen lesen.
+
+00:04:31.146 --> 00:04:34.680
+Seine Grammatik lautet E wird zu E minus INT oder INT.
+
+00:04:34.680 --> 00:04:38.231
+Der Programmierer setzt die erste Alternative wörtlich um.
+
+00:04:38.231 --> 00:04:41.019
+Links ruft er sofort wieder parse E auf.
+
+00:04:41.019 --> 00:04:44.691
+Die Eingabe beginnt mit zehn. Zeichne auf,
+
+00:04:44.691 --> 00:04:48.032
+welches Token beim ersten und beim zweiten Aufruf jeweils sichtbar
+
+00:04:48.032 --> 00:04:51.107
+ist. Welcher Schritt müsste als Erstes passieren,
+
+00:04:51.107 --> 00:04:55.255
+damit der Cursor überhaupt vorankommt? Suche dann eine wiederholbare
+
+00:04:55.255 --> 00:04:55.963
+Fortsetzung.
+
+00:05:02.750 --> 00:05:05.012
+Der erste Aufruf sieht das Zahlentoken zehn.
+
+00:05:05.012 --> 00:05:10.261
+Der zweite Aufruf sieht ebenfalls zehn. Kein Aufruf kam bis zum Minus
+
+00:05:10.261 --> 00:05:14.299
+oder zur Zahl. Bei wörtlicher Umsetzung wächst der Aufrufstapel an,
+
+00:05:14.299 --> 00:05:18.358
+bis der Parser scheitert. Hier liegt direkte Linksrekursion vor.
+
+00:05:18.358 --> 00:05:21.954
+Beginne mit der Alternative, die eine echte Basis liefert,
+
+00:05:21.954 --> 00:05:25.825
+also INT. Dahinter darf die Folge Minus und INT beliebig oft vorkommen.
+
+00:05:25.825 --> 00:05:28.889
+Damit akzeptiert die neue Grammatik zehn allein,
+
+00:05:28.889 --> 00:05:31.577
+zehn minus drei und jede längere gültige Kette.
+
+00:05:32.850 --> 00:05:35.699
+Die Wiederholung erklärt, was nach einer Zahl folgen darf.
+
+00:05:35.699 --> 00:05:38.348
+Für den binären Baum entscheidest du nun,
+
+00:05:38.348 --> 00:05:42.618
+welches Kind nach links kommt. Nenne den bisher gebauten Baum left.
+
+00:05:42.618 --> 00:05:47.385
+Anfangs ist das die zehn. Nach dem ersten Minus wird left zu zehn
+
+00:05:47.385 --> 00:05:51.146
+minus drei. Beim nächsten Minus hängt dieser ganze bisherige Baum
+
+00:05:51.146 --> 00:05:54.852
+links, rechts hängt die zwei. Die Auswertung ergibt fünf.
+
+00:05:54.852 --> 00:05:59.377
+Rechts gruppiert ergäbe die Rechnung neun. Damit prüft ein einziger
+
+00:05:59.377 --> 00:06:02.208
+Test zugleich die Baumform und den Unterschied im Ergebnis.
+
+00:06:03.450 --> 00:06:06.951
+Wir ändern das Beispiel so, dass die gesamte Zahlenkette in Klammern
+
+00:06:06.951 --> 00:06:10.353
+steht. Nach der Zahl zehn sieht die Restregel ein Minus,
+
+00:06:10.353 --> 00:06:13.007
+eine schließende Klammer oder aus Versehen noch eine Zahl.
+
+00:06:13.007 --> 00:06:17.853
+Bei welchem Token muss sie weiterarbeiten? Bei welchem darf sie leer
+
+00:06:17.853 --> 00:06:21.182
+zurückkehren? Und bei welchem muss die Eingabe scheitern?
+
+00:06:21.182 --> 00:06:24.136
+Stelle dir die Testfälle Klammer zehn minus drei,
+
+00:06:24.136 --> 00:06:26.735
+Klammer zehn allein und Klammer zehn drei vor.
+
+00:06:26.735 --> 00:06:30.441
+Ergänze jeweils die schließende Klammer und prüfe deine Vermutung.
+
+00:06:37.250 --> 00:06:41.088
+Minus startet die nichtleere Fortsetzung. Eine schließende Klammer
+
+00:06:41.088 --> 00:06:43.566
+darf auf E und damit auch auf seinen Rest folgen.
+
+00:06:43.566 --> 00:06:47.062
+In genau diesem Fall kann R die leere Alternative wählen.
+
+00:06:47.062 --> 00:06:51.199
+Die Klammer bleibt liegen, denn die äußere Regel S erwartet und verbraucht
+
+00:06:51.199 --> 00:06:55.347
+sie. Eine weitere Zahl ist weder ein Minus noch ein erlaubter Anschluss.
+
+00:06:55.347 --> 00:07:00.314
+Die Eingabe ist ungültig. FOLLOW beschreibt, welche Tokens nach dem
+
+00:07:00.314 --> 00:07:04.219
+vollständig gelesenen Nichtterminal stehen dürfen. Bei einer leeren
+
+00:07:04.219 --> 00:07:07.316
+Alternative entscheidet diese Menge, wann die leere Wahl zulässig
+
+00:07:07.316 --> 00:07:07.604
+ist.
+
+00:07:08.850 --> 00:07:11.389
+Formuliere deine Begründung morgen in drei Schritten.
+
+00:07:11.389 --> 00:07:13.938
+Benenne die Regel und das konkrete Token,
+
+00:07:13.938 --> 00:07:18.065
+an dem die Wahl unklar wird. Nenne anschließend die beiden Alternativen,
+
+00:07:18.065 --> 00:07:22.202
+die auf dieses Token passen. Beschreibe zum Schluss die passende Änderung.
+
+00:07:22.202 --> 00:07:26.461
+Gleicher Anfang: gemeinsamen Teil vorziehen und später entscheiden.
+
+00:07:26.461 --> 00:07:31.007
+Selbstaufruf ohne Fortschritt: Basis lesen und Fortsetzung wiederholen.
+
+00:07:31.007 --> 00:07:35.288
+Gibt es eine leere Alternative, überprüfe zusätzlich die zulässigen
+
+00:07:35.288 --> 00:07:39.458
+Folgetokens. Ein einzelner gemeinsamer Anfang beweist übrigens noch
+
+00:07:39.458 --> 00:07:41.084
+keine Mehrdeutigkeit der Sprache.

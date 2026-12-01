@@ -1,0 +1,503 @@
+{
+  "title": "Vom Token zum Baum: den RD-Parser selbst bauen",
+  "subtitle": "Vorrang, Links-Faltung, Vorzeichen, Klammern und Eingabeende in Java",
+  "source": [
+    "lecture/02-lint/05-rdparser.md",
+    "lecture/03-lexpr/02-precedence.md",
+    "homework/sheet04-lexpr.md"
+  ],
+  "scenes": [
+    {
+      "kind": "explain",
+      "title": "Ein Ausdruck, zwei mögliche Bäume",
+      "tag": "Einstieg",
+      "voice": "Du bekommst die Eingabe eins plus zwei mal drei. Der Lexer liefert in beiden Fällen dieselben fünf Tokens. Mit Mal an der Wurzel würdest du zuerst eins plus zwei auswerten und danach mit drei multiplizieren. Das ergibt neun. Mit Plus an der Wurzel ergibt die Rechnung sieben. Beides passt zu einer flachen Grammatik, die links und rechts von jedem Operator wieder einen beliebigen Ausdruck zulässt. Unser C-Expr-Parser soll genau den zweiten Baum bauen. Dafür schreiben wir die Rangfolge in die Grammatik.",
+      "steps": [
+        {
+          "line": "1 + 2 * 3",
+          "note": "Die Reihenfolge der Tokens bleibt fest."
+        },
+        {
+          "line": "Mul(Add(1, 2), 3) → 9",
+          "note": "Bei flacher Grammatik möglicher Baum"
+        },
+        {
+          "line": "Add(1, Mul(2, 3)) → 7",
+          "note": "Gewünschte Gruppierung der C-Expr-Sprache"
+        }
+      ],
+      "start": 0,
+      "marks": [
+        0.0,
+        10.08,
+        20.16
+      ],
+      "voiceEnd": 30.24,
+      "end": 30.7
+    },
+    {
+      "kind": "explain",
+      "title": "Die Regeln der drei Stufen",
+      "tag": "Bauanleitung",
+      "voice": "Oben steht expr für einen ganzen Ausdruck. Ein Ausdruck beginnt mit einem vollständigen term. Danach dürfen Plus oder Minus sowie jeweils ein weiterer term folgen. Das Sternchen außerhalb der Gruppe bedeutet null oder mehr Wiederholungen. Auf der term-Stufe gilt dasselbe Muster für Multiplikation und Division. Die Bausteine eines Terms heißen atom. Ein Atom nimmt eine Zahl, ein Vorzeichen vor einem Atom oder einen ganzen Ausdruck in Klammern auf. So kann selbst eine einzelne Zahl alle drei Ebenen durchlaufen.",
+      "steps": [
+        {
+          "line": "expr → term ((\"+\" | \"-\") term)*",
+          "note": "Addition und Subtraktion verbinden ganze Terms."
+        },
+        {
+          "line": "term → atom ((\"*\" | \"/\") atom)*",
+          "note": "Multiplikation und Division verbinden Atome."
+        },
+        {
+          "line": "atom → INT | \"-\" atom | \"(\" expr \")\"",
+          "note": "Zahl, Vorzeichen oder Klammergruppe"
+        }
+      ],
+      "start": 30.7,
+      "marks": [
+        0.0,
+        10.44,
+        20.88
+      ],
+      "voiceEnd": 62.019999999999996,
+      "end": 62.5
+    },
+    {
+      "kind": "explain",
+      "title": "Zwei Aufrufe, ein gemeinsamer Cursor",
+      "tag": "Methoden",
+      "voice": "Der Parser besitzt eine Tokenliste und einen gemeinsamen Positionszeiger. parseExpr ruft parseTerm auf. parseTerm ruft parseAtom auf. Steht dort zweiundvierzig, liest parseAtom das komplette Zahlentoken, wandelt dessen Text in eine ganze Zahl um und erzeugt einen Blattknoten. Bei der Rückgabe wandert der Baum an den Aufrufer, während der Positionszeiger auf dem folgenden Token bleibt. Darum muss eine zurückkehrende Methode ihrem Aufrufer die Position nicht eigens mitteilen.",
+      "steps": [
+        {
+          "line": "parseExpr() → parseTerm() → parseAtom()",
+          "note": "Jede Methode wartet auf einen Teilbaum."
+        },
+        {
+          "line": "INT(\"42\") → IntLiteral(42)",
+          "note": "Der Lexer hatte die beiden Ziffern schon gesammelt."
+        },
+        {
+          "line": "42  +  3      aktuelles Token: PLUS",
+          "note": "Der Aufrufer übernimmt an genau dieser Position."
+        }
+      ],
+      "start": 62.5,
+      "marks": [
+        0.0,
+        9.528,
+        19.056
+      ],
+      "voiceEnd": 91.084,
+      "end": 91.55
+    },
+    {
+      "kind": "task",
+      "title": "Wer verbraucht das Sternchen?",
+      "tag": "Aufgabe 1",
+      "voice": "Du liest zwei plus drei mal vier minus fünf. Die erste Zwei ist erledigt. Das Plus ist ebenfalls verbraucht. Jetzt steht der Cursor auf der Drei. Notiere für die nächsten drei Tokens jeweils die Methode, die das Token verbraucht. Markiere, auf welchem Token der Cursor steht, sobald parseTerm seinen Teilbaum zurückgibt. Eine gute Antwort nennt den zurückgegebenen Knoten und erklärt, warum das folgende Zeichen noch verfügbar ist.",
+      "steps": [
+        {
+          "line": "2 + [3] * 4 - 5",
+          "note": "Eckige Klammern markieren das aktuelle Token."
+        },
+        {
+          "line": "3 → ?     * → ?     4 → ?",
+          "note": "Welche Methode verbraucht welchen Teil?"
+        },
+        {
+          "line": "Rückgabe von parseTerm(): ?",
+          "note": "Was bleibt als nächstes Token übrig?"
+        }
+      ],
+      "start": 91.55,
+      "marks": [
+        0.0,
+        8.776000000000002,
+        17.552000000000003
+      ],
+      "voiceEnd": 117.878,
+      "end": 123.9
+    },
+    {
+      "kind": "solve",
+      "title": "Das Minus bleibt stehen",
+      "tag": "Auflösung 1",
+      "voice": "parseAtom verbraucht die Drei und gibt den ersten Zahlenknoten zurück. parseTerm sieht das Sternchen. Es verbraucht das Sternchen selbst und ruft parseAtom für den rechten Operanden auf. Dieser Aufruf verbraucht die Vier. Jetzt sieht parseTerm ein Minus. Die Schleifenbedingung für Mal oder Geteilt ist falsch. Der Cursor bleibt auf dem Minus. parseTerm liefert einen Multiplikationsknoten aus Drei und Vier. parseExpr kann ihn nun als rechten Operanden des Plus einhängen.",
+      "steps": [
+        {
+          "line": "3: parseAtom() → IntLiteral(3)",
+          "note": "Danach zeigt der Cursor auf STAR."
+        },
+        {
+          "line": "*: parseTerm() → Operator verbraucht",
+          "note": "Der rechte Operand beginnt direkt danach."
+        },
+        {
+          "line": "4: parseAtom() → IntLiteral(4)",
+          "note": "Danach zeigt der Cursor auf MINUS."
+        },
+        {
+          "line": "parseTerm() → Mul(3, 4)",
+          "note": "Das Minus bleibt für parseExpr stehen."
+        }
+      ],
+      "start": 123.9,
+      "marks": [
+        0.0,
+        7.374000000000002,
+        14.748000000000005,
+        22.122000000000007
+      ],
+      "voiceEnd": 153.39600000000002,
+      "end": 153.85
+    },
+    {
+      "kind": "explain",
+      "title": "Die Term-Schleife in Java",
+      "tag": "Implementieren",
+      "voice": "Übersetze die Grammatik Zeile für Zeile. Der erste Operand ist Pflicht. Deshalb liest du ihn vor der Schleife. check betrachtet das aktuelle Token ohne Verbrauch. Sobald eines der beiden Rechenzeichen passt, verbraucht advance den Operator und gibt sein Token zurück. parseAtom liest den nächsten vollständigen Operanden. Aus den beiden Kindern und dem gemerkten Operator entsteht jeweils ein neuer Baum. Rückgabe ist der gesamte bisherige Baum, auch wenn die Schleife bei einer einzelnen Zahl kein einziges Mal lief.",
+      "steps": [
+        {
+          "line": "Expr left = parseAtom();",
+          "note": "Beginn der Methode Expr parseTerm()"
+        },
+        {
+          "line": "while (check(STAR) || check(SLASH)) {",
+          "note": "Im Schleifenrumpf zuerst den Operator speichern."
+        },
+        {
+          "line": "  var op = advance().kind(); Expr r = parseAtom();",
+          "note": "kind() liefert die Tokenart. r ist der rechte Teilbaum."
+        },
+        {
+          "line": "  left = op == STAR ? new MulExpr(left,r) : new DivExpr(left,r); }",
+          "note": "Nach der Schleife: return left;"
+        }
+      ],
+      "start": 153.85,
+      "marks": [
+        0.0,
+        7.661999999999999,
+        15.323999999999998,
+        22.985999999999997
+      ],
+      "voiceEnd": 184.498,
+      "end": 184.95
+    },
+    {
+      "kind": "task",
+      "title": "Welche Seite wächst?",
+      "tag": "Aufgabe 2",
+      "voice": "Jetzt gibt es nur Divisionen, also entscheidet der Vorrang zwischen Plus und Mal hier gar nichts. Zeichne für acht geteilt durch vier geteilt durch zwei den Baum, den die gezeigte Term-Schleife erzeugt. Benenne das linke Kind des zweiten Divisionsknotens. Vergleiche dann das Ergebnis mit acht geteilt durch Klammer auf vier geteilt durch zwei Klammer zu. Schreibe beide Ergebnisse auf. Wieso erkennt dieser Test einen falschen Baum deutlicher als zwei Multiplikationen mit kleinen positiven Zahlen?",
+      "steps": [
+        {
+          "line": "8 / 4 / 2",
+          "note": "Welcher Knoten entsteht im ersten Schleifendurchlauf?"
+        },
+        {
+          "line": "8 / (4 / 2)",
+          "note": "Welche Seite enthält diesmal die innere Division?"
+        },
+        {
+          "line": "Klammerung → Baum → Wert",
+          "note": "Beide Auswertungen begründen."
+        }
+      ],
+      "start": 184.95,
+      "marks": [
+        0.0,
+        9.695999999999998,
+        19.391999999999996
+      ],
+      "voiceEnd": 214.03799999999998,
+      "end": 220.05
+    },
+    {
+      "kind": "solve",
+      "title": "Links-Faltung bewahrt die Reihenfolge",
+      "tag": "Auflösung 2",
+      "voice": "Am Anfang zeigt left auf die Acht. Im ersten Durchlauf wird daraus ein Divisionsknoten mit Acht links und Vier rechts. Der zweite Durchlauf setzt diesen kompletten Knoten links in einen neuen Divisionsknoten. Die Zwei kommt rechts dazu. Acht durch vier ergibt zwei, zwei durch zwei ergibt eins. In der ausdrücklich geklammerten Variante ist vier durch zwei der rechte Operand. Acht durch zwei ergibt vier. Genau dieser Unterschied macht Division zu einem guten Test für die Assoziativität.",
+      "steps": [
+        {
+          "line": "left = Div(8, 4)",
+          "note": "Erster Durchlauf"
+        },
+        {
+          "line": "left = Div(Div(8, 4), 2) → 1",
+          "note": "Zweiter Durchlauf: alter Baum kommt links hinein."
+        },
+        {
+          "line": "Div(8, Div(4, 2)) → 4",
+          "note": "Explizite Klammern erzeugen einen anderen Baum."
+        }
+      ],
+      "start": 220.05,
+      "marks": [
+        0.0,
+        9.824000000000003,
+        19.648000000000007
+      ],
+      "voiceEnd": 249.52200000000002,
+      "end": 250.0
+    },
+    {
+      "kind": "explain",
+      "title": "Die Plus-Stufe wartet auf ganze Terms",
+      "tag": "Implementieren",
+      "voice": "Für parseExpr bleibt das Muster der Schleife erhalten. Hier kommt der erste Operand aus parseTerm. Nach einem Plus oder Minus wird wieder parseTerm aufgerufen. Das ist die wichtige Stelle im Java-Code. Würdest du stattdessen nur ein Atom lesen, wäre bei zwei plus drei mal vier die Drei bereits der komplette rechte Operand. Das Sternchen bliebe unberücksichtigt. Mit dem Term-Aufruf gehört der Multiplikationsbaum bereits zusammen, wenn du den Additionsknoten baust.",
+      "steps": [
+        {
+          "line": "Expr left = parseTerm();",
+          "note": "Beginn der Methode Expr parseExpr()"
+        },
+        {
+          "line": "while (check(PLUS) || check(MINUS)) {",
+          "note": "Mehrere gleichrangige Operatoren in einer Schleife"
+        },
+        {
+          "line": "  var op = advance().kind(); Expr r = parseTerm();",
+          "note": "Der rechte Operand ist ein vollständiger Term."
+        },
+        {
+          "line": "  left = op == PLUS ? new AddExpr(left,r) : new SubExpr(left,r); }",
+          "note": "Nach der Schleife: return left;"
+        }
+      ],
+      "start": 250.0,
+      "marks": [
+        0.0,
+        6.971999999999994,
+        13.943999999999988,
+        20.915999999999983
+      ],
+      "voiceEnd": 277.888,
+      "end": 278.35
+    },
+    {
+      "kind": "explain",
+      "title": "Was ein Atom in Klammern liest",
+      "tag": "Klammerfall",
+      "voice": "Bei einer öffnenden Klammer verbraucht parseAtom zunächst diese Klammer und ruft dann parseExpr auf. In der Klammer darf nämlich der vollständige Ausdruck zwei plus drei stehen. Der innere Aufruf stoppt vor der schließenden Klammer und gibt einen Plusknoten zurück. Genau der Aufruf von parseAtom, der die öffnende Klammer gelesen hat, prüft jetzt die schließende. Der Plusknoten wird weitergereicht. Das nachfolgende Mal bekommt damit die gesamte Summe als linken Operanden.",
+      "steps": [
+        {
+          "line": "if (check(LPAREN)) { match(LPAREN);",
+          "note": "Start des Klammerzweigs in parseAtom()"
+        },
+        {
+          "line": "  Expr inside = parseExpr();",
+          "note": "Der innere Ausdruck kann mehrere Operatoren enthalten."
+        },
+        {
+          "line": "  match(RPAREN); return inside; }",
+          "note": "Die schließende Klammer ist Pflicht."
+        },
+        {
+          "line": "(2 + 3) * 4 → Mul(Add(2,3),4)",
+          "note": "Die Gruppierung steckt im AST."
+        }
+      ],
+      "start": 278.35,
+      "marks": [
+        0.0,
+        6.701999999999998,
+        13.403999999999996,
+        20.105999999999995
+      ],
+      "voiceEnd": 305.158,
+      "end": 305.65
+    },
+    {
+      "kind": "task",
+      "title": "Ein falscher Aufruf nach dem Minus",
+      "tag": "Aufgabe 3",
+      "voice": "In einer Klausurlösung steht nach einem unären Minus der Aufruf parseExpr. Verwende die Eingabe minus eins plus zwei. Verfolge, welche Tokens dieser Aufruf nach dem Minus einsammelt. Zeichne den tatsächlich entstehenden Baum. Vergleiche ihn mit dem Baum, den wir für unsere Sprache wollen. Welche Parsermethode muss hier stehen? Prüfe deinen Vorschlag anschließend an minus Klammer eins plus zwei Klammer zu. Die beiden Eingaben sollen verschiedene Ergebnisse haben.",
+      "steps": [
+        {
+          "line": "-1 + 2     und     -(1 + 2)",
+          "note": "Gleiche Zahlen, zwei verschiedene Gruppierungen"
+        },
+        {
+          "line": "match(MINUS);",
+          "note": "Code im Vorzeichen-Zweig von parseAtom()"
+        },
+        {
+          "line": "return new SubExpr(new IntLiteral(0), parseExpr());",
+          "note": "Welche Tokens nimmt parseExpr als rechten Operanden?"
+        }
+      ],
+      "start": 305.65,
+      "marks": [
+        0.0,
+        9.544000000000002,
+        19.088000000000005
+      ],
+      "voiceEnd": 334.282,
+      "end": 340.3
+    },
+    {
+      "kind": "solve",
+      "title": "Das Vorzeichen braucht genau ein Atom",
+      "tag": "Auflösung 3",
+      "voice": "Nach dem ersten Minus liest parseExpr die komplette Summe eins plus zwei. Der falsche Code baut null minus die Summe. Das ergibt minus drei, während die unklammerte Eingabe plus eins ergeben muss. Die Reparatur ist ein Aufruf von parseAtom für den Operanden. Dieser liest bei der ersten Eingabe nur die Eins. Bei der zweiten Eingabe sieht er eine öffnende Klammer, liest deren ganzen Inhalt und gibt den Plusknoten zurück. Der rekursive Aufruf ist hier sicher: Das Minus wurde vorher verbraucht.",
+      "steps": [
+        {
+          "line": "Expr rhs = parseAtom();",
+          "note": "Nach match(MINUS) genau einen Grundbaustein lesen."
+        },
+        {
+          "line": "return new SubExpr(new IntLiteral(0), rhs);",
+          "note": "Vorzeichenwechsel nutzt den vorhandenen Subtraktionsknoten."
+        },
+        {
+          "line": "-1 + 2 → Add(Sub(0,1),2) → 1",
+          "note": "Die äußere Expr-Stufe bekommt das Plus."
+        },
+        {
+          "line": "-(1 + 2) → Sub(0,Add(1,2)) → -3",
+          "note": "Die Klammer erweitert den Operanden."
+        }
+      ],
+      "start": 340.3,
+      "marks": [
+        0.0,
+        7.451999999999998,
+        14.903999999999996,
+        22.355999999999995
+      ],
+      "voiceEnd": 370.108,
+      "end": 370.6
+    },
+    {
+      "kind": "task",
+      "title": "Einen halben Erfolg erkennen",
+      "tag": "Aufgabe 4",
+      "voice": "Dein Parser akzeptiert die Eingabe eins plus zwei drei. Er liefert den Baum für eins plus zwei und meldet Erfolg. Der Kommilitone meint, das müsse ein Lexerfehler sein. Die Tokenliste enthält jedoch ganz regulär drei Zahlen, ein Plus und das Endtoken. Welche Stelle hat tatsächlich zu früh Erfolg gemeldet? Vergleiche dies mit eins plus Stern zwei und mit einer fehlenden schließenden Klammer. Ordne jeder Eingabe den frühesten sinnvollen Fehlerort zu.",
+      "steps": [
+        {
+          "line": "1 + 2 3",
+          "note": "Ein gültiger Anfang, dann eine unerwartete Zahl"
+        },
+        {
+          "line": "1 + * 2",
+          "note": "Was erwartet der Aufruf für den rechten Operanden?"
+        },
+        {
+          "line": "(1 + 2",
+          "note": "Wer ist für die fehlende schließende Klammer zuständig?"
+        }
+      ],
+      "start": 370.6,
+      "marks": [
+        0.0,
+        9.064000000000002,
+        18.128000000000004
+      ],
+      "voiceEnd": 397.79200000000003,
+      "end": 403.8
+    },
+    {
+      "kind": "solve",
+      "title": "Der Einstieg prüft den gesamten Strom",
+      "tag": "Auflösung 4",
+      "voice": "Bei der zusätzlichen Drei darf parseExpr den gültigen Teilbaum zurückreichen. Der Einstieg muss anschließend EOF erwarten. Weil auf dem Cursor noch eine Zahl steht, scheitert match an genau dieser Drei. Beim Sternchen nach dem Plus fehlt dagegen direkt ein gültiger Anfang für ein Atom. Der Fehler wird in parseAtom am Stern gemeldet. Im dritten Fall kommt der innere Ausdruck bis ans Eingabeende. Der Klammerzweig erwartet jetzt die schließende Klammer und meldet sie am Ende als fehlend.",
+      "steps": [
+        {
+          "line": "Expr tree = parseExpr(); match(EOF); return tree;",
+          "note": "Ein vollständiges Programm enthält genau einen Ausdruck."
+        },
+        {
+          "line": "1 + 2 [3] → EOF erwartet",
+          "note": "Resttoken im Einstieg entdeckt"
+        },
+        {
+          "line": "1 + [*] 2 → Atom erwartet",
+          "note": "Unerwartetes Token am Beginn des rechten Operanden"
+        },
+        {
+          "line": "(1 + 2 [EOF] → \")\" erwartet",
+          "note": "Die öffnende Klammer braucht ihren Abschluss."
+        }
+      ],
+      "start": 403.8,
+      "marks": [
+        0.0,
+        7.140000000000001,
+        14.280000000000001,
+        21.42
+      ],
+      "voiceEnd": 432.36,
+      "end": 432.85
+    },
+    {
+      "title": "Wer bekommt welchen Teilbaum?",
+      "tag": "2 + 3 * 4 im Parser",
+      "kind": "explain",
+      "lab": 4,
+      "voice": "Die Ausdrucksmethode fragt nach einem Term. Der Term fragt nach einem Atom. Das Atom liest die Zwei und gibt den Zahlenknoten zurück. Hinter der Zwei steht ein Plus. Damit ist der erste Term vollständig. Die Ausdrucksmethode verbraucht das Plus und fordert einen ganzen rechten Term an. Dieser Term liest über die Atommethode die Drei. Jetzt sieht er das Malzeichen. Deshalb darf er noch nicht zurückkehren. Der Term verbraucht das Sternchen. Ein neuer Aufruf der Atommethode liefert die Vier. Daraus baut die Termmethode einen Multiplikationsknoten und gibt genau diesen ganzen Knoten zurück. Der wartende Aufruf erhält den rechten Teilbaum und verbindet ihn mit der Zwei. Oben steht jetzt Plus, darunter rechts Mal. Im Baum ist bereits festgelegt, dass die beiden Faktoren zusammengehören.",
+      "segments": [
+        "Die Ausdrucksmethode fragt nach einem Term. Der Term fragt nach einem Atom. Das Atom liest die Zwei und gibt den Zahlenknoten zurück. Hinter der Zwei steht ein Plus. Damit ist der erste Term vollständig.",
+        "Die Ausdrucksmethode verbraucht das Plus und fordert einen ganzen rechten Term an. Dieser Term liest über die Atommethode die Drei. Jetzt sieht er das Malzeichen. Deshalb darf er noch nicht zurückkehren.",
+        "Der Term verbraucht das Sternchen. Ein neuer Aufruf der Atommethode liefert die Vier. Daraus baut die Termmethode einen Multiplikationsknoten und gibt genau diesen ganzen Knoten zurück.",
+        "Der wartende Aufruf erhält den rechten Teilbaum und verbindet ihn mit der Zwei. Oben steht jetzt Plus, darunter rechts Mal. Im Baum ist bereits festgelegt, dass die beiden Faktoren zusammengehören."
+      ],
+      "steps": [
+        {
+          "line": "2  +  3  *  4",
+          "note": "parseAtom liefert die 2."
+        },
+        {
+          "line": "2 + [3 * 4]",
+          "note": "parseExpr wartet auf den rechten Term."
+        },
+        {
+          "line": "Mul(3, 4)",
+          "note": "parseTerm verbindet zwei Kinder."
+        },
+        {
+          "line": "Add(2, Mul(3, 4))",
+          "note": "Erst der Interpreter berechnet 14."
+        }
+      ],
+      "start": 432.85,
+      "marks": [
+        0.0,
+        13.704000000000008,
+        26.208000000000027,
+        37.34400000000005
+      ],
+      "voiceEnd": 482.1700000000001,
+      "end": 482.65
+    },
+    {
+      "kind": "memory",
+      "title": "Ein Test soll den Baum unterscheiden",
+      "tag": "Prüfungsantwort",
+      "voice": "Beim Erklären eines Parserlaufs schreibst du vier Dinge auf: Methode, aktuelles Token, Aktion und zurückgegebener Teilbaum. Bei einem Implementierungstest gibst du dem Parser Tokens und vergleichst den entstandenen AST mit dem erwarteten. Ein reiner Werttest kann einen Fehler verdecken, etwa bei einer Kette von Additionen. Die Stufen legen den Vorrang fest. Das Einhängen des bisherigen Baums auf der linken Seite legt die Assoziativität fest. Klammern starten innen erneut beim vollständigen Ausdruck.",
+      "steps": [
+        {
+          "line": "2 + 3 * 4 → Add(2, Mul(3,4))",
+          "note": "Vorrang direkt am rechten Teilbaum testen."
+        },
+        {
+          "line": "8 / 4 / 2 → Div(Div(8,4),2)",
+          "note": "Assoziativität direkt am linken Teilbaum testen."
+        },
+        {
+          "line": "1 + 2 3 → Fehler bei 3",
+          "note": "Startregel verlangt EOF nach dem vollständigen Ausdruck."
+        }
+      ],
+      "start": 482.65,
+      "marks": [
+        0.0,
+        9.576000000000002,
+        19.152000000000005
+      ],
+      "voiceEnd": 511.378,
+      "end": 511.85
+    }
+  ],
+  "duration": 511.85,
+  "number": 4
+}

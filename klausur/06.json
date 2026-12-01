@@ -1,0 +1,501 @@
+{
+  "title": "Probeklausur: Vom Quelltext zur begründeten Lösung",
+  "subtitle": "Sieben Aufgaben von Sprachstufen bis Fehlersuche, mit allen Lösungswegen",
+  "source": [
+    "homework/sheet03-lint.md",
+    "homework/sheet04-lexpr.md",
+    "lecture/02-lint/04-lexer.md",
+    "lecture/02-lint/05-rdparser.md",
+    "lecture/03-lexpr/01-lexpr.md",
+    "lecture/03-lexpr/02-precedence.md"
+  ],
+  "scenes": [
+    {
+      "title": "Ein Ausdruck, vier überprüfbare Ergebnisse",
+      "kind": "explain",
+      "tag": "Probeklausur · C-Expr",
+      "voice": "Auf deinem Blatt steht achtzehn minus minus drei mal, in Klammern, vier minus eins. In der Klausur könnte daraus eine Frage zur Sprache, eine Lexeraufgabe, eine Baumskizze oder ein Programmierauftrag werden. Wir lösen eigene Aufgaben nach dem Muster von Blatt drei und vier. Lege Papier bereit. Pausiere bei jeder Frage und schreib deine Begründung auf. Wir überprüfen anschließend vier sichtbare Ergebnisse, den gültigen Text, den Tokenstrom, die Baumform und den Zahlenwert.",
+      "steps": [
+        {
+          "line": "18 - -3 * (4 - 1)",
+          "note": "Unser gemeinsames C-Expr-Beispiel"
+        },
+        {
+          "line": "Text → Tokens → AST → Wert",
+          "note": "Jeder Übergang hat eine eigene Aufgabe"
+        },
+        {
+          "line": "Blatt 3 und 4 als Vorbild",
+          "note": "Eigene Übungsfragen, keine Vorhersage"
+        }
+      ],
+      "start": 0,
+      "marks": [
+        0.0,
+        9.568,
+        19.136
+      ],
+      "voiceEnd": 28.704,
+      "end": 29.2
+    },
+    {
+      "title": "Drei Tests, drei Fehlerorte",
+      "tag": "Welche Stufe meldet sich?",
+      "kind": "explain",
+      "lab": 6,
+      "voice": "Lass alle drei Eingaben durch dieselbe Sprache laufen. Beim ersten Fall ist das Atzeichen für unsere Rechensprache unbekannt. Schon beim Erkennen der Tokens muss ein Lexerfehler gemeldet werden. Beim zweiten Fall ist jedes Zeichen als Token bekannt. Nach dem Plus erwartet die Grammatik aber den Anfang eines Operanden. Die schließende Klammer passt nicht. Hier meldet der Parser einen Syntaxfehler. Beim dritten Fall sind Zeichen und Reihenfolge gültig. Auch der Baum ist vollständig. Erst beim Auswerten des rechten Teilbaums entsteht null. Durch diesen Wert kann unser Ganzzahlinterpreter nicht teilen. Schreibe im Test jeweils die erwartete Fehlerart auf. Ein Test, der bloß irgendeinen Fehler verlangt, könnte sogar bestehen, wenn der Parser eine gültige Rechnung zu Unrecht abweist. Die genaue Stufe gehört deshalb zur erwarteten Lösung.",
+      "segments": [
+        "Lass alle drei Eingaben durch dieselbe Sprache laufen. Beim ersten Fall ist das Atzeichen für unsere Rechensprache unbekannt. Schon beim Erkennen der Tokens muss ein Lexerfehler gemeldet werden.",
+        "Beim zweiten Fall ist jedes Zeichen als Token bekannt. Nach dem Plus erwartet die Grammatik aber den Anfang eines Operanden. Die schließende Klammer passt nicht. Hier meldet der Parser einen Syntaxfehler.",
+        "Beim dritten Fall sind Zeichen und Reihenfolge gültig. Auch der Baum ist vollständig. Erst beim Auswerten des rechten Teilbaums entsteht null. Durch diesen Wert kann unser Ganzzahlinterpreter nicht teilen.",
+        "Schreibe im Test jeweils die erwartete Fehlerart auf. Ein Test, der bloß irgendeinen Fehler verlangt, könnte sogar bestehen, wenn der Parser eine gültige Rechnung zu Unrecht abweist. Die genaue Stufe gehört deshalb zur erwarteten Lösung."
+      ],
+      "steps": [
+        {
+          "line": "2 @ 3",
+          "note": "Unbekanntes Zeichen"
+        },
+        {
+          "line": "2 + )",
+          "note": "Operand fehlt"
+        },
+        {
+          "line": "2 / (3 - 3)",
+          "note": "Zulässig, bis der Interpreter rechnet"
+        },
+        {
+          "line": "Lexer → Parser → Interpreter",
+          "note": "Prüfe die früheste falsche Zwischenstufe."
+        }
+      ],
+      "start": 29.2,
+      "marks": [
+        0.0,
+        11.423999999999996,
+        24.071999999999992,
+        36.31199999999998
+      ],
+      "voiceEnd": 79.43199999999999,
+      "end": 79.9
+    },
+    {
+      "title": "Aufgabe 1 · Für welche Sprachstufe?",
+      "kind": "task",
+      "tag": "Einstieg · Sprache bestimmen",
+      "voice": "Hier sind drei kleine Programme. Ordne jeder Eingabe die früheste passende Sprachstufe aus L-Int, L-Expr, C-Int und C-Expr zu. Zwei meiner Beispiele bekommen für denselben Zahlenwert eine unterschiedliche Einstufung. Suche deshalb nach Merkmalen, die du im Text nachweisen kannst. Zeige für jede Antwort erst die Position des Operators, dann die verwendete Operation. Wenn du meinst, eine Klammer allein genüge zum Erkennen der Sprachfamilie, teste das am dritten Beispiel.",
+      "steps": [
+        {
+          "line": "(- 8 3)",
+          "note": "Operatorposition prüfen"
+        },
+        {
+          "line": "(* 2 (- 3))",
+          "note": "Welche Erweiterung ist nötig?"
+        },
+        {
+          "line": "(2 * -3)",
+          "note": "Begründe die Rolle beider Operatoren"
+        }
+      ],
+      "start": 79.9,
+      "marks": [
+        0.0,
+        9.703999999999999,
+        19.407999999999998
+      ],
+      "voiceEnd": 109.012,
+      "end": 115.05
+    },
+    {
+      "title": "Auflösung · Wo steht welcher Operator?",
+      "kind": "solve",
+      "tag": "Einstieg · Begründung",
+      "voice": "Die erste Eingabe hat vorne in der Klammer ein Minus und danach zwei vollständige Operanden. L-Int reicht. Beim zweiten Text stehen beide Operatoren ebenfalls vorne. Das Sternchen und das Minus mit nur einem Operanden verlangen L-Expr. In der dritten Eingabe steht das Malzeichen zwischen zwei Operanden. Das Minus vor drei hat nur einen Operanden. Dafür genügt C-Expr. Dass die zweite und dritte Rechnung beide minus sechs ergeben, folgt aus ihrer Bedeutung. Die Grammatik legt jeweils separat fest, welche Schreibweise dafür erlaubt ist.",
+      "steps": [
+        {
+          "line": "(- 8 3) → L-Int",
+          "note": "Präfix, zwei Operanden, Ergebnis 5"
+        },
+        {
+          "line": "(* 2 (- 3)) → L-Expr",
+          "note": "Präfix, Multiplikation und Vorzeichenwechsel"
+        },
+        {
+          "line": "(2 * -3) → C-Expr",
+          "note": "Infix-Multiplikation, unäres Minus, Ergebnis −6"
+        }
+      ],
+      "start": 115.05,
+      "marks": [
+        0.0,
+        11.216000000000003,
+        22.432000000000006
+      ],
+      "voiceEnd": 148.698,
+      "end": 149.15
+    },
+    {
+      "title": "Aufgabe 2 · Lies bis zur letzten Ziffer",
+      "kind": "task",
+      "tag": "Lexer · Blatt 3",
+      "voice": "Betrachte den Anfang unseres längeren Beispiels. Der Cursor zeigt auf die erste Eins, also Index null. Eine Ziffernschleife rückt bis zum ersten Zeichen weiter, das nicht zur Zahl gehört. Notiere den Startindex, den Endindex und das Lexem der ersten Zahl. Dann gib die nächsten drei Tokens nach dieser Zahl an. Die Leerzeichen werden übersprungen. Überlege, ob der Lexer schon entscheiden muss, welches der beiden Minuszeichen eine Subtraktion bezeichnet.",
+      "steps": [
+        {
+          "line": "Text: 18 - -3 * (4 - 1)",
+          "note": "Erste Position ist Index 0"
+        },
+        {
+          "line": "source.substring(start, current)",
+          "note": "Welcher Index liegt direkt hinter 18?"
+        },
+        {
+          "line": "Nächste drei Tokens?",
+          "note": "Minuszeichen einzeln betrachten"
+        }
+      ],
+      "start": 149.15,
+      "marks": [
+        0.0,
+        9.191999999999998,
+        18.383999999999997
+      ],
+      "voiceEnd": 176.726,
+      "end": 182.75
+    },
+    {
+      "title": "Auflösung · Das erste fremde Zeichen bleibt stehen",
+      "kind": "solve",
+      "tag": "Lexer · Grenzen",
+      "voice": "Die Eins hat Index null, die Acht Index eins. Danach steht bei Index zwei das Leerzeichen. Als der Lexer es prüft, beendet er die Ziffernschleife. Der Endindex für substring ist genau zwei. Die Eins und die Acht ergeben zusammen das Lexem achtzehn. Die äußere Schleife behandelt jetzt das Leerzeichen und anschließend beide Minuszeichen. Ob ein Minus zwischen zwei Ausdrücken steht oder einen einzelnen Ausdruck einleitet, erkennt der Parser erst an der jeweiligen Position.",
+      "steps": [
+        {
+          "line": "start = 0, current = 2",
+          "note": "Index 2 zeigt auf das Leerzeichen"
+        },
+        {
+          "line": "source.substring(0, 2) → \"18\"",
+          "note": "Endindex ist exklusiv"
+        },
+        {
+          "line": "INT(18), MINUS, MINUS, INT(3)",
+          "note": "Gleicher Tokentyp für beide Minuszeichen"
+        }
+      ],
+      "start": 182.75,
+      "marks": [
+        0.0,
+        9.479999999999999,
+        18.959999999999997
+      ],
+      "voiceEnd": 211.19,
+      "end": 211.65
+    },
+    {
+      "title": "Aufgabe 3 · Wer liest welches Minus?",
+      "kind": "task",
+      "tag": "RD-Parser · Lege den AST an",
+      "voice": "Unser Parser verwendet expr für Plus und Minus, term für Mal und Geteilt, atom für Zahl, Klammer und Vorzeichen. Verfolge beide Minuszeichen direkt nach achtzehn. Welche Methode sieht das erste und wer erhält danach das zweite? Skizziere anschließend nur die Wurzel des gesamten Baums und deren zwei Kinder. Bei dem rechten Kind darfst du Platz für eine weitere Teilrechnung lassen. Gefragt ist die Struktur, die der Interpreter später auswertet.",
+      "steps": [
+        {
+          "line": "18 - -3 * (4 - 1)",
+          "note": "Markiere beide Minuszeichen unterschiedlich"
+        },
+        {
+          "line": "expr → term → atom",
+          "note": "Wessen Aufruf erwartet gerade einen Operanden?"
+        },
+        {
+          "line": "Wurzel: ___ ( ___ , ___ )",
+          "note": "Welche Operation umfasst die ganze Rechnung?"
+        }
+      ],
+      "start": 211.65,
+      "marks": [
+        0.0,
+        9.0,
+        18.0
+      ],
+      "voiceEnd": 238.65,
+      "end": 244.7
+    },
+    {
+      "title": "Auflösung · Der rechte Operand ist ein Produkt",
+      "kind": "solve",
+      "tag": "RD-Parser · Baumaufbau",
+      "voice": "Zuerst liefert parseTerm an parseExpr die achtzehn. Jetzt darf parseExpr ein binäres Minus verbrauchen und fordert einen vollständigen rechten Term. Der ruft parseAtom auf. An dieser Position erwartet der Parser einen Operanden. Das nächste Minus startet deshalb ein Vorzeichen. Der Baustein für minus drei wird null minus drei. Das Sternchen gehört zur Termmethode. Sie verbindet diesen Vorzeichenbaum mit dem Klammerinhalt. Erst jetzt besitzt die äußere Subtraktion ihren vollständigen rechten Operanden.",
+      "steps": [
+        {
+          "line": "Links: IntLiteral(18)",
+          "note": "Erster Term vor der Subtraktion"
+        },
+        {
+          "line": "A = Sub(0,3)   B = Sub(4,1)",
+          "note": "Vorzeichen und geklammerter Inhalt"
+        },
+        {
+          "line": "Sub(18, Mul(A,B))",
+          "note": "Rückgabe der äußeren expr-Regel"
+        },
+        {
+          "line": "18 − ((−3) × 3) = 27",
+          "note": "Jetzt erst wertet der Interpreter aus"
+        }
+      ],
+      "start": 244.7,
+      "marks": [
+        0.0,
+        7.920000000000002,
+        15.840000000000003,
+        23.760000000000005
+      ],
+      "voiceEnd": 276.38,
+      "end": 276.85
+    },
+    {
+      "title": "Aufgabe 4 · Ist die Entscheidung LL(1)?",
+      "kind": "task",
+      "tag": "Grammatik · Zwei mögliche Wege",
+      "voice": "In einer kleinen Zusatzsprache kann ein Bezeichner allein als Wert stehen oder zusammen mit Klammern einen parameterlosen Aufruf bilden. Die Startregel verlangt anschließend das Eingabeende. Prüfe die Regel mit genau einem Token Vorschau. Nenne das konkrete Token, bei dem zwei Alternativen passen. Ändere die Grammatik so, dass der Parser dieses Token nur einmal verbraucht. Entscheide anschließend, ob du dazu Linksrekursion entfernen musst. Begründe das durch einen Blick auf die linken Seiten der Alternativen.",
+      "steps": [
+        {
+          "line": "start : value EOF ;",
+          "note": "Die vollständige Eingabe soll passen"
+        },
+        {
+          "line": "value : ID | ID '(' ')' ;",
+          "note": "Welche Alternative bei ID?"
+        },
+        {
+          "line": "f   ·   f()   ·   f(",
+          "note": "Prüfe beide gültigen und den unvollständigen Fall"
+        }
+      ],
+      "start": 276.85,
+      "marks": [
+        0.0,
+        9.879999999999995,
+        19.75999999999999
+      ],
+      "voiceEnd": 306.49,
+      "end": 312.5
+    },
+    {
+      "title": "Auflösung · Verschiebe die Entscheidung",
+      "kind": "solve",
+      "tag": "Linksfaktorisierung",
+      "voice": "Beide Alternativen beginnen mit demselben Terminal ID. Das eine Vorschautoken reicht dort für die Auswahl nicht aus. Ziehen wir dieses gemeinsame Präfix vor die Alternative, bleibt nur noch die Entscheidung über das optionale Klammerpaar. Nach ID sehen wir entweder eine öffnende Klammer oder in dieser Startregel das Eingabeende. Bei einer Klammer muss anschließend auch die schließende erscheinen. Somit akzeptiert die neue Grammatik f und f Klammer auf Klammer zu, während eine offene Klammer ohne Abschluss einen Fehler liefert.",
+      "steps": [
+        {
+          "line": "value : ID ('(' ')')? ;",
+          "note": "ID genau einmal lesen"
+        },
+        {
+          "line": "Nach ID: '(' → erwarte ')'",
+          "note": "Die Klammern bilden zusammen die optionale Gruppe"
+        },
+        {
+          "line": "Nach ID: EOF → fertig",
+          "note": "Kein Klammerpaar vorhanden"
+        },
+        {
+          "line": "Gemeinsamer Anfang: ID",
+          "note": "Hier beginnt keine Alternative mit value selbst"
+        }
+      ],
+      "start": 312.5,
+      "marks": [
+        0.0,
+        7.242000000000004,
+        14.484000000000009,
+        21.726000000000013
+      ],
+      "voiceEnd": 341.468,
+      "end": 341.95
+    },
+    {
+      "title": "Aufgabe 5 · Schreibe den Divisionsfall",
+      "kind": "task",
+      "tag": "Java · Blatt 4",
+      "voice": "Du erweiterst einen Java-Interpreter für ganzzahlige Ausdrücke. In einem Switch mit Pattern Matching steht bereits der Fall für die Multiplikation. Ein DivExpr enthält links und rechts jeweils einen Ausdruck, möglicherweise selbst wieder einen Baum. Schreibe den Rumpf für den neuen Divisionsfall. Die vorhandene Methode eval liefert einen Value; asInt entnimmt dessen Ganzzahl. Nenne anschließend die Ergebnisse für minus neun durch zwei und neun durch minus zwei. Was passiert bei drei durch null?",
+      "steps": [
+        {
+          "line": "case DivExpr(var l, var r) -> { … }",
+          "note": "l und r sind AST-Knoten"
+        },
+        {
+          "line": "eval(Expr e) → Value",
+          "note": "asInt(Value v) → int"
+        },
+        {
+          "line": "−9 / 2   ·   9 / −2   ·   3 / 0",
+          "note": "Wert oder Fehler bestimmen"
+        }
+      ],
+      "start": 341.95,
+      "marks": [
+        0.0,
+        9.935999999999998,
+        19.871999999999996
+      ],
+      "voiceEnd": 371.758,
+      "end": 377.8
+    },
+    {
+      "title": "Auflösung · Kinder auswerten, Werte teilen",
+      "kind": "solve",
+      "tag": "Java · Division",
+      "voice": "Die Operanden sind zunächst Bäume. Werte beide rekursiv aus, damit auch Summen oder weitere Divisionen als Operanden funktionieren. asInt liefert daraus die zwei Java-int-Werte. Im Switchblock gibt yield den verpackten Quotienten als Ergebnis dieses Falls zurück. Bei einem negativen Operanden ist der Quotient hier minus viereinhalb vor dem Abschneiden. Beide Beispiele ergeben deshalb minus vier. Durch null teilen mit int löst in Java eine ArithmeticException aus. Die Grammatik kann die Zeichenfolge drei geteilt durch null trotzdem als gültigen Ausdruck erkennen.",
+      "steps": [
+        {
+          "line": "case DivExpr(var l, var r) -> {",
+          "note": "Zusatzfall im bestehenden eval-Switch"
+        },
+        {
+          "line": "  int a = asInt(eval(l));",
+          "note": "Zähler auswerten"
+        },
+        {
+          "line": "  int b = asInt(eval(r));",
+          "note": "Nenner auswerten"
+        },
+        {
+          "line": "  yield new IntVal(a / b); }",
+          "note": "−9 / 2 = −4; 3 / 0 löst eine Ausnahme aus"
+        }
+      ],
+      "start": 377.8,
+      "marks": [
+        0.0,
+        8.400000000000006,
+        16.80000000000001,
+        25.200000000000017
+      ],
+      "voiceEnd": 411.40000000000003,
+      "end": 411.9
+    },
+    {
+      "title": "Aufgabe 6 · Finde den ersten kaputten Schritt",
+      "kind": "task",
+      "tag": "Diagnose · Drei Zwischenstände",
+      "voice": "Ein Student testet die Eingabe acht durch vier durch zwei. Er erwartet eins, aber die Ausgabe lautet vier. Der Lexer liefert die abgebildeten Tokens. Außerdem kannst du den fertigen AST inspizieren. Entscheide zuerst, ob du den Lexer, den Aufbau des Baums oder die Division im Interpreter untersuchen würdest. Begründe deine Entscheidung mit dem frühesten falschen Zwischenstand. Erfinde danach einen zweiten Testfall, dessen Ergebnis die beiden möglichen Gruppierungen ebenfalls unterscheidet.",
+      "steps": [
+        {
+          "line": "INT(8) / INT(4) / INT(2) EOF",
+          "note": "Tokenstrom für 8 / 4 / 2"
+        },
+        {
+          "line": "Div(8, Div(4,2))",
+          "note": "Beobachteter AST in Kurzschreibweise"
+        },
+        {
+          "line": "Ausgabe: 4   ·   Erwartet: 1",
+          "note": "Welche Grenze musst du mit einem Test absichern?"
+        }
+      ],
+      "start": 411.9,
+      "marks": [
+        0.0,
+        9.608000000000004,
+        19.216000000000008
+      ],
+      "voiceEnd": 440.724,
+      "end": 446.75
+    },
+    {
+      "title": "Auflösung · Teste den ersten Unterschied",
+      "kind": "solve",
+      "tag": "Tests · Blatt 3 und 4",
+      "voice": "Der Tokenstrom stimmt. Der beobachtete Baum verlangt innen vier durch zwei, dann acht durch zwei. Für genau diesen Baum rechnet der Interpreter korrekt vier. Der Fehler liegt beim Aufbau des Baums. Bei einer Divisionskette soll der bisherige Teilbaum links bleiben. Ein direkter Parsertest vergleicht den erwarteten AST mit dem gebauten. Ein separater Interpretertest bekommt den erwarteten AST direkt. Probiere zwölf durch drei durch zwei. Links gruppiert ergibt das zwei, rechts gruppiert wegen ganzzahliger Division zwölf. Dieser Test unterscheidet die Gruppierungen ebenfalls.",
+      "steps": [
+        {
+          "line": "Erwarteter AST: Div(Div(8,4),2)",
+          "note": "Der erste Divisionsknoten wird linkes Kind"
+        },
+        {
+          "line": "(8 / 4) / 2 = 1",
+          "note": "Wert für den korrekten Baum"
+        },
+        {
+          "line": "12 / 3 / 2 → 2",
+          "note": "Rechts gruppiert: 12 / (3 / 2) = 12"
+        },
+        {
+          "line": "Tokenliste → Parser; AST → eval",
+          "note": "Zwei gezielte Tests isolieren die Verantwortung"
+        }
+      ],
+      "start": 446.75,
+      "marks": [
+        0.0,
+        8.789999999999992,
+        17.579999999999984,
+        26.369999999999976
+      ],
+      "voiceEnd": 481.90999999999997,
+      "end": 482.4
+    },
+    {
+      "title": "Bonusaufgabe · Welche Phase meldet den Fehler?",
+      "kind": "task",
+      "tag": "Diagnose · Drei Eingaben",
+      "voice": "Zum Schluss drei kurze Fehlerfälle für die gleiche C-Expr-Sprache. Ein Fragezeichen gehört nicht zu unserem Alphabet von Zahlen, Operatoren und Klammern. Entscheide für jede Eingabe, in welcher Phase zuerst ein Fehler auffallen muss. Bei Fall zwei sind alle einzelnen Zeichen erlaubt. Überlege deshalb genauer, welche Forderung des Parsers verletzt wird. Notiere zu jeder Entscheidung einen Satz, der eine konkrete Regel oder eine konkrete Operation nennt.",
+      "steps": [
+        {
+          "line": "4 ? 1",
+          "note": "Unbekanntes Zeichen"
+        },
+        {
+          "line": "4 + 1 2",
+          "note": "Jedes einzelne Token ist bekannt"
+        },
+        {
+          "line": "4 / (2 - 2)",
+          "note": "Vollständiger Ausdruck mit unerwartetem Ergebnis?"
+        }
+      ],
+      "start": 482.4,
+      "marks": [
+        0.0,
+        9.080000000000004,
+        18.160000000000007
+      ],
+      "voiceEnd": 509.64,
+      "end": 515.65
+    },
+    {
+      "title": "Auflösung · Drei präzise Begründungen",
+      "kind": "solve",
+      "tag": "Letzter Durchgang",
+      "voice": "Beim Fragezeichen findet der Lexer keine passende Tokenregel. Bei vier plus eins zwei kann der Lexer alle Tokens liefern. Der Parser erkennt vier plus eins und verlangt danach das Eingabeende. Stattdessen wartet ein weiteres Zahlentoken. Bei der letzten Eingabe sind sowohl die Zeichen als auch die Baumform gültig. Erst die Auswertung des rechten Kindes ergibt null. Die Division scheitert zur Laufzeit. Wenn in der Prüfung nach einem Test gefragt wird, schreibe die Eingabe, die erwartete Phase und das konkrete Fehlersignal hin.",
+      "steps": [
+        {
+          "line": "4 ? 1 → Lexerfehler bei ?",
+          "note": "Kein Tokenmuster passt"
+        },
+        {
+          "line": "4 + 1 2 → Parserfehler bei 2",
+          "note": "Start erwartet EOF"
+        },
+        {
+          "line": "4 / (2 − 2) → Laufzeitfehler",
+          "note": "Nenner ergibt 0"
+        },
+        {
+          "line": "Für jeden Test: Eingabe + erwartete Beobachtung",
+          "note": "Token, Baum, Wert oder konkrete Fehlerphase"
+        }
+      ],
+      "start": 515.65,
+      "marks": [
+        0.0,
+        7.782000000000011,
+        15.564000000000021,
+        23.346000000000032
+      ],
+      "voiceEnd": 546.778,
+      "end": 547.25
+    }
+  ],
+  "duration": 547.25,
+  "number": 6
+}

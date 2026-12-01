@@ -1,0 +1,403 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.313
+Du bekommst die Zeichenfolge zwölf, Plus, neunundachtzig.
+
+00:00:03.313 --> 00:00:07.279
+Der Parser soll später feststellen, ob die Reihenfolge zur gewählten
+
+00:00:07.279 --> 00:00:10.830
+Sprache passt. Dazu braucht er bereits sortierte Bausteine:
+
+00:00:10.830 --> 00:00:14.082
+eine ganze Zahl, ein Plus, eine zweite ganze Zahl.
+
+00:00:14.082 --> 00:00:16.814
+Diesen ersten Schritt baust du jetzt selbst.
+
+00:00:16.814 --> 00:00:20.144
+An diesem Text lässt sich auch der Unterschied zwischen Lexer und
+
+00:00:20.144 --> 00:00:23.230
+Parser sehen: Ein Lispy-Lexer kann sämtliche Zeichen erkennen.
+
+00:00:23.230 --> 00:00:27.843
+Ein L-Int-Parser würde denselben Infixtext ablehnen, weil er die geklammerte
+
+00:00:27.843 --> 00:00:29.004
+Präfixform erwartet.
+
+00:00:30.250 --> 00:00:32.855
+Wir lesen die Eingabe zwölf plus neunundachtzig.
+
+00:00:32.855 --> 00:00:35.748
+Als Zeichen sind das die Eins, die Zwei,
+
+00:00:35.748 --> 00:00:37.551
+das Plus, die Acht und die Neun.
+
+00:00:37.551 --> 00:00:40.571
+Der Anfang der ersten Zahl liegt bei Index null.
+
+00:00:41.338 --> 00:00:45.165
+Die Schleife hat zwei Ziffern gelesen. Jetzt steht der Cursor auf
+
+00:00:45.165 --> 00:00:48.860
+dem Plus bei Index zwei. Der Test auf eine Ziffer scheitert.
+
+00:00:48.860 --> 00:00:52.842
+Ein fehlgeschlagener Test bewegt den Cursor um genau null Stellen.
+
+00:00:53.626 --> 00:00:55.678
+Wir schneiden von null bis vor zwei aus.
+
+00:00:55.678 --> 00:01:00.341
+Die Zahl zwölf ist damit vollständig. Beim nächsten Token darf der
+
+00:01:00.341 --> 00:01:03.670
+Lexer dasselbe Plus noch einmal ansehen, diesmal als Operator.
+
+00:01:03.670 --> 00:01:06.502
+Er verbraucht es und rückt auf Index drei.
+
+00:01:07.282 --> 00:01:09.478
+Für die zweite Zahl setzen wir den Start neu.
+
+00:01:09.478 --> 00:01:12.890
+Nach der Acht und der Neun liegt der Cursor auf Index fünf,
+
+00:01:12.890 --> 00:01:16.607
+hinter dem letzten Zeichen. Die Längenprüfung beendet die Schleife
+
+00:01:16.607 --> 00:01:19.716
+rechtzeitig. Der Ausschnitt liefert neunundachtzig.
+
+00:01:21.000 --> 00:01:23.185
+Stell dir ein Token als zwei Felder vor.
+
+00:01:23.185 --> 00:01:27.106
+Die Art beantwortet die Frage, was der Parser hier vor sich hat.
+
+00:01:27.106 --> 00:01:30.325
+Das Lexem bewahrt den tatsächlich gelesenen Text.
+
+00:01:30.325 --> 00:01:34.717
+Die Zahlen zwölf und neunundachtzig haben also dieselbe Art und verschiedene
+
+00:01:34.717 --> 00:01:37.692
+Lexeme. Die Regel, mit der wir sie erkennen,
+
+00:01:37.692 --> 00:01:41.741
+heißt Muster. Für das Beispiel verwenden wir in Java einen Record
+
+00:01:41.741 --> 00:01:44.794
+mit zwei Strings. Den Typ definierst du einmal.
+
+00:01:44.794 --> 00:01:48.788
+Jedes konkrete Token erzeugst du durch new mit seinen zwei Werten.
+
+00:01:50.050 --> 00:01:52.799
+Nimm ein Blatt und notiere den Index jedes Zeichens.
+
+00:01:52.799 --> 00:01:57.650
+Indizes beginnen bei null. Der Cursor current ist der Index des nächsten
+
+00:01:57.650 --> 00:02:00.570
+ungelesenen Zeichens. Zu Beginn ist er null.
+
+00:02:00.570 --> 00:02:03.380
+Der Lexer liest nur das erste Zahlentoken.
+
+00:02:03.380 --> 00:02:08.490
+Bei welchem Index steht current danach? Was ist das nächste ungelesene
+
+00:02:08.490 --> 00:02:12.450
+Zeichen? Und welche zwei Grenzen musst du an substring übergeben,
+
+00:02:12.450 --> 00:02:14.519
+um exakt die erste Zahl zu erhalten?
+
+00:02:14.519 --> 00:02:17.616
+Halte an, bevor du die Auflösung anschaust.
+
+00:02:24.400 --> 00:02:28.238
+Die Eins liegt bei null. Nach ihrem Verbrauch zeigt current auf die
+
+00:02:28.238 --> 00:02:31.966
+Zwei bei eins. Nach der Zwei steht current auf Index zwei,
+
+00:02:31.966 --> 00:02:36.424
+also beim Plus. Prüfen verbraucht nichts: Die Frage »Ist Plus eine
+
+00:02:36.424 --> 00:02:39.920
+Ziffer?« ergibt falsch; der Schleifenkörper läuft nicht noch einmal.
+
+00:02:39.920 --> 00:02:44.831
+Der Cursor bleibt auf zwei. Java substring schließt den Startindex
+
+00:02:44.831 --> 00:02:48.969
+ein und den Endindex aus. Mit null und zwei erhältst du deshalb beide
+
+00:02:48.969 --> 00:02:52.442
+Ziffern. Das Plus ist für den nächsten Aufruf verfügbar.
+
+00:02:53.700 --> 00:02:56.626
+Hier ist die Zahlenerkennung als vollständiger Java-Ausschnitt.
+
+00:02:56.626 --> 00:03:00.072
+Die umgebende Methode nextToken hat schon festgestellt,
+
+00:03:00.072 --> 00:03:02.284
+dass das aktuelle Zeichen eine Ziffer ist.
+
+00:03:02.284 --> 00:03:06.687
+Wir merken uns den Start. Die Schleifenbedingung prüft zuerst die
+
+00:03:06.687 --> 00:03:10.746
+Länge und erst dann das Zeichen. Java wertet das doppelte Und von
+
+00:03:10.746 --> 00:03:13.468
+links nach rechts aus und beendet die Prüfung bei falsch.
+
+00:03:13.468 --> 00:03:17.140
+Dadurch wird charAt am Eingabeende nicht mehr aufgerufen.
+
+00:03:17.140 --> 00:03:21.311
+Unsere Hilfsfunktion akzeptiert genau die Ziffern, die das Kursmuster
+
+00:03:21.311 --> 00:03:22.450
+null bis neun vorsieht.
+
+00:03:23.700 --> 00:03:26.250
+Ein erster Test mit zwölf am Anfang funktioniert.
+
+00:03:26.250 --> 00:03:29.342
+Dann kommt die Eingabe zwölf plus neunundachtzig.
+
+00:03:29.342 --> 00:03:33.213
+Die zweite Zahl enthält plötzlich die ganze bisherige Eingabe als
+
+00:03:33.213 --> 00:03:37.815
+Lexem. Die Zahlenschleife selbst ist korrekt. Du siehst unten den
+
+00:03:37.815 --> 00:03:41.853
+falschen Rückgabewert. Erkläre ohne Raten, warum der Test mit der
+
+00:03:41.853 --> 00:03:45.879
+ersten Zahl diesen Fehler versteckt. Gib anschließend die zwei richtigen
+
+00:03:45.879 --> 00:03:49.563
+Indizes für die zweite Zahl an. Was ist der Cursorstand,
+
+00:03:49.563 --> 00:03:51.554
+nachdem das Plus verarbeitet wurde?
+
+00:03:58.350 --> 00:04:00.292
+Die erste Zahl beginnt zufällig bei null.
+
+00:04:00.292 --> 00:04:04.025
+Die fehlerhafte Null ist in diesem Sonderfall genauso gut wie der
+
+00:04:04.025 --> 00:04:08.184
+richtige Startindex. Für das Plus verbrauchst du ein einzelnes Zeichen
+
+00:04:08.184 --> 00:04:11.746
+an Index zwei. Der Cursor steht anschließend auf drei.
+
+00:04:11.746 --> 00:04:15.264
+Beim nächsten Aufruf erhält start deshalb den Wert drei.
+
+00:04:15.264 --> 00:04:17.731
+Nach der Neun liegt current bei fünf,
+
+00:04:17.731 --> 00:04:21.890
+genau am Ende. Substring von drei bis fünf liefert neunundachtzig.
+
+00:04:21.890 --> 00:04:25.408
+Derselbe Programmcode verarbeitet damit eine Zahl am Anfang,
+
+00:04:25.408 --> 00:04:26.846
+in der Mitte oder am Ende.
+
+00:04:28.100 --> 00:04:30.794
+Für ein einzelnes Satzzeichen reicht ein einziger Schritt.
+
+00:04:30.794 --> 00:04:34.361
+Diese Zeilen kommen nach dem Zahlenzweig, sobald klar ist,
+
+00:04:34.361 --> 00:04:38.443
+dass noch ein Zeichen existiert. Java liest mit charAt den Wert am
+
+00:04:38.443 --> 00:04:42.503
+alten Index. Das nachgestellte Plusplus erhöht current für den nächsten
+
+00:04:42.503 --> 00:04:45.987
+Aufruf. Der switch baut zum Zeichen das passende Token.
+
+00:04:45.987 --> 00:04:50.412
+Für die vollständige L-Int-Sprache gehören Plus, Minus und beide Klammern
+
+00:04:50.412 --> 00:04:53.753
+dazu. Das Minus bleibt zunächst ein eigenes Token.
+
+00:04:53.753 --> 00:04:56.363
+Erst der Parser erkennt aus der Umgebung,
+
+00:04:56.363 --> 00:04:58.155
+welche syntaktische Rolle es hat.
+
+00:04:59.400 --> 00:05:02.326
+Das Blatt verlangt skipIrrelevant zu Beginn von nextToken.
+
+00:05:02.326 --> 00:05:06.469
+Der Aufrufer muss beliebig viele Leerzeichen und Kommentare hintereinander
+
+00:05:06.469 --> 00:05:09.522
+tolerieren. Ein einzelnes if wäre zu schwach.
+
+00:05:09.522 --> 00:05:12.453
+Ein Leerzeichen kann vor einem Kommentar stehen,
+
+00:05:12.453 --> 00:05:15.617
+dahinter folgt ein Zeilenumbruch und vielleicht sofort der nächste
+
+00:05:15.617 --> 00:05:19.588
+Kommentar. Der einfachste Ablauf prüft daher immer wieder dieselbe
+
+00:05:19.588 --> 00:05:22.254
+Frage: Liegt vor mir noch etwas Überspringbares?
+
+00:05:22.254 --> 00:05:25.927
+Bei einem normalen Zeichen geht die Kontrolle ohne Verbrauch zurück.
+
+00:05:25.927 --> 00:05:29.212
+Für Lispy beginnt ein Kommentar mit zwei Semikolons;
+
+00:05:29.212 --> 00:05:31.203
+C-Int verwendet zwei Schrägstriche.
+
+00:05:32.450 --> 00:05:35.442
+Stelle dir vor, du schreibst den Teil für Lispy-Kommentare.
+
+00:05:35.442 --> 00:05:39.806
+Die Hilfsfunktionen peek und peek mit Abstand lesen ein Zeichen,
+
+00:05:39.806 --> 00:05:43.800
+ohne den Cursor zu verschieben. Außerhalb des Textes liefern sie das
+
+00:05:43.800 --> 00:05:48.379
+Nullzeichen. Advance verbraucht genau ein Zeichen. Wie würdest du
+
+00:05:48.379 --> 00:05:51.521
+sicher die beiden Semikolons erkennen und anschließend bis zum Ende
+
+00:05:51.521 --> 00:05:54.972
+der Zeile laufen? Überlege weiter, was passiert,
+
+00:05:54.972 --> 00:05:58.092
+wenn hinter dem letzten Kommentar kein Zeilenumbruch mehr steht.
+
+00:05:58.092 --> 00:06:01.974
+Sage für den dargestellten Text die verbleibenden Tokens voraus.
+
+00:06:08.800 --> 00:06:12.357
+Zu Beginn steht die gewöhnliche Zwölf, also das erste Zahlentoken.
+
+00:06:12.357 --> 00:06:17.163
+Leerraum verschwindet. Bei zwei Semikolons verbraucht die innere Schleife
+
+00:06:17.163 --> 00:06:20.382
+die Kommentarzeichen und ihren gesamten Rest bis zum Zeilenumbruch.
+
+00:06:20.382 --> 00:06:24.143
+Den Zeilenumbruch kann die nächste Runde als Leerraum verbrauchen.
+
+00:06:24.143 --> 00:06:27.760
+Danach stehen Minus und Sieben als zwei Tokens im Strom.
+
+00:06:27.760 --> 00:06:31.012
+Der letzte Kommentar endet direkt am Eingabeende.
+
+00:06:31.012 --> 00:06:34.486
+Das Ende muss die Schleife auch ohne Zeilenumbruch beenden.
+
+00:06:34.486 --> 00:06:38.424
+Im Kursgerüst mit boolean-Rückgabe merkt man sich den ursprünglichen
+
+00:06:38.424 --> 00:06:40.935
+Cursor und gibt zurück, ob er sich verändert hat.
+
+00:06:42.200 --> 00:06:45.502
+Teste deinen Lexer so, dass du drei verschiedene Programmierfehler
+
+00:06:45.502 --> 00:06:49.490
+unterscheiden kannst. Die Frage ist nicht, wie viele Tests du sammelst,
+
+00:06:49.490 --> 00:06:53.483
+sondern welche Beobachtung jeder Test ermöglicht. Wähle erst eine
+
+00:06:53.483 --> 00:06:56.592
+einzelne Zahl am Dateiende, dann zwei Zahlen mit Operator,
+
+00:06:56.592 --> 00:07:00.696
+dann eine Eingabe mit ungültigem Zeichen. Gib pro Test die gesamte
+
+00:07:00.696 --> 00:07:03.538
+erwartete Tokenfolge oder die genaue Fehlerposition an.
+
+00:07:03.538 --> 00:07:06.802
+Eine bloße Behauptung, dass das Programm durchläuft,
+
+00:07:06.802 --> 00:07:09.446
+übersieht falsche Lexeme und zusätzliche Tokens.
+
+00:07:16.250 --> 00:07:19.978
+Null ist bei uns eine Ziffer. Wer seine Ziffern bei eins beginnen
+
+00:07:19.978 --> 00:07:22.135
+lässt, fällt bei genau diesem Test durch.
+
+00:07:22.135 --> 00:07:26.969
+Hinter der Null kommt sofort Ende. Der zweite Test fordert verschiedene
+
+00:07:26.969 --> 00:07:29.192
+Längen und prüft das Plus zwischen den Zahlen.
+
+00:07:29.192 --> 00:07:33.020
+Ein falsch verschobener Cursor würde das Plus schlucken oder am selben
+
+00:07:33.020 --> 00:07:36.538
+Plus hängen bleiben. Der dritte Test prüft die Fehlergrenze:
+
+00:07:36.538 --> 00:07:40.608
+Die Zwölf ist ein gutes Zahlentoken. Beim anschließenden Versuch,
+
+00:07:40.608 --> 00:07:43.009
+das Zeichen an Index zwei zu verarbeiten,
+
+00:07:43.009 --> 00:07:44.602
+muss der Lexer den Fehler melden.
+
+00:07:45.850 --> 00:07:47.913
+Wenn du morgen eine Methode schreiben sollst,
+
+00:07:47.913 --> 00:07:52.421
+notiere zuerst den Vertrag. Vor dem Aufruf zeigt current auf das nächste
+
+00:07:52.421 --> 00:07:56.569
+ungelesene Zeichen. Nach einem normalen Token zeigt er auf das erste
+
+00:07:56.569 --> 00:08:00.120
+Zeichen danach. Jeder Durchlauf einer Schleife muss entweder nach
+
+00:08:00.120 --> 00:08:04.224
+vorn gehen oder aussteigen. Ein Blick mit peek allein macht keinen
+
+00:08:04.224 --> 00:08:08.084
+Fortschritt. EOF ist der Sonderfall: Sobald es erreicht ist,
+
+00:08:08.084 --> 00:08:11.923
+endet die sammelnde Außenschleife. Mit diesen Aussagen kannst du die
+
+00:08:11.923 --> 00:08:15.120
+Methode auf Papier prüfen, bevor du Java überhaupt startest.
