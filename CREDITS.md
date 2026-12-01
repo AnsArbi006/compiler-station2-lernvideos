@@ -33,4 +33,4 @@ Keine Musik oder externen Bildbestände. Die Videothek funktioniert lokal ohne K
 
 ## Übungsbereich
 
-45 neu formulierte Übungsaufgaben und Musterlösungen orientieren sich an den oben genannten Kurskapiteln und Blatt 3/4. Sie wurden am 01.12.2026 ergänzt. Die fachliche Aufbereitung steht ebenfalls unter CC BY-SA 4.0. Praktische Entwürfe werden vom Lernenden selbst anhand der Musterlösung bewertet; es erfolgt keine Codeausführung.
+65 neu formulierte Übungsaufgaben und Musterlösungen orientieren sich an den oben genannten Kurskapiteln und Blatt 3/4. Sie wurden am 01.12.2026 ergänzt. Die fachliche Aufbereitung steht ebenfalls unter CC BY-SA 4.0. Praktische Entwürfe werden vom Lernenden selbst anhand der Musterlösung bewertet; es erfolgt keine Codeausführung.

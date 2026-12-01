@@ -2,7 +2,7 @@
 (() => {
  const VIDEO='compiler-station2-completed-v1', QUIZ='compiler-station2-quiz-v1';
  const validVideos=new Set([6,8,9].flatMap((n,l)=>Array.from({length:n},(_,i)=>`${l+1}-${i+1}`)));
- const validQuestions=new Set(Array.from({length:45},(_,i)=>'q'+String(i+1).padStart(2,'0')));
+ const validQuestions=new Set(Array.from({length:65},(_,i)=>'q'+String(i+1).padStart(2,'0')));
  const statuses=new Set(['correct','wrong','revealed','self-correct','review']);
  const message=text=>document.querySelectorAll('[data-progress-status]').forEach(n=>n.textContent=text);
  function cleanQuiz(value){

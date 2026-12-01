@@ -2,7 +2,7 @@
 
 [Videos ansehen](https://ansarbi006.github.io/compiler-station2-lernvideos/) · [Wissen prüfen](https://ansarbi006.github.io/compiler-station2-lernvideos/quiz.html)
 
-23 deutschsprachige Lernvideos zu den Vorlesungen vom 09.11., 16.11. und 23.11.2026 mit Kapitelmarken, Erklärungstexten und gewichteten Video-Häkchen. Dazu 45 Übungen: 12 für Vorlesung 1, 18 für Vorlesung 2 und 15 für Vorlesung 3.
+23 deutschsprachige Lernvideos zu den Vorlesungen vom 09.11., 16.11. und 23.11.2026 mit Kapitelmarken, Erklärungstexten und gewichteten Video-Häkchen. Dazu 65 Übungen: 18 für Vorlesung 1, 26 für Vorlesung 2 und 21 für Vorlesung 3.
 
 Die Übungen orientieren sich an der individuellen Themenliste und den Kursaufgaben auf Blatt 3/4. Sie sind keine vollständige oder offizielle Prüfungsvorhersage. Auswahlfragen und kurze Antworten werden automatisch geprüft. Praktische Code-/Grammatikaufgaben enthalten Musterlösungen zur Selbstkontrolle; Code wird nicht ausgeführt.
 
