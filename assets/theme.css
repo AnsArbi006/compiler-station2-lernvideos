@@ -1,0 +1,7 @@
+@font-face{font-family:Nunito;src:url('nunito.ttf') format('truetype');font-style:normal;font-weight:200 1000;font-display:swap}
+:root{--paper:#fff;--white:#fff;--ink:#3c3c3c;--muted:#656565;--teal:#347c00;--teal-dark:#286300;--petrol:#347c00;--pale:#eff9e5;--line:#e5e5e5;--green:#58cc02;--green-edge:#46a302;--blue:#087caf;--blue-pale:#eaf7ff;--purple:#7854b5;--orange:#8d6000;--rose:#fff0f0;--radius:18px;--shadow:0 3px 0 var(--line)}
+body{font-family:Nunito,ui-rounded,system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink)}
+button,input,textarea,select{font:inherit}button,a,input,select,summary{touch-action:manipulation}button,a{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #087caf;outline-offset:4px}
+button{transition:background .15s,transform .15s,box-shadow .15s}button:active:not(:disabled){transform:translateY(3px);box-shadow:none!important}button:disabled{cursor:default;opacity:.5}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

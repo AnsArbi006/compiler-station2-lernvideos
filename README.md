@@ -22,3 +22,9 @@ Im Repository `python3 -m http.server 8767 --bind 127.0.0.1` starten und `http:/
 - `CREDITS.md`: Quellen, Bearbeitung und Lizenzen
 
 Fachliche Grundlage: [Compiler-CampusMinden/CB-Vorlesung-Bachelor-W26](https://github.com/Compiler-CampusMinden/CB-Vorlesung-Bachelor-W26), BC George, Carsten Gips und contributors. Bearbeitete Lerntexte und Diagramme: CC BY-SA 4.0. Keine offiziellen Vorlesungsaufzeichnungen. Deutsche synthetische Sprecherstimme.
+
+### Lernpfad und Gestaltung
+
+Die Lernwerkstatt hat einen farbigen Lernpfad mit drei Stationen pro Thema: Verstehen, Anwenden und Selbst schreiben. „Weiterlernen“ öffnet die nächste unbeantwortete Aufgabe der ausgewählten Vorlesung. Bearbeitete Stationen werden mit einem Häkchen gekennzeichnet; Aufgaben zum Wiederholen bleiben sichtbar. Alle Stationen sind frei zugänglich.
+
+Die Übungsprozente messen bearbeitete Aufgaben je Vorlesung und insgesamt. Automatisch richtige Antworten und eigene Einschätzungen werden separat angezeigt. Der Videofortschritt bleibt nach Laufzeit gewichtet. Die Schrift und Illustration liegen lokal im Ordner `assets`, damit die Gestaltung auch in der Offline-Kopie verfügbar ist.

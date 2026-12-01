@@ -34,3 +34,9 @@ Keine Musik oder externen Bildbestände. Die Videothek funktioniert lokal ohne K
 ## Übungsbereich
 
 65 neu formulierte Übungsaufgaben und Musterlösungen orientieren sich an den oben genannten Kurskapiteln und Blatt 3/4. Sie wurden am 01.12.2026 ergänzt. Die fachliche Aufbereitung steht ebenfalls unter CC BY-SA 4.0. Praktische Entwürfe werden vom Lernenden selbst anhand der Musterlösung bewertet; es erfolgt keine Codeausführung.
+
+## Gestaltung der Lernoberfläche
+
+Eigene Compilerbau-Oberfläche, inspiriert von Duolingos [Typografie-Richtlinien](https://design.duolingo.com/identity/typography) und der [Gestaltung des Lernpfads](https://blog.duolingo.com/new-duolingo-home-screen-design/). Keine Verbindung zu Duolingo. Die Figur in `assets/code-friend.svg` ist eine eigene Illustration.
+
+Die lokal eingebundene Schrift Nunito stammt aus [Google Fonts](https://github.com/google/fonts/tree/main/ofl/nunito) und steht unter der SIL Open Font License 1.1; siehe `assets/Nunito-OFL.txt`.
