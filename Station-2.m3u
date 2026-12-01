@@ -1,0 +1,47 @@
+#EXTM3U
+#EXTINF:471,Vorlesung 1, Video 1 von 6: Lispy lesen und L-Int verstehen
+outputs/Vorlesung-1/vorlesung-1-video-01.mp4
+#EXTINF:472,Vorlesung 1, Video 2 von 6: Konkrete Grammatik sicher lesen
+outputs/Vorlesung-1/vorlesung-1-video-02.mp4
+#EXTINF:476,Vorlesung 1, Video 3 von 6: Vom Parse-Tree zum AST
+outputs/Vorlesung-1/vorlesung-1-video-03.mp4
+#EXTINF:473,Vorlesung 1, Video 4 von 6: Mehrere Operanden als binären AST bauen
+outputs/Vorlesung-1/vorlesung-1-video-04.mp4
+#EXTINF:465,Vorlesung 1, Video 5 von 6: Ausdruck und Laufzeitwert unterscheiden
+outputs/Vorlesung-1/vorlesung-1-video-05.mp4
+#EXTINF:477,Vorlesung 1, Video 6 von 6: Den Interpreter Schritt für Schritt ausführen
+outputs/Vorlesung-1/vorlesung-1-video-06.mp4
+#EXTINF:414,Vorlesung 2, Video 1 von 8: Token, Lexem und Pattern
+outputs/Vorlesung-2/vorlesung-2-video-01.mp4
+#EXTINF:426,Vorlesung 2, Video 2 von 8: Lexer mit Cursor und Lookahead
+outputs/Vorlesung-2/vorlesung-2-video-02.mp4
+#EXTINF:443,Vorlesung 2, Video 3 von 8: Whitespace und Kommentare überspringen
+outputs/Vorlesung-2/vorlesung-2-video-03.mp4
+#EXTINF:439,Vorlesung 2, Video 4 von 8: Von Grammatikregeln zu Parsermethoden
+outputs/Vorlesung-2/vorlesung-2-video-04.mp4
+#EXTINF:429,Vorlesung 2, Video 5 von 8: Geschachtelte Ausdrücke parsen
+outputs/Vorlesung-2/vorlesung-2-video-05.mp4
+#EXTINF:448,Vorlesung 2, Video 6 von 8: Linksrekursion erkennen und beseitigen
+outputs/Vorlesung-2/vorlesung-2-video-06.mp4
+#EXTINF:443,Vorlesung 2, Video 7 von 8: Die gesamte L-Int-Pipeline prüfen
+outputs/Vorlesung-2/vorlesung-2-video-07.mp4
+#EXTINF:477,Vorlesung 2, Video 8 von 8: Transfer: C-Int in Infixnotation
+outputs/Vorlesung-2/vorlesung-2-video-08.mp4
+#EXTINF:413,Vorlesung 3, Video 1 von 9: L-Expr: Multiplikation, Division und unäres Minus
+outputs/Vorlesung-3/vorlesung-3-video-01.mp4
+#EXTINF:424,Vorlesung 3, Video 2 von 9: Den Interpreter erweitern und richtig dividieren
+outputs/Vorlesung-3/vorlesung-3-video-02.mp4
+#EXTINF:419,Vorlesung 3, Video 3 von 9: Vorrang und Assoziativität sicher unterscheiden
+outputs/Vorlesung-3/vorlesung-3-video-03.mp4
+#EXTINF:430,Vorlesung 3, Video 4 von 9: Vorrang mit einer gestuften Grammatik bauen
+outputs/Vorlesung-3/vorlesung-3-video-04.mp4
+#EXTINF:437,Vorlesung 3, Video 5 von 9: ANTLR-Grammatiken von Grund auf lesen
+outputs/Vorlesung-3/vorlesung-3-video-05.mp4
+#EXTINF:435,Vorlesung 3, Video 6 von 9: ANTLR-Lexer: längster Treffer vor Priorität
+outputs/Vorlesung-3/vorlesung-3-video-06.mp4
+#EXTINF:466,Vorlesung 3, Video 7 von 9: Direkte Linksrekursion und Vorrang in ANTLR
+outputs/Vorlesung-3/vorlesung-3-video-07.mp4
+#EXTINF:494,Vorlesung 3, Video 8 von 9: Mit dem ANTLR-Visitor einen AST bauen
+outputs/Vorlesung-3/vorlesung-3-video-08.mp4
+#EXTINF:498,Vorlesung 3, Video 9 von 9: Visitor-Fallen und die vollständige C-Expr-Pipeline
+outputs/Vorlesung-3/vorlesung-3-video-09.mp4
