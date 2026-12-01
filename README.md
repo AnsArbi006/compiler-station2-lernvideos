@@ -28,3 +28,5 @@ Fachliche Grundlage: [Compiler-CampusMinden/CB-Vorlesung-Bachelor-W26](https://g
 Die Lernwerkstatt hat einen farbigen Lernpfad mit drei Stationen pro Thema: Verstehen, Anwenden und Selbst schreiben. „Weiterlernen“ öffnet die nächste unbeantwortete Aufgabe der ausgewählten Vorlesung. Bearbeitete Stationen werden mit einem Häkchen gekennzeichnet; Aufgaben zum Wiederholen bleiben sichtbar. Alle Stationen sind frei zugänglich.
 
 Die Übungsprozente messen bearbeitete Aufgaben je Vorlesung und insgesamt. Automatisch richtige Antworten und eigene Einschätzungen werden separat angezeigt. Der Videofortschritt bleibt nach Laufzeit gewichtet. Die Schrift und Illustration liegen lokal im Ordner `assets`, damit die Gestaltung auch in der Offline-Kopie verfügbar ist.
+
+Der Videokopf zeigt Anzahl und Laufzeit der ausgewählten Vorlesung (6 / 8 / 9 Videos). Am Wiedergabeende steht der Player auf 100 % und setzt das Video-Häkchen automatisch. Bereits gesehene Vorlesungen können über „Alle Videos als gesehen markieren“ nachgetragen werden; einzelne Häkchen lassen sich wieder entfernen.
