@@ -1,0 +1,247 @@
+{
+  "lecture": 3,
+  "date": "23.11.2026",
+  "video": 6,
+  "count": 9,
+  "title": "ANTLR-Lexer: längster Treffer vor Priorität",
+  "duration": 434.75000000000006,
+  "scenes": [
+    {
+      "heading": "Wenn mehrere Regeln passen",
+      "narration": "Ein Lexer liest die Eingabe von links nach rechts und erkennt Tokens. Manchmal passen an derselben Stelle mehrere Regeln. Zum Beispiel kann das Wort for sowohl ein Schlüsselwort als auch ein gewöhnlicher Name sein. Wir brauchen deshalb eine klare Entscheidung. Die wichtigste Reihenfolge lautet: Zuerst zählt die Länge, erst bei gleicher Länge die Priorität.",
+      "kind": "flow",
+      "items": [
+        "1. Welcher Treffer ist am längsten?",
+        "2. Bei Gleichstand: Welche Regel hat Priorität?",
+        "Dann wird das gewählte Token ausgegeben"
+      ],
+      "caption": "Längster Treffer kommt vor Regelpriorität.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 29.833333333333332,
+      "speech_end": 32.266
+    },
+    {
+      "heading": "Was bedeuten Token und Lexem?",
+      "narration": "Das tatsächlich gelesene Stück Text heißt Lexem. Die dazugehörige Kategorie heißt Token-Typ. Bei einem Namen wie foo zweiundvierzig ist das ganze Wort das Lexem, und ID kann sein Token-Typ sein. Der Parser bekommt später diese kategorisierten Einheiten. Er muss nicht erneut jedes einzelne Zeichen als möglichen Buchstaben oder mögliche Ziffer untersuchen.",
+      "kind": "table",
+      "items": [
+        "Lexem: foo42",
+        "Token-Typ: ID",
+        "Token: Kategorie plus zugehöriger Text"
+      ],
+      "caption": "Textstück und Kategorie gehören zusammen.",
+      "index": 1,
+      "start": 32.83333333333333,
+      "duration": 30.458333333333332,
+      "speech_end": 62.72333333333333
+    },
+    {
+      "heading": "Unsere beiden Beispielregeln",
+      "narration": "Die erste Lexer-Regel erkennt genau das Wort for und nennt es FOR. Die zweite erkennt Namen: zuerst einen kleinen Buchstaben, danach beliebig viele Buchstaben oder Ziffern. Diese zweite Regel heißt ID, kurz für Bezeichner. Beide Regeln beginnen mit großen Buchstaben. Deshalb sind sie Lexer-Regeln und beschreiben Tokens.",
+      "kind": "code",
+      "items": [
+        "FOR erkennt genau for",
+        "ID erkennt Namen wie foo42",
+        "Die folgenden Beispiele verwenden diese Reihenfolge"
+      ],
+      "caption": "Jetzt haben wir zwei konkurrierende Erkennungsregeln.",
+      "code": [
+        "FOR : 'for';",
+        "ID : [a-z][a-zA-Z0-9]*;",
+        "WS : [ \\t\\r\\n]+ -> skip;"
+      ],
+      "index": 2,
+      "start": 63.29166666666666,
+      "duration": 28.583333333333332,
+      "speech_end": 91.30966666666666
+    },
+    {
+      "heading": "Der Fall forest",
+      "narration": "Die Eingabe lautet forest. FOR könnte am Anfang die drei Zeichen for erkennen. ID kann aber alle sechs Zeichen als zusammenhängenden Namen erkennen. Der längere Treffer gewinnt. Deshalb entsteht ein einziges ID-Token mit dem Text forest. Der Lexer zerlegt es nicht in ein Schlüsselwort for und einen restlichen Namen est.",
+      "kind": "compare",
+      "items": [
+        "Eingabe: forest",
+        "FOR passt auf for → 3 Zeichen",
+        "ID passt auf forest → 6 Zeichen",
+        "Gewinner: ID(forest)"
+      ],
+      "caption": "Ein längerer Namens-Treffer schlägt das kürzere Schlüsselwort.",
+      "index": 3,
+      "start": 91.87499999999999,
+      "duration": 28.416666666666668,
+      "speech_end": 119.701
+    },
+    {
+      "heading": "Auch Ziffern können zum Namen gehören",
+      "narration": "Bei foo zweiundvierzig erkennt unsere ID-Regel die Buchstaben und die anschließenden Ziffern gemeinsam. Sie dürfen nach dem ersten Buchstaben stehen. Der Lexer hält nicht nach foo an, nur weil die folgenden Zeichen auch zu einer Zahlenregel passen könnten. Er wählt an der aktuellen Startposition den längsten vollständigen Treffer einer passenden Regel.",
+      "kind": "expression",
+      "items": [
+        "Eingabe: foo42",
+        "ID passt auf alle 5 Zeichen",
+        "Ergebnis: ein Token ID(foo42)"
+      ],
+      "caption": "Der Lexer sucht den längsten Treffer an der aktuellen Position.",
+      "tokens": [
+        "foo42"
+      ],
+      "active": 0,
+      "index": 4,
+      "start": 120.29166666666666,
+      "duration": 27.75,
+      "speech_end": 147.46966666666665
+    },
+    {
+      "heading": "Jetzt der genaue Gleichstand",
+      "narration": "Bei der Eingabe for passen beide Regeln auf genau drei Zeichen. Nun kann die Länge nicht mehr entscheiden. Bei solchen gleich langen Treffern gewinnt die zuerst definierte explizite Lexer-Regel. In unserem Beispiel steht FOR vor ID. Deshalb entsteht ein Schlüsselwort-Token. Erst an dieser Stelle ist die Reihenfolge der Regeln ausschlaggebend.",
+      "kind": "table",
+      "items": [
+        "Eingabe: for",
+        "FOR: 3 Zeichen",
+        "ID: 3 Zeichen",
+        "FOR steht zuerst → FOR gewinnt"
+      ],
+      "caption": "Regelreihenfolge entscheidet nur den Gleichstand.",
+      "index": 5,
+      "start": 148.04166666666666,
+      "duration": 29.583333333333332,
+      "speech_end": 177.04366666666667
+    },
+    {
+      "heading": "Was wäre bei vertauschter Reihenfolge?",
+      "narration": "Wenn ID vor FOR steht, gewinnt bei der Eingabe for die ID-Regel. Das Wort wird dann als gewöhnlicher Name erkannt. Bei forest würde sich dagegen nichts ändern: Dort ist ID ohnehin der längere Treffer. Diese beiden Fälle nebeneinander sind hilfreich, weil sie zeigen, wann Priorität wirkt und wann die Länge bereits entschieden hat.",
+      "kind": "compare",
+      "items": [
+        "FOR vor ID: for → FOR",
+        "ID vor FOR: for → ID",
+        "forest bleibt in beiden Fällen ID"
+      ],
+      "caption": "Eine andere Reihenfolge ändert Gleichstände, nicht den längsten Treffer.",
+      "index": 6,
+      "start": 177.625,
+      "duration": 27.333333333333332,
+      "speech_end": 204.395
+    },
+    {
+      "heading": "Nicht jedes Token braucht einen eigenen Namen",
+      "narration": "In einer kombinierten ANTLR-Grammatik können wir ein Zeichen direkt in einer Parser-Regel schreiben, etwa die Null in einfachen Anführungszeichen. ANTLR erzeugt dafür ein implizites Token. Implizit bedeutet hier: Wir haben keine eigene benannte Lexer-Regel dafür ausgeschrieben. Solche impliziten Literale werden bei gleicher Trefferlänge vor den expliziten Lexer-Regeln berücksichtigt.",
+      "kind": "code",
+      "items": [
+        "Direktes Literal in einer Parser-Regel",
+        "ANTLR erzeugt dafür ein implizites Token",
+        "Bei gleicher Länge vor expliziten Lexer-Regeln"
+      ],
+      "caption": "Auch ein direkt geschriebenes Literal beeinflusst die Tokenisierung.",
+      "code": [
+        "start : ('0' | NUM) EOF;",
+        "NUM : [0-9]+;",
+        "WS : [ \\t\\r\\n]+ -> skip;"
+      ],
+      "index": 7,
+      "start": 204.95833333333334,
+      "duration": 30.0,
+      "speech_end": 234.39233333333334
+    },
+    {
+      "heading": "Die einzelne Null",
+      "narration": "Bei der einzelnen Null passen das implizite Null-Token und die NUM-Regel jeweils auf ein Zeichen. Es besteht also Gleichstand. Das implizite Token gewinnt. Die Null kommt deshalb nicht als NUM beim Parser an, obwohl sie eine Ziffer ist. Token-Kategorien entstehen durch die Lexer-Regeln und deren Entscheidung, nicht allein durch unsere Alltagssprache.",
+      "kind": "compare",
+      "items": [
+        "Eingabe: 0",
+        "Implizites '0': 1 Zeichen",
+        "NUM: 1 Zeichen",
+        "Gewinner: Token-Typ '0'"
+      ],
+      "caption": "Auch eine Ziffer muss nicht als NUM tokenisiert werden.",
+      "index": 8,
+      "start": 234.95833333333334,
+      "duration": 29.916666666666668,
+      "speech_end": 264.32033333333334
+    },
+    {
+      "heading": "Zwei Ziffern ändern die Entscheidung",
+      "narration": "Jetzt lautet die Eingabe null eins. Das implizite Null-Token könnte nur das erste Zeichen erkennen. NUM erkennt dagegen beide Ziffern gemeinsam. Daher gewinnt NUM. Dass implizite Tokens bei Gleichstand bevorzugt werden, macht sie nicht stärker als einen längeren Treffer. Auch zehn wird vollständig als NUM erkannt. Die Längenregel steht immer zuerst.",
+      "kind": "table",
+      "items": [
+        "0 → implizites '0' bei Gleichstand",
+        "01 → NUM, weil 2 Zeichen länger sind",
+        "10 → NUM",
+        "Länge zuerst, Priorität erst danach"
+      ],
+      "caption": "Implizite Tokens überstimmen keine längeren Treffer.",
+      "index": 9,
+      "start": 264.875,
+      "duration": 33.041666666666664,
+      "speech_end": 297.35699999999997
+    },
+    {
+      "heading": "Warum der Parser das später nicht repariert",
+      "narration": "Stell dir eine weitere Startmethode vor, die ausschließlich NUM und EOF erwartet. Wenn dieselbe Grammatik ein implizites Null-Token enthält, bekommt sie bei einer einzelnen Null dieses andere Token. Sie kann die Null deshalb beanstanden. Der Parser benennt es nicht nachträglich in NUM um. Bei einem unerwarteten Fehler lohnt sich daher zuerst der Blick auf die Token-Typen.",
+      "kind": "code",
+      "items": [
+        "Lexer entscheidet den Token-Typ",
+        "Parser prüft die Folge dieser Typen",
+        "Die Methode onlyNumber erwartet wirklich NUM"
+      ],
+      "caption": "Ein unerwarteter Token-Typ kann einen Parserfehler erklären.",
+      "code": [
+        "start : ('0' | NUM) EOF;",
+        "onlyNumber : NUM EOF;",
+        "NUM : [0-9]+;",
+        "// onlyNumber auf Eingabe 0: falscher Token-Typ"
+      ],
+      "index": 10,
+      "start": 297.9166666666667,
+      "duration": 31.916666666666668,
+      "speech_end": 329.27066666666667
+    },
+    {
+      "heading": "Zwei kurze Entscheidungen",
+      "narration": "Prüfe die beiden Fälle mit unseren zuerst definierten Regeln FOR und danach ID. Erstens lautet die Eingabe for zwei, also die Buchstaben for mit einer angehängten Ziffer. Zweitens lautet sie nur for. Welche Regel gewinnt jeweils? Beginne jedes Mal mit der Länge. Verwende die Regelreihenfolge nur, wenn beide Treffer gleich lang sind.",
+      "kind": "quiz",
+      "items": [
+        "Regeln: zuerst FOR, danach ID",
+        "Eingabe for2 → ?",
+        "Eingabe for → ?"
+      ],
+      "caption": "Zuerst die möglichen Trefferlängen vergleichen.",
+      "pause_seconds": 5,
+      "index": 11,
+      "start": 329.83333333333337,
+      "duration": 34.208333333333336,
+      "speech_end": 358.45133333333337
+    },
+    {
+      "heading": "Länge und Gleichstand anwenden",
+      "narration": "For zwei wird ein ID-Token. Die Namensregel erkennt vier Zeichen, die Schlüsselwortregel nur drei. Beim alleinstehenden for erkennen beide Regeln drei Zeichen. Dort gewinnt FOR, weil diese explizite Regel zuerst steht. Du kannst also beide Entscheidungen aus denselben zwei Schritten erklären. Du brauchst keine Sonderregel für das angehängte Zeichen.",
+      "kind": "table",
+      "items": [
+        "for2: ID mit 4 Zeichen gewinnt",
+        "for: Gleichstand mit 3 Zeichen",
+        "Bei for entscheidet die Reihenfolge für FOR"
+      ],
+      "caption": "Ein Verfahren erklärt beide Fälle.",
+      "index": 12,
+      "start": 364.0416666666667,
+      "duration": 30.541666666666668,
+      "speech_end": 394.0276666666667
+    },
+    {
+      "heading": "Zwei verschiedene Arten von Vorrang",
+      "narration": "Verwechsle Lexer-Priorität nicht mit Operatorvorrang. Lexer-Priorität entscheidet, welchen Token-Typ ein Textstück bekommt. Operatorvorrang entscheidet später, wie der Parser eine Rechnung gruppiert. Leerzeichen und Kommentare können ebenfalls vom Lexer erkannt und mit skip übersprungen werden. Danach kann der Parser mit einer übersichtlichen Folge relevanter Tokens weiterarbeiten. Im nächsten Video betrachten wir wieder diese Parserstruktur.",
+      "kind": "compare",
+      "items": [
+        "Lexer: Welcher Token-Typ ist dieses Textstück?",
+        "Parser: Wie gehören die Tokens zusammen?",
+        "skip: erkannte Abstände oder Kommentare überspringen"
+      ],
+      "caption": "Tokenauswahl und Rechenklammerung lösen unterschiedliche Aufgaben.",
+      "index": 13,
+      "start": 394.58333333333337,
+      "duration": 37.166666666666664,
+      "speech_end": 431.1933333333334
+    }
+  ],
+  "slug": "vorlesung-3-video-06",
+  "build_signature": "563892d426a94f6169c3c4789f4e13e6d210b6500ff61bf2694afc9c00b20eab"
+}

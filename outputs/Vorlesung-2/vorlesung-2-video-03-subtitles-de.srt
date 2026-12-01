@@ -1,0 +1,418 @@
+1
+00:00:03,354 --> 00:00:09,031
+Ein Programm enthält oft zusätzliche Abstände
+und Kommentare für Menschen.
+
+2
+00:00:09,867 --> 00:00:13,343
+Für unsere Rechnung sind diese Teile unwichtig.
+
+3
+00:00:14,174 --> 00:00:19,108
+Der Lexer muss sie trotzdem lesen, damit er zum
+nächsten nützlichen Zeichen
+
+4
+00:00:19,133 --> 00:00:23,836
+gelangt. Wir schauen deshalb auf eine
+Hilfsmethode namens
+
+5
+00:00:23,861 --> 00:00:29,375
+skipIrrelevant. Übersetzt heißt das ungefähr:
+Überspringe,
+
+6
+00:00:29,459 --> 00:00:31,536
+was hier keine Bedeutung trägt.
+
+7
+00:00:33,271 --> 00:00:36,489
+Whitespace ist ein Sammelbegriff für Leerraum.
+
+8
+00:00:37,324 --> 00:00:42,702
+Dazu gehören normale Leerzeichen, Tabulatoren
+und Zeilenumbrüche.
+
+9
+00:00:43,520 --> 00:00:48,490
+Ein Tabulator ist der größere Sprung, den du
+mit der Tab-Taste erzeugst.
+
+10
+00:00:49,322 --> 00:00:54,364
+In L-Int dürfen diese Zeichen zwischen den
+Bausteinen stehen, ohne selbst als
+
+11
+00:00:54,389 --> 00:00:56,480
+Token beim Parser anzukommen.
+
+12
+00:00:57,311 --> 00:01:01,113
+Das gilt nicht automatisch für jede
+Programmiersprache.
+
+13
+00:01:02,854 --> 00:01:07,299
+Wenn wir Leerraum überspringen, löschen wir
+nichts aus dem ursprünglichen
+
+14
+00:01:07,324 --> 00:01:12,847
+Text. Unser Cursor geht einfach weiter, und wir
+erzeugen dafür kein
+
+15
+00:01:12,872 --> 00:01:18,459
+Token. Bei zwei Leerzeichen vor einer öffnenden
+Klammer verbraucht advance
+
+16
+00:01:18,484 --> 00:01:21,960
+zuerst das erste Leerzeichen, dann das zweite.
+
+17
+00:01:22,791 --> 00:01:26,022
+Danach bleibt der Cursor auf der Klammer
+stehen.
+
+18
+00:01:27,813 --> 00:01:32,828
+In unserer Lispy-Sprache beginnt ein
+Zeilenkommentar mit zwei Semikolons
+
+19
+00:01:32,853 --> 00:01:38,281
+direkt hintereinander. Alles danach gehört bis
+zum Zeilenende zum
+
+20
+00:01:38,306 --> 00:01:42,489
+Kommentar. Der Text erklärt etwas für Menschen.
+
+21
+00:01:43,306 --> 00:01:45,586
+Er soll nicht ausgeführt werden.
+
+22
+00:01:46,404 --> 00:01:51,841
+Die zwei Semikolons müssen gemeinsam erkannt
+werden; ein einzelnes Semikolon
+
+23
+00:01:51,866 --> 00:01:54,364
+ist noch kein solcher Kommentaranfang.
+
+24
+00:01:56,146 --> 00:01:59,758
+Der Lexer steht zunächst auf dem ersten
+Semikolon.
+
+25
+00:02:00,580 --> 00:02:05,595
+Er schaut mit peek auf dieses Zeichen und mit
+peek eins auf das
+
+26
+00:02:05,620 --> 00:02:11,284
+folgende. Nur wenn beide Semikolons sind,
+beginnt der Kommentar.
+
+27
+00:02:12,115 --> 00:02:15,700
+Diese Vorausschau arbeitet auf einzelnen
+Zeichen.
+
+28
+00:02:16,531 --> 00:02:20,876
+Wir haben hier noch keine Parser-Token und auch
+keinen Rechenbaum.
+
+29
+00:02:22,604 --> 00:02:27,819
+Sobald der Kommentarstart feststeht, bewegt
+sich der Cursor nach rechts.
+
+30
+00:02:28,641 --> 00:02:32,960
+Er verbraucht die Semikolons und anschließend
+den Kommentartext.
+
+31
+00:02:33,791 --> 00:02:39,155
+Vor dem Zeilenumbruch oder am Eingabeende
+stoppt diese innere Schleife.
+
+32
+00:02:39,973 --> 00:02:45,487
+Für die gelesenen Wörter entsteht kein Zahlen-,
+Operator- oder Namenstoken.
+
+33
+00:02:46,318 --> 00:02:49,549
+Sie bleiben vollständig innerhalb des
+Kommentars.
+
+34
+00:02:51,271 --> 00:02:56,314
+Ein übersprungener Kommentar bedeutet nicht
+automatisch, dass als Nächstes
+
+35
+00:02:56,339 --> 00:02:58,008
+schon eine Rechnung kommt.
+
+36
+00:02:58,843 --> 00:03:04,090
+Häufig folgt zuerst ein Zeilenumbruch, dann
+eine Einrückung oder ein
+
+37
+00:03:04,115 --> 00:03:09,724
+weiterer Kommentar. Deshalb muss skipIrrelevant
+wiederholt prüfen.
+
+38
+00:03:10,555 --> 00:03:15,014
+Nach jedem übersprungenen Teil beginnt die
+Entscheidung erneut am jetzt
+
+39
+00:03:15,039 --> 00:03:16,450
+aktuellen Zeichen.
+
+40
+00:03:18,188 --> 00:03:21,650
+Unsere Schleife stellt nacheinander drei
+Fragen.
+
+41
+00:03:22,485 --> 00:03:25,146
+Ist das Eingabeende erreicht?
+
+42
+00:03:25,964 --> 00:03:29,236
+Dann stoppen. Steht hier Leerraum?
+
+43
+00:03:30,067 --> 00:03:33,828
+Dann ein Zeichen weitergehen und erneut prüfen.
+
+44
+00:03:34,659 --> 00:03:37,130
+Beginnen hier zwei Semikolons?
+
+45
+00:03:37,947 --> 00:03:41,668
+Dann den Kommentar überspringen und erneut
+prüfen.
+
+46
+00:03:42,485 --> 00:03:47,719
+Trifft nichts zu, gehört das aktuelle Zeichen
+zum nächsten echten Token, und
+
+47
+00:03:47,744 --> 00:03:49,345
+wir verlassen die Schleife.
+
+48
+00:03:51,104 --> 00:03:55,699
+Betrachte einen Text, der nur aus einem
+Kommentar besteht und keinen
+
+49
+00:03:55,724 --> 00:04:00,785
+abschließenden Zeilenumbruch hat. Der Cursor
+erreicht irgendwann
+
+50
+00:04:00,810 --> 00:04:05,880
+trotzdem das Textende. Die Kommentar-Schleife
+muss diese Grenze
+
+51
+00:04:05,905 --> 00:04:11,582
+prüfen. Danach liefert nextToken das künstliche
+E-O-F-Token.
+
+52
+00:04:12,399 --> 00:04:17,945
+Ohne Endprüfung könnte das Programm sonst über
+das Ende hinauslesen oder
+
+53
+00:04:17,970 --> 00:04:19,924
+in einer Schleife hängen bleiben.
+
+54
+00:04:21,688 --> 00:04:26,554
+Jede Runde einer überspringenden Schleife muss
+entweder den Cursor vorwärts
+
+55
+00:04:26,579 --> 00:04:31,540
+bewegen oder aufhören. Das ist unsere
+Fortschrittsregel.
+
+56
+00:04:32,371 --> 00:04:36,898
+Wenn eine Runde weder ein Zeichen verbraucht
+noch stoppt, sieht sie danach
+
+57
+00:04:36,923 --> 00:04:39,502
+exakt dieselbe Situation erneut.
+
+58
+00:04:40,320 --> 00:04:42,586
+Dann wiederholt sie sich endlos.
+
+59
+00:04:43,418 --> 00:04:47,994
+Dieses einfache Prüfbild hilft auch bei
+späteren Parser-Schleifen.
+
+60
+00:04:49,771 --> 00:04:53,790
+Was passiert bei einem At-Zeichen mitten in
+unserer Rechnung?
+
+61
+00:04:54,612 --> 00:04:57,531
+Es passt zu keiner erlaubten Tokenart.
+
+62
+00:04:58,362 --> 00:05:03,156
+Die einfachste Strategie ist eine klare
+Fehlermeldung und Abbruch.
+
+63
+00:05:03,974 --> 00:05:08,704
+Dazu können wir die Position speichern, damit
+die Meldung auf die richtige
+
+64
+00:05:08,729 --> 00:05:13,618
+Stelle zeigt. Kommentare zu überspringen
+bedeutet nicht,
+
+65
+00:05:13,756 --> 00:05:17,844
+beliebige unbekannte Zeichen stillschweigend zu
+ignorieren.
+
+66
+00:05:19,604 --> 00:05:24,946
+Es gibt auch den Panic Mode: Der Lexer meldet
+den Fehler und sucht hinter dem
+
+67
+00:05:24,971 --> 00:05:30,317
+störenden Zeichen weiter. Andere Ansätze
+versuchen, einzelne
+
+68
+00:05:30,342 --> 00:05:34,321
+Zeichen einzufügen, zu entfernen oder zu
+ersetzen.
+
+69
+00:05:35,152 --> 00:05:38,533
+Das sind bewusst gewählte Reparaturstrategien.
+
+70
+00:05:39,364 --> 00:05:43,098
+Der Lexer kennt die Absicht des Menschen nicht
+zuverlässig.
+
+71
+00:05:43,902 --> 00:05:49,144
+Für unseren ersten Interpreter ist
+verständliches Abbrechen völlig sinnvoll.
+
+72
+00:05:50,896 --> 00:05:54,073
+Jetzt verbinden wir Leerraum und Kommentare.
+
+73
+00:05:54,893 --> 00:05:56,752
+Oben steht ein Kommentar.
+
+74
+00:05:57,572 --> 00:06:02,424
+Darunter steht die Addition von eins und zwei,
+mit zusätzlichen
+
+75
+00:06:02,449 --> 00:06:07,542
+Abständen. Hinter der Rechnung steht ein
+weiterer Kommentar.
+
+76
+00:06:08,373 --> 00:06:11,550
+Welche sinnvollen Token kommen beim Parser an?
+
+77
+00:06:12,381 --> 00:06:17,669
+Du kennst schon alle Regeln: Kommentartext und
+Leerraum erzeugen hier keine
+
+78
+00:06:17,694 --> 00:06:18,371
+Token.
+
+79
+00:06:25,104 --> 00:06:30,351
+Übrig bleiben die öffnende Klammer, Plus, die
+eins, die zwei und die
+
+80
+00:06:30,376 --> 00:06:35,378
+schließende Klammer. Dazu kommt das künstliche
+Endsignal.
+
+81
+00:06:36,196 --> 00:06:41,646
+Beide Kommentare und alle Abstände wurden vom
+Cursor durchlaufen, ohne eigene
+
+82
+00:06:41,671 --> 00:06:47,217
+Token zu erzeugen. Der Parser sieht dadurch die
+gleiche Liste wie bei einer
+
+83
+00:06:47,242 --> 00:06:50,201
+knapp geschriebenen Addition ohne Kommentare.
+
+84
+00:06:51,938 --> 00:06:56,569
+Der Lexer erkennt Formen im Text, aber keine
+Gedanken.
+
+85
+00:06:57,390 --> 00:07:02,008
+In einer Sprache mit Namen könnte fi zum
+Beispiel ein erlaubter Name sein,
+
+86
+00:07:02,187 --> 00:07:04,684
+obwohl jemand vielleicht if schreiben wollte.
+
+87
+00:07:05,515 --> 00:07:09,168
+Dieses allgemeine Beispiel gehört noch nicht zu
+L-Int.
+
+88
+00:07:09,197 --> 00:07:14,730
+Merke dir vor allem: Zeichen erkennen,
+Unwichtiges überspringen und unbekannte
+
+89
+00:07:14,755 --> 00:07:18,475
+Zeichen verständlich melden sind
+unterschiedliche Aufgaben.

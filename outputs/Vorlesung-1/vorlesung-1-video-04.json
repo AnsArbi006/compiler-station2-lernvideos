@@ -1,0 +1,298 @@
+{
+  "lecture": 1,
+  "date": "09.11.2026",
+  "video": 4,
+  "count": 6,
+  "title": "Mehrere Operanden als binären AST bauen",
+  "duration": 473.16666666666674,
+  "scenes": [
+    {
+      "heading": "Deine Frage: Was passiert bei vielen Zahlen?",
+      "narration": "Du hast gefragt, ob man bei vielen Zahlen einzelne Zweierpaare bildet oder das Zwischenergebnis immer weiterverwendet. Für die mehrstellige Subtraktion in Ell Int gilt die zweite Möglichkeit. Wir beginnen mit der ersten Zahl und ziehen die weiteren Zahlen nacheinander ab. Jetzt bauen wir dazu auch den passenden Syntaxbaum.",
+      "kind": "expression",
+      "items": [
+        "(- 20 5 3 2 5)",
+        "Beginne mit 20",
+        "Ziehe 5, dann 3, dann 2, dann 5 ab"
+      ],
+      "caption": "Das Zwischenergebnis wird immer weiterverwendet.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 26.0,
+      "speech_end": 28.45
+    },
+    {
+      "heading": "Erst zwei Zahlen verbinden",
+      "narration": "Wir starten klein mit zwanzig, fünf und drei. Der erste Rechenschritt nimmt zwanzig minus fünf. Das ergibt fünfzehn. Wir bilden dabei noch keine zweite, unabhängige Zweiergruppe. Die Drei wartet, bis das erste Ergebnis feststeht. Diese Reihenfolge ist eine festgelegte Regel unserer Sprache.",
+      "kind": "flow",
+      "items": [
+        "(- 20 5 3)",
+        "Schritt 1: 20 − 5 = 15",
+        "Die 3 wartet noch"
+      ],
+      "caption": "Zuerst werden der erste und der zweite Operand verbunden.",
+      "index": 1,
+      "start": 29.0,
+      "duration": 27.75,
+      "speech_end": 56.178
+    },
+    {
+      "heading": "Das Ergebnis wird der nächste linke Operand",
+      "narration": "Nun verwenden wir die fünfzehn weiter. Von diesem bisherigen Ergebnis ziehen wir drei ab. Fünfzehn minus drei ergibt zwölf. Als Klammerung schreiben wir deshalb: erst zwanzig minus fünf, dann minus drei. Die Klammer macht sichtbar, dass das gesamte erste Ergebnis links in die nächste Rechnung eingeht.",
+      "kind": "flow",
+      "items": [
+        "Schritt 1: 20 − 5 = 15",
+        "Schritt 2: 15 − 3 = 12",
+        "Klammerung: (20 − 5) − 3"
+      ],
+      "caption": "Das bisherige Ergebnis geht links in den nächsten Schritt.",
+      "index": 2,
+      "start": 56.75,
+      "duration": 27.0,
+      "speech_end": 83.184
+    },
+    {
+      "heading": "Alle fünf Zahlen aus deiner Frage",
+      "narration": "Mit fünf Zahlen läuft genau dasselbe weiter. Zwanzig minus fünf ergibt fünfzehn. Minus drei ergibt zwölf. Minus zwei ergibt zehn. Minus fünf ergibt fünf. Jede weitere Zahl wird einmal vom aktuellen Ergebnis abgezogen. Die Operanden bleiben dabei in ihrer ursprünglichen Reihenfolge. Es entstehen keine voneinander getrennten Zahlenpaare.",
+      "kind": "table",
+      "items": [
+        "20 − 5 = 15",
+        "15 − 3 = 12",
+        "12 − 2 = 10",
+        "10 − 5 = 5"
+      ],
+      "caption": "Auch viele Operanden werden nacheinander verarbeitet.",
+      "index": 3,
+      "start": 83.75,
+      "duration": 34.333333333333336,
+      "speech_end": 117.50399999999999
+    },
+    {
+      "heading": "Warum der andere Baum etwas anderes bedeutet",
+      "narration": "Würden wir zuerst fünf minus drei rechnen, bekämen wir zwei. Zwanzig minus diese Zwei ergibt achtzehn. Das ist eine andere Rechnung. Der Unterschied zwischen zwölf und achtzehn zeigt, dass die Gruppierung wichtig ist. Bei Subtraktion dürfen wir Klammern nicht beliebig verschieben, selbst wenn dieselben Zahlen vorkommen.",
+      "kind": "compare",
+      "items": [
+        "Links gruppiert: (20 − 5) − 3 = 12",
+        "Rechts gruppiert: 20 − (5 − 3) = 18"
+      ],
+      "caption": "Andere Gruppierung kann ein anderes Ergebnis liefern.",
+      "index": 4,
+      "start": 118.08333333333334,
+      "duration": 27.5,
+      "speech_end": 144.99733333333336
+    },
+    {
+      "heading": "Viele Operanden, aber zwei Kinder",
+      "narration": "Unsere Eingabeschreibweise erlaubt viele Operanden. Der Subtraktionsknoten im abstrakten Syntaxbaum hat trotzdem genau zwei Kinder: links und rechts. Binär bedeutet hier genau zweistellig. Wir brauchen also mehrere solcher Zweierknoten, um einen Ausdruck mit drei oder mehr Operanden darzustellen. Die zusätzliche Struktur entsteht durch Verschachtelung.",
+      "kind": "compare",
+      "items": [
+        "Eingabe: (- 20 5 3)",
+        "SubExpr: immer genau zwei Kinder",
+        "Lösung: mehrere SubExpr-Knoten verschachteln"
+      ],
+      "caption": "Viele Operanden werden auf binäre Knoten verteilt.",
+      "index": 5,
+      "start": 145.58333333333334,
+      "duration": 29.708333333333332,
+      "speech_end": 174.72933333333333
+    },
+    {
+      "heading": "Zuerst nur einen Teilbaum bauen",
+      "narration": "Beim Baumaufbau legen wir zunächst Zahlenknoten für zwanzig und fünf an. Dann erzeugen wir einen Subtraktionsknoten, der beide verbindet. Links hängt zwanzig, rechts hängt fünf. Dieser Teilbaum beschreibt den ersten Rechenschritt. Wir speichern seine Struktur, ohne beim Bauen bereits fünfzehn auszurechnen. Rechnen und Strukturaufbau bleiben getrennt.",
+      "kind": "tree",
+      "items": [
+        "Erster Teilbaum für (- 20 5)",
+        "Linkes Kind: 20",
+        "Rechtes Kind: 5",
+        "Noch keine Auswertung"
+      ],
+      "caption": "Zuerst entsteht ein Baum für die ersten beiden Operanden.",
+      "tree": {
+        "label": "SubExpr",
+        "children": [
+          {
+            "label": "IntLiteral(20)",
+            "children": []
+          },
+          {
+            "label": "IntLiteral(5)",
+            "children": []
+          }
+        ]
+      },
+      "index": 6,
+      "start": 175.29166666666669,
+      "duration": 31.166666666666668,
+      "speech_end": 205.8776666666667
+    },
+    {
+      "heading": "Der fertige Teilbaum wird ein Kind",
+      "narration": "Jetzt kommt die Drei hinzu. Wir erzeugen einen neuen Subtraktionsknoten. Sein linkes Kind ist der komplette bisherige Baum. Sein rechtes Kind ist der Zahlenknoten drei. Der neue Knoten wird die Wurzel. Dadurch ist festgehalten: Erst die linke Teilrechnung, dann davon drei abziehen.",
+      "kind": "tree",
+      "items": [
+        "Neue Wurzel: SubExpr",
+        "Links: der gesamte bisherige Baum",
+        "Rechts: der nächste Operand 3"
+      ],
+      "caption": "Der bisherige Baum wird das linke Kind.",
+      "tree": {
+        "label": "SubExpr",
+        "children": [
+          {
+            "label": "SubExpr",
+            "children": [
+              {
+                "label": "IntLiteral(20)",
+                "children": []
+              },
+              {
+                "label": "IntLiteral(5)",
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "IntLiteral(3)",
+            "children": []
+          }
+        ]
+      },
+      "index": 7,
+      "start": 206.45833333333334,
+      "duration": 26.875,
+      "speech_end": 232.77233333333334
+    },
+    {
+      "heading": "Die längere Schreibweise zeigt dieselbe Struktur",
+      "narration": "Du kannst diesen Baum auch wieder als Lispy Text schreiben. Aus der kurzen Form Minus, zwanzig, fünf, drei wird eine äußere Subtraktion mit der inneren Subtraktion zwanzig minus fünf als erstem Operand. Jede Operation hat jetzt genau zwei Operanden. Beide Schreibweisen bedeuten in unserer Sprache dieselbe Rechnung.",
+      "kind": "compare",
+      "items": [
+        "Kurz: (- 20 5 3)",
+        "Ausgeschrieben: (- (- 20 5) 3)",
+        "Gruppierung: (20 − 5) − 3"
+      ],
+      "caption": "Die kurze Form steht für verschachtelte Zweieroperationen.",
+      "index": 8,
+      "start": 233.33333333333334,
+      "duration": 27.5,
+      "speech_end": 260.27133333333336
+    },
+    {
+      "heading": "Was bedeutet syntaktischer Zucker?",
+      "narration": "Eine bequeme Schreibweise, die wir in eine einfachere Grundform übersetzen können, nennt man syntaktischen Zucker. Das Entfernen dieser Bequemlichkeit heißt Desugaring. Hier wird die mehrstellige Operation in mehrere binäre Operationen übersetzt. Wir fügen damit keine neue Rechenart hinzu, sondern stellen denselben Inhalt mit weniger Grundformen dar.",
+      "kind": "flow",
+      "items": [
+        "Bequeme Form: (- 20 5 3)",
+        "Desugaring: feste Übersetzungsregel",
+        "Kernform: (- (- 20 5) 3)"
+      ],
+      "caption": "Desugaring übersetzt bequeme Syntax in einfachere Grundformen.",
+      "index": 9,
+      "start": 260.83333333333337,
+      "duration": 28.583333333333332,
+      "speech_end": 288.8513333333334
+    },
+    {
+      "heading": "Eine Variable merkt sich den bisherigen Baum",
+      "narration": "Damit unser Programm den Baum aufbauen kann, braucht es eine Stelle für das bisherige Zwischenergebnis des Aufbaus. Diese Variable nennen wir result. Ein solcher Sammelplatz heißt auch Akkumulator. Hier enthält er ausdrücklich einen Baum, keinen berechneten Zahlenwert. Am Anfang steckt darin nur der erste Operand.",
+      "kind": "code",
+      "items": [
+        "result = bisher aufgebauter AST",
+        "next = nächster Operand",
+        "Start: erster Operand"
+      ],
+      "caption": "Der Akkumulator hält die bisherige Struktur fest.",
+      "code": [
+        "result = erster Operand",
+        "für jeden weiteren Operand next:",
+        "    result = SubExpr(result, next)"
+      ],
+      "index": 10,
+      "start": 289.4166666666667,
+      "duration": 27.666666666666668,
+      "speech_end": 316.5226666666667
+    },
+    {
+      "heading": "Die Aufbauregel langsam durchlaufen",
+      "narration": "Nach dem Start zeigt result auf den Zahlenknoten zwanzig. Bei der Fünf ersetzen wir result durch einen Subtraktionsknoten aus dem alten result und der Fünf. Bei der Drei tun wir dasselbe nochmals. Immer wird der bisherige Baum links eingesetzt. Dieses Zusammenfassen von links nennt man Links Faltung.",
+      "kind": "table",
+      "items": [
+        "Start: result = 20",
+        "Nach 5: result = SubExpr(20, 5)",
+        "Nach 3: result = SubExpr(result, 3)"
+      ],
+      "caption": "Links-Faltung: Bisheriges links, neues Element rechts.",
+      "index": 11,
+      "start": 317.08333333333337,
+      "duration": 25.791666666666668,
+      "speech_end": 342.29333333333335
+    },
+    {
+      "heading": "Dasselbe Prinzip bei Addition",
+      "narration": "Für die Addition verwenden wir dieselbe Aufbauregel, aber jeweils einen Additionsknoten. Java kann das mit einer Reduktion ausdrücken. Die gezeigte Zeile fasst einen sequentiellen Strom von Operanden schrittweise zusammen. Der Konstruktorverweis erzeugt jeweils einen neuen Additionsknoten aus dem bisherigen Baum und dem nächsten Operanden. Es ist weiterhin Baumaufbau, keine Addition von Ergebniswerten.",
+      "kind": "code",
+      "items": [
+        "reduce = Elemente schrittweise zusammenfassen",
+        "AddExpr::new = neuen Additionsknoten bauen",
+        "ops enthält bereits Ausdrucksknoten"
+      ],
+      "caption": "Die Reduktion kann den binären AST aufbauen.",
+      "code": [
+        "ops.stream().reduce(AddExpr::new)"
+      ],
+      "index": 12,
+      "start": 342.87500000000006,
+      "duration": 33.25,
+      "speech_end": 375.57300000000004
+    },
+    {
+      "heading": "Der Aufbau ersetzt keine Syntaxprüfung",
+      "narration": "Eine solche Reduktion allein garantiert noch nicht zwei Operanden. Wenn die Liste nur ein Element enthält, kann sie dieses einfach unverändert zurückgeben. Deshalb muss die Syntaxprüfung die Mindestanzahl sichern. Außerdem prüfen wir die Gruppierung besonders gut mit Subtraktion. Eine kleine Addition kann einen falschen Baum durch dasselbe Ergebnis verdecken.",
+      "kind": "compare",
+      "items": [
+        "Syntaxprüfung: mindestens zwei Operanden",
+        "Baumaufbau: Operanden korrekt verbinden",
+        "Subtraktion zeigt Gruppierungsfehler deutlich"
+      ],
+      "caption": "Gültige Anzahl und korrekter Baum sind zwei Aufgaben.",
+      "index": 13,
+      "start": 376.12500000000006,
+      "duration": 29.25,
+      "speech_end": 404.79100000000005
+    },
+    {
+      "heading": "Baue die nächsten Schritte selbst",
+      "narration": "Betrachte Minus, dreißig, acht, zwei, eins. Beginne mit dreißig minus acht. Nimm dann das Ergebnis als neuen linken Operanden. Welche Zahl erhältst du nach dem Abziehen der Zwei und anschließend der Eins? Überlege außerdem, welcher Operand am Ende das rechte Kind der äußersten Subtraktion ist.",
+      "kind": "quiz",
+      "items": [
+        "(- 30 8 2 1)",
+        "Erst 30 − 8, danach −2, danach −1",
+        "Welcher Operand hängt ganz außen rechts?"
+      ],
+      "caption": "Der zuletzt hinzugefügte Operand hängt rechts an der neuen Wurzel.",
+      "pause_seconds": 5,
+      "index": 14,
+      "start": 405.37500000000006,
+      "duration": 32.541666666666664,
+      "speech_end": 432.33700000000005
+    },
+    {
+      "heading": "Auflösung und Brücke zum Interpreter",
+      "narration": "Dreißig minus acht ergibt zweiundzwanzig. Minus zwei ergibt zwanzig, minus eins ergibt neunzehn. Die Eins ist das rechte Kind der äußersten Subtraktion. Links steht der gesamte zuvor aufgebaute Baum. Damit können wir auch viele Operanden als Zweierknoten darstellen. Als Nächstes trennen wir diese Beschreibung sauber von dem Wert, der beim Ausführen entsteht.",
+      "kind": "flow",
+      "items": [
+        "30 − 8 = 22",
+        "22 − 2 = 20",
+        "20 − 1 = 19",
+        "Äußerster rechter Operand: 1"
+      ],
+      "caption": "Der Baum wächst weiter; jeder Knoten bleibt binär.",
+      "index": 15,
+      "start": 437.91666666666674,
+      "duration": 32.25,
+      "speech_end": 469.58266666666674
+    }
+  ],
+  "slug": "vorlesung-1-video-04",
+  "build_signature": "080f46017b61eade0c133f440c9dd72fb5f059c9ba96d8373b7077b5e1517309"
+}

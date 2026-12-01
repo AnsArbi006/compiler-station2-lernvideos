@@ -1,0 +1,270 @@
+{
+  "lecture": 2,
+  "date": "16.11.2026",
+  "video": 8,
+  "count": 8,
+  "title": "Transfer: C-Int in Infixnotation",
+  "duration": 476.70833333333337,
+  "scenes": [
+    {
+      "heading": "Eine vertrautere Schreibweise",
+      "narration": "Bisher stand der Operator in L-Int vor seinen Operanden. Jetzt wechseln wir zur kleinen Sprache C-Int. Hier stehen Operatoren zwischen den Zahlen, wie du es vom Rechnen kennst. Sieben minus zwei wird als sieben, Minuszeichen, zwei geschrieben. Wir ändern zunächst die Schreibweise, nicht die Mathematik.",
+      "kind": "compare",
+      "items": [
+        "L-Int: (- 7 2)",
+        "C-Int: 7 - 2"
+      ],
+      "caption": "Infix bedeutet: Der Operator steht zwischen den Operanden.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 26.458333333333332,
+      "speech_end": 28.906
+    },
+    {
+      "heading": "C-Int ist bewusst klein",
+      "narration": "C-Int ist eine kleine C-ähnliche Übungssprache, kein vollständiges C plus plus. Unser aktueller Ausschnitt enthält ganze Zahlen, Plus, Minus und Klammern. Unser Java-Programm liest und berechnet diese Sprache. Die Schreibweise erinnert an C, aber der Interpreter muss deshalb nicht selbst in C geschrieben sein.",
+      "kind": "cards",
+      "items": [
+        "Eingabesprache: kleines C-Int",
+        "Umsetzung: unser Java-Programm",
+        "Ausschnitt: Zahlen, +, -, Klammern"
+      ],
+      "caption": "Sprache der Eingabe und Sprache der Umsetzung sind verschieden.",
+      "index": 1,
+      "start": 29.458333333333332,
+      "duration": 26.458333333333332,
+      "speech_end": 55.364333333333335
+    },
+    {
+      "heading": "Gleiche Bedeutung, anderer Text",
+      "narration": "Die L-Int-Rechnung Minus mit der Summe aus eins und zwei als erstem Operand und drei als zweitem Operand wird in C-Int als geklammerte Summe eins plus zwei, danach minus drei geschrieben. Beide Texte meinen erst die Summe und danach die Subtraktion. Beide dürfen deshalb zum gleichen abstrakten Syntaxbaum führen.",
+      "kind": "compare",
+      "items": [
+        "L-Int: (- (+ 1 2) 3)",
+        "C-Int: (1 + 2) - 3",
+        "beide: Sub(Add(1,2),3)"
+      ],
+      "caption": "Unterschiedliche Syntax kann dieselbe Baumstruktur beschreiben.",
+      "index": 2,
+      "start": 55.916666666666664,
+      "duration": 25.333333333333332,
+      "speech_end": 80.69466666666666
+    },
+    {
+      "heading": "Was wir weiterverwenden können",
+      "narration": "Wenn beide Parser denselben Baumtyp erzeugen, kann der Interpreter weiterarbeiten wie bisher. Er muss nicht wissen, ob der ursprüngliche Operator vorn oder in der Mitte stand. Der Baum hält die Bedeutung bereits fest. Lexer und Parser passen wir an die neue Schreibweise an; die Auswertung von Add- und Sub-Knoten bleibt grundsätzlich dieselbe.",
+      "kind": "cards",
+      "items": [
+        "L-Int-Text → L-Int-Parser → AST",
+        "C-Int-Text → C-Int-Parser → gleicher AST",
+        "gemeinsamer AST → gleicher Interpreter"
+      ],
+      "caption": "Ein gemeinsamer AST verbindet verschiedene Schreibweisen.",
+      "index": 3,
+      "start": 81.25,
+      "duration": 28.0,
+      "speech_end": 108.69200000000001
+    },
+    {
+      "heading": "Die neue Grammatik lesen",
+      "narration": "Unsere Regel beginnt bei einem Ausdruck. Ein Ausdruck besteht zunächst aus einem Atom. Danach dürfen beliebig oft Plus oder Minus und ein weiteres Atom folgen. Atom ist hier der Name für einen einfachen Bestandteil: entweder eine Zahl oder einen vollständig geklammerten Ausdruck. Der Stern bedeutet wieder: null oder mehr Wiederholungen.",
+      "kind": "code",
+      "items": [
+        "expr: zuerst atom, danach Operator-Atom-Paare",
+        "atom: Zahl oder geklammerter Ausdruck"
+      ],
+      "caption": "Die Regeln passen jetzt zur Infix-Reihenfolge.",
+      "code": [
+        "program ::= expr EOF",
+        "expr ::= atom (('+' | '-') atom)*",
+        "atom ::= INT | '(' expr ')'",
+        "INT ::= [0-9]+"
+      ],
+      "index": 4,
+      "start": 109.25,
+      "duration": 29.125,
+      "speech_end": 137.796
+    },
+    {
+      "heading": "Mit einer einzelnen Zahl anfangen",
+      "narration": "Die Eingabe zweiundvierzig passt bereits zu dieser Grammatik. ParseExpr ruft zuerst parseAtom auf. ParseAtom erkennt ein Zahlentoken und baut einen Zahlenknoten. Danach folgt kein Plus und kein Minus, also läuft die Wiederholung nullmal. Ganz außen erwarten wir E O F. Eine Rechnung muss deshalb nicht zwingend einen Operator enthalten.",
+      "kind": "flow",
+      "items": [
+        "42 → parseAtom → IntLiteral(42)",
+        "keine weiteren Operatoren → fertig"
+      ],
+      "caption": "Null Wiederholungen erlauben einen einzelnen Zahlenwert.",
+      "index": 5,
+      "start": 138.375,
+      "duration": 31.583333333333332,
+      "speech_end": 169.369
+    },
+    {
+      "heading": "Die Operator-Schleife",
+      "narration": "Bei sieben minus zwei liest parseExpr zuerst die sieben. Dann erkennt es Minus, verbraucht das Token und liest die zwei als nächstes Atom. Daraus baut es einen Sub-Knoten. Bei einem Plus würde es entsprechend einen Add-Knoten bauen. Der bisherige Baum ist dabei immer das linke Kind, das neu gelesene Atom das rechte.",
+      "kind": "code",
+      "items": [
+        "bisheriger Baum links",
+        "neues Atom rechts"
+      ],
+      "caption": "Die Schleife baut Plus und Minus in Leserichtung.",
+      "code": [
+        "Expr result = parseAtom();",
+        "while (check(PLUS) || check(MINUS)) {",
+        "    TokenKind op = advance().kind();",
+        "    Expr right = parseAtom();",
+        "    result = makeBinary(op, result, right);",
+        "}",
+        "return result;"
+      ],
+      "index": 6,
+      "start": 169.95833333333334,
+      "duration": 28.291666666666668,
+      "speech_end": 197.68833333333333
+    },
+    {
+      "heading": "Mehrere Minuszeichen richtig lesen",
+      "narration": "Für sieben minus zwei minus eins wiederholt sich der gleiche Schritt. Zuerst entsteht der Baum sieben minus zwei. Danach kommt ein neuer Sub-Knoten hinzu, der den bisherigen Baum links und die eins rechts erhält. Wir rechnen also fünf minus eins und bekommen vier. Die Schleife realisiert genau die Linksfaltung, die wir zuvor kennengelernt haben.",
+      "kind": "expression",
+      "items": [
+        "7 - 2 - 1",
+        "(7 - 2) - 1",
+        "5 - 1 = 4"
+      ],
+      "caption": "Plus und Minus werden hier gleichrangig von links verbunden.",
+      "index": 7,
+      "start": 198.25,
+      "duration": 29.583333333333332,
+      "speech_end": 227.252
+    },
+    {
+      "heading": "Klammern führen zurück zum Ausdruck",
+      "narration": "Bei Klammer auf, eins plus zwei, Klammer zu erkennt parseAtom keine Zahl, sondern eine öffnende Klammer. Es verbraucht sie und ruft parseExpr für den Inhalt auf. Danach verlangt es die schließende Klammer und gibt den inneren Baum zurück. Die Klammer wird dadurch zur Struktur, nicht zu einem zusätzlichen Rechenoperator.",
+      "kind": "code",
+      "items": [
+        "(1 + 2) → inneren Ausdruck vollständig lesen",
+        "danach muss die schließende Klammer folgen"
+      ],
+      "caption": "Klammern steuern die Struktur des zurückgegebenen Baums.",
+      "code": [
+        "match(LPAREN);",
+        "Expr inner = parseExpr();",
+        "match(RPAREN);",
+        "return inner;"
+      ],
+      "index": 8,
+      "start": 227.83333333333334,
+      "duration": 27.333333333333332,
+      "speech_end": 254.57933333333335
+    },
+    {
+      "heading": "Negative Ergebnisse sind schon möglich",
+      "narration": "Zwei minus sieben ergibt auch in C-Int minus fünf. Trotzdem erlaubt unsere aktuelle Grammatik noch kein vorangestelltes einzelnes Minus vor einer Zahl. Der Text Minus fünf allein wäre deshalb noch nicht gültig. Ein negatives Rechenergebnis ist etwas anderes als eine Grammatikregel für einen einstelligen Minusoperator. Diese Erweiterung könnten wir später gezielt hinzufügen.",
+      "kind": "compare",
+      "items": [
+        "erlaubt: 2 - 7 → -5",
+        "noch nicht erlaubt: -5 als eigener Ausdruck"
+      ],
+      "caption": "Negatives Ergebnis und unärer Minusoperator sind verschieden.",
+      "index": 9,
+      "start": 255.16666666666669,
+      "duration": 31.416666666666668,
+      "speech_end": 286.0166666666667
+    },
+    {
+      "heading": "Kommentare bekommen ein anderes Zeichen",
+      "narration": "Auch die Kommentare passen wir an. In C-Int beginnt ein Zeilenkommentar mit zwei Schrägstrichen. Wie zuvor läuft er bis zum Zeilenende oder bis zum Ende der Eingabe. Unser Lexer benötigt dafür Zeichen-Vorausschau. Zwei Semikolons gehören zur bisherigen Lispy-Schreibweise und sind nicht automatisch der Kommentarstart der neuen Sprache.",
+      "kind": "code",
+      "items": [
+        "C-Int-Kommentar: //",
+        "L-Int-Kommentar: ;;"
+      ],
+      "caption": "Die gleiche Idee kann andere Startzeichen haben.",
+      "code": [
+        "// einfache Subtraktion",
+        "7 - 2"
+      ],
+      "index": 10,
+      "start": 286.58333333333337,
+      "duration": 28.458333333333332,
+      "speech_end": 314.4573333333334
+    },
+    {
+      "heading": "Die Übung bewusst von Hand umsetzen",
+      "narration": "Für diesen Übungsschritt schreiben wir Lexer und Parser selbst. Ein Parsergenerator ist ein Werkzeug, das solchen Code aus Grammatikregeln erzeugen kann. Dieses Werkzeug nehmen wir hier noch nicht. Gerade die eigene Umsetzung zeigt dir, wie Zeichen-Cursor, Token-Cursor, Methodenaufrufe und Baumaufbau tatsächlich zusammenspielen. Die sichtbaren Helfermethoden sind deshalb Teil des Lernziels.",
+      "kind": "flow",
+      "items": [
+        "Zeichen selbst erkennen",
+        "Regeln in eigene Methoden übersetzen",
+        "AST selbst zusammensetzen"
+      ],
+      "caption": "Diese Übung trainiert den handgeschriebenen Verarbeitungspfad.",
+      "index": 11,
+      "start": 315.0416666666667,
+      "duration": 32.75,
+      "speech_end": 347.2116666666667
+    },
+    {
+      "heading": "Passende Tests für die neue Schreibweise",
+      "narration": "Unsere Tests müssen jetzt echten C-Int-Text verwenden. Für Subtraktion testen wir sieben minus zwei mit dem Ergebnis fünf und zwei minus sieben mit dem Ergebnis minus fünf. Dazu kommen eine einzelne Zahl, Klammern und Kommentare. Eine fehlende Schlussklammer oder zusätzliche Zahl soll weiterhin einen Fehler ergeben. Alte Lispy-Klammerformen passen nicht unverändert hierher.",
+      "kind": "table",
+      "items": [
+        "7 - 2 → 5",
+        "2 - 7 → -5",
+        "(1 + 2) - 3 → 0",
+        "(1 + 2 → Fehler"
+      ],
+      "caption": "Teste die Syntax, die deine neue Sprache tatsächlich definiert.",
+      "index": 12,
+      "start": 347.7916666666667,
+      "duration": 31.791666666666668,
+      "speech_end": 379.02566666666667
+    },
+    {
+      "heading": "Eine letzte kleine Übersetzung",
+      "narration": "Wir übersetzen noch eine Rechnung. In L-Int steht Minus, dann zehn und dann die geklammerte Summe aus drei und fünf. Wie muss der C-Int-Text aussehen, damit dieselbe Baumstruktur entsteht? Achte darauf, dass die Summe gemeinsam der rechte Operand bleibt. Die Klammern sichern hier genau diese Zusammengehörigkeit.",
+      "kind": "quiz",
+      "items": [
+        "L-Int: (- 10 (+ 3 5))",
+        "A: 10 - (3 + 5)",
+        "B: 10 - 3 + 5"
+      ],
+      "caption": "Welche Infix-Schreibweise bewahrt die ursprüngliche Struktur?",
+      "pause_seconds": 5,
+      "index": 13,
+      "start": 379.58333333333337,
+      "duration": 33.0,
+      "speech_end": 407.0253333333334
+    },
+    {
+      "heading": "Die Klammer erhält die Bedeutung",
+      "narration": "Richtig ist zehn minus Klammer auf, drei plus fünf, Klammer zu. Zuerst ergibt die Summe acht, danach erhalten wir zwei. Ohne die Klammer würde unsere links faltende Regel zunächst zehn minus drei und danach plus fünf bilden. Das ergäbe zwölf. Gleiche Zahlen und Operatoren reichen also nicht; auch die Gruppierung muss stimmen.",
+      "kind": "compare",
+      "items": [
+        "10 - (3 + 5) = 2",
+        "(10 - 3) + 5 = 12"
+      ],
+      "caption": "Beim Übersetzen muss die Baumstruktur erhalten bleiben.",
+      "index": 14,
+      "start": 412.58333333333337,
+      "duration": 29.375,
+      "speech_end": 441.3693333333334
+    },
+    {
+      "heading": "Interpreter und nativer Vergleich",
+      "narration": "Zum Vergleich kann ein echtes C-plus-plus-Programm die gleiche Infix-Rechnung ausgeben. Ein C-plus-plus-Compiler übersetzt dieses Programm in eine ausführbare Datei. Unser Java-Interpreter geht einen anderen Weg: Er liest C-Int, baut den Baum und berechnet dessen Wert direkt. Damit hast du den Kern dieses Termins erreicht: vom Zeichen über Token und Grammatik bis zur überprüften Auswertung.",
+      "kind": "compare",
+      "items": [
+        "C-Int: Text → AST → Wert im Java-Interpreter",
+        "C++: Programm → Compiler → ausführbare Datei"
+      ],
+      "caption": "Die Ausführungswege unterscheiden sich trotz ähnlicher Rechnung.",
+      "index": 15,
+      "start": 441.95833333333337,
+      "duration": 31.75,
+      "speech_end": 473.12033333333335
+    }
+  ],
+  "slug": "vorlesung-2-video-08",
+  "build_signature": "fdded0b5818d9a411f4cfe716ba68061eb4d6f54d8195751f004c31d1cfc49e9"
+}

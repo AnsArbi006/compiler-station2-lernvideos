@@ -1,0 +1,296 @@
+{
+  "lecture": 2,
+  "date": "16.11.2026",
+  "video": 4,
+  "count": 8,
+  "title": "Von Grammatikregeln zu Parsermethoden",
+  "duration": 438.70833333333337,
+  "scenes": [
+    {
+      "heading": "Aus Bausteinen wird eine Struktur",
+      "narration": "Der Lexer hat unsere Eingabe in Token zerlegt. Jetzt wollen wir wissen, welche Token zusammengehören. Genau das prüft der Parser. Stell dir vor, die Token sind beschriftete Bausteine. Die Grammatik ist der Bauplan. Der Parser folgt diesem Plan und baut daraus den Ausdrucksbaum für unseren Interpreter.",
+      "kind": "cards",
+      "items": [
+        "Tokenliste → Parser → Ausdrucksbaum",
+        "Grammatik = erlaubter Bauplan"
+      ],
+      "caption": "Der Parser erkennt den Aufbau einer Eingabe.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 27.875,
+      "speech_end": 30.298
+    },
+    {
+      "heading": "Grammatik ohne Zauberzeichen",
+      "narration": "Eine Grammatik besteht aus Regeln. Unsere wichtigste Regel heißt eform. Der Name steht hier einfach für einen erlaubten Ausdruck. Ein Ausdruck darf eine ganze Zahl sein oder eine geklammerte Addition oder Subtraktion. Ein solcher Ausdruck kann wiederum andere Ausdrücke enthalten. Deshalb funktionieren auch verschachtelte Rechnungen.",
+      "kind": "cards",
+      "items": [
+        "Ausdruck: eine Zahl",
+        "oder: Addition mit Klammern",
+        "oder: Subtraktion mit Klammern"
+      ],
+      "caption": "Eine Regel beschreibt, welche Formen erlaubt sind.",
+      "index": 1,
+      "start": 30.875,
+      "duration": 28.875,
+      "speech_end": 59.181
+    },
+    {
+      "heading": "Terminal und Nichtterminal",
+      "narration": "Zwei Fachwörter helfen beim Lesen. Ein Terminal ist ein fertiger Baustein wie Plus oder eine öffnende Klammer. Es wird direkt als Token erwartet. Ein Nichtterminal ist dagegen ein Regelname wie eform. Der Parser muss diese Regel weiter bearbeiten, bis er ihre konkreten Token und Unterausdrücke erkannt hat.",
+      "kind": "compare",
+      "items": [
+        "Terminal: PLUS, LPAREN, INT",
+        "Nichtterminal: eform, addExpr"
+      ],
+      "caption": "Token sind fertige Bausteine; Regeln beschreiben ihren Aufbau.",
+      "index": 2,
+      "start": 59.75,
+      "duration": 27.833333333333332,
+      "speech_end": 87.0
+    },
+    {
+      "heading": "Eine Regel wird zu einer Methode",
+      "narration": "Bei einem Parser mit rekursivem Abstieg schreiben wir für wichtige Regeln eigene Methoden. Die Regel eform bekommt beispielsweise parseEform. Wenn eine Regel eine andere Regel braucht, ruft ihre Methode die passende andere Methode auf. Rekursiv bedeutet dabei: Bei Verschachtelung kann dieselbe Methode erneut aufgerufen werden, während der äußere Aufruf noch wartet.",
+      "kind": "cards",
+      "items": [
+        "eform → parseEform()",
+        "atom → parseAtom()",
+        "addExpr → parseAddExpr()"
+      ],
+      "caption": "Regeln werden zu verständlichen Parsermethoden.",
+      "index": 3,
+      "start": 87.58333333333333,
+      "duration": 30.416666666666668,
+      "speech_end": 117.42533333333333
+    },
+    {
+      "heading": "Der Parser hat einen eigenen Cursor",
+      "narration": "Auch der Parser verwendet einen Cursor. Dieser zeigt jetzt aber auf ganze Token, nicht auf einzelne Zeichen. Im Beispiel ist die Zahl zwölf ein einziges Token, obwohl ihr Lexem aus zwei Zeichen besteht. Ein Schritt des Parser-Cursors springt deshalb über die vollständige zwölf hinweg. Der Lexer-Cursor hätte dafür zwei Zeichen bewegt.",
+      "kind": "compare",
+      "items": [
+        "Lexer: „1“ und „2“ sind zwei Zeichen",
+        "Parser: INT „12“ ist ein Token"
+      ],
+      "caption": "Der Parser bewegt sich auf der Tokenebene.",
+      "tokens": [
+        "(",
+        "+",
+        "12",
+        "3",
+        ")",
+        "EOF"
+      ],
+      "active": 2,
+      "index": 4,
+      "start": 118.0,
+      "duration": 28.166666666666668,
+      "speech_end": 145.61
+    },
+    {
+      "heading": "Prüfen und Verbrauchen unterscheiden",
+      "narration": "Peek zeigt das aktuelle Token, ohne weiterzugehen. Check prüft nur seine Art. Advance verbraucht das aktuelle Token und rückt weiter. Match verbindet Prüfung und Verbrauch: Es verlangt eine bestimmte Tokenart und wirft bei einer Abweichung einen Fehler. Diese kleinen Helfer halten die eigentlichen Grammatikmethoden übersichtlich.",
+      "kind": "table",
+      "items": [
+        "peek → aktuelles Token ansehen",
+        "check → Art prüfen, Cursor bleibt",
+        "advance → ein Token verbrauchen",
+        "match → erwartete Art prüfen und verbrauchen"
+      ],
+      "caption": "Ein erwartetes Token darf nicht ungeprüft verschwinden.",
+      "index": 5,
+      "start": 146.16666666666666,
+      "duration": 28.333333333333332,
+      "speech_end": 173.94466666666665
+    },
+    {
+      "heading": "Eine Zahl parsen",
+      "narration": "Beginnen wir mit dem einfachsten Ausdruck: zwölf. ParseAtom verlangt ein I-N-T-Token. Sein Lexem ist noch der Text zwölf. Integer parseInt wandelt diesen Text in einen Java-Zahlenwert um. Daraus entsteht ein IntLiteral-Knoten, also ein Blatt des Ausdrucksbaums. Es wird noch keine größere Rechnung ausgewertet.",
+      "kind": "code",
+      "items": [
+        "INT „12“ → Zahlenwert 12",
+        "Zahlenwert → IntLiteral(12)"
+      ],
+      "caption": "Der Parser baut einen Zahlenknoten.",
+      "code": [
+        "Token number = match(INT);",
+        "int value = Integer.parseInt(number.lexeme());",
+        "return new IntLiteral(value);"
+      ],
+      "index": 6,
+      "start": 174.5,
+      "duration": 28.583333333333332,
+      "speech_end": 202.518
+    },
+    {
+      "heading": "Die passende Alternative wählen",
+      "narration": "ParseEform muss nun entscheiden, welche Form beginnt. Bei einem Zahlentoken nimmt es den Zahlenweg. Bei einer öffnenden Klammer wissen wir zunächst nur: Eine Operation kommt. Um Addition und Subtraktion auseinanderzuhalten, muss die gezeigte Variante noch das direkt folgende Operator-Token ansehen. Die Klammer allein reicht für diese Entscheidung nicht.",
+      "kind": "compare",
+      "items": [
+        "INT → Zahlenweg",
+        "LPAREN, PLUS → Additionsweg",
+        "LPAREN, MINUS → Subtraktionsweg"
+      ],
+      "caption": "Gemeinsamer Anfang verlangt zusätzliche Unterscheidung.",
+      "index": 7,
+      "start": 203.08333333333334,
+      "duration": 30.0,
+      "speech_end": 232.49333333333334
+    },
+    {
+      "heading": "Hier sind es zwei Token Vorausschau",
+      "narration": "Das aktuelle Token ist die öffnende Klammer. Das nächste Token ist das Pluszeichen. Unsere Entscheidung betrachtet damit zwei Token. Das nennen wir Zwei-Token-Lookahead. Diese konkrete Entscheidung arbeitet also nicht mit nur einem Token. Wichtig ist die Einheit: Hier zählt der Parser Token, während der Lexer zuvor einzelne Zeichen vorausgelesen hat.",
+      "kind": "flow",
+      "items": [
+        "peek(0): LPAREN",
+        "peek(1): PLUS",
+        "Entscheidung: parseAddExpr()"
+      ],
+      "caption": "Diese Variante nutzt zwei Token für die Entscheidung.",
+      "tokens": [
+        "(",
+        "+",
+        "12",
+        "3",
+        ")",
+        "EOF"
+      ],
+      "active": 1,
+      "index": 8,
+      "start": 233.08333333333334,
+      "duration": 29.875,
+      "speech_end": 262.39733333333334
+    },
+    {
+      "heading": "Eine andere Struktur ist möglich",
+      "narration": "Wir könnten die gemeinsame öffnende Klammer auch zuerst einmal verbrauchen. Danach steht der Cursor direkt auf dem Operator. Nun genügt an dieser Stelle ein Blick, um Plus und Minus zu unterscheiden. Dieses Herausziehen eines gemeinsamen Anfangs heißt Linksfaktorisierung. Es verändert die Organisation der Entscheidung, nicht die Bedeutung unserer Rechnung.",
+      "kind": "compare",
+      "items": [
+        "vorher: „( +“ oder „( -“ unterscheiden",
+        "nach „(“: nur noch „+“ oder „-“ unterscheiden"
+      ],
+      "caption": "Ein gemeinsamer Anfang kann vor die Auswahl gezogen werden.",
+      "index": 9,
+      "start": 262.95833333333337,
+      "duration": 29.208333333333332,
+      "speech_end": 291.60033333333337
+    },
+    {
+      "heading": "Die Reihenfolge wird zu Aufrufen",
+      "narration": "Eine Additionsregel erwartet zuerst die öffnende Klammer, danach Plus und dann mindestens zwei Ausdrücke. Ganz am Ende muss die schließende Klammer kommen. Diese Reihenfolge erscheint im Code als dieselbe Reihenfolge von Aufrufen. Für feste Token nehmen wir match, für einen Unterausdruck rufen wir parseEform auf.",
+      "kind": "code",
+      "items": [
+        "feste Token → match",
+        "Unterausdruck → parseEform"
+      ],
+      "caption": "Der Programmablauf folgt der Reihenfolge der Grammatik.",
+      "code": [
+        "match(LPAREN);",
+        "match(PLUS);",
+        "Expr first = parseEform();",
+        "Expr second = parseEform();",
+        "// weitere Operanden folgen bei Bedarf",
+        "match(RPAREN);"
+      ],
+      "index": 10,
+      "start": 292.1666666666667,
+      "duration": 26.291666666666668,
+      "speech_end": 317.9046666666667
+    },
+    {
+      "heading": "Das ganze Programm prüfen",
+      "narration": "Die äußere Parse-Methode startet den Token-Cursor bei null und lässt genau einen vollständigen Ausdruck lesen. Danach verlangt sie E O F. Warum? Bei einer fertigen Rechnung mit einer zusätzlichen Zahl dahinter wäre der erste Ausdruck zwar richtig, aber die gesamte Eingabe nicht erlaubt. Die Endprüfung verhindert, dass dieser Rest unbemerkt liegen bleibt.",
+      "kind": "code",
+      "items": [
+        "(+ 1 2) 9",
+        "erster Ausdruck gültig, zusätzliche 9 unerlaubt"
+      ],
+      "caption": "Nach dem vollständigen Ausdruck muss EOF folgen.",
+      "code": [
+        "current = 0;",
+        "Expr expression = parseEform();",
+        "match(EOF);",
+        "return expression;"
+      ],
+      "index": 11,
+      "start": 318.45833333333337,
+      "duration": 30.25,
+      "speech_end": 348.13233333333335
+    },
+    {
+      "heading": "Welcher Cursor bewegt sich?",
+      "narration": "Die Tokenliste enthält öffnende Klammer, Plus, zwölf, drei und schließende Klammer. Der Parser steht auf dem Zahlentoken zwölf und verbraucht genau ein Token. Steht er danach mitten in der zwölf, oder bereits auf der drei? Denke daran, welche Vorarbeit der Lexer schon vollständig erledigt hat.",
+      "kind": "quiz",
+      "items": [
+        "Token: ( | + | 12 | 3 | ) | EOF",
+        "Parser steht auf INT „12“",
+        "Ein advance(): Wo steht er danach?"
+      ],
+      "caption": "Der Parser verarbeitet fertige Token.",
+      "tokens": [
+        "(",
+        "+",
+        "12",
+        "3",
+        ")",
+        "EOF"
+      ],
+      "active": 2,
+      "pause_seconds": 5,
+      "index": 12,
+      "start": 348.70833333333337,
+      "duration": 30.875,
+      "speech_end": 374.01433333333335
+    },
+    {
+      "heading": "Die Antwort: ein ganzes Token weiter",
+      "narration": "Der Parser steht danach auf der drei. Die zwölf war bereits ein zusammenhängendes Zahlentoken. Er muss ihre einzelnen Schriftzeichen nicht erneut lesen. Diese klare Trennung ist nützlich: Wenn eine Zahl falsch zerlegt wurde, schauen wir in den Lexer. Wenn ganze Token falsch angeordnet werden, schauen wir in den Parser.",
+      "kind": "flow",
+      "items": [
+        "vorher: INT „12“",
+        "nach einem Schritt: INT „3“"
+      ],
+      "caption": "Ein Parser-Schritt verbraucht ein vollständiges Token.",
+      "tokens": [
+        "(",
+        "+",
+        "12",
+        "3",
+        ")",
+        "EOF"
+      ],
+      "active": 3,
+      "index": 13,
+      "start": 379.58333333333337,
+      "duration": 27.208333333333332,
+      "speech_end": 406.20933333333335
+    },
+    {
+      "heading": "Das Ergebnis ist ein Baum",
+      "narration": "Unser handgeschriebener Parser baut direkt den abstrakten Syntaxbaum, kurz A S T. Abstrakt bedeutet hier: Er behält die wichtige Rechenstruktur und lässt bloße Schreibzeichen wie Klammern weg. Ein zusätzlicher vollständiger Parse Tree ist für diesen Weg nicht nötig. Im nächsten Video verfolgen wir, wie verschachtelte Methodenaufrufe genau diesen Baum zusammensetzen.",
+      "kind": "tree",
+      "items": [
+        "(+ 12 3) wird zu Add mit zwei Kindern",
+        "Klammern steuern den Aufbau, sind aber keine Kinder."
+      ],
+      "caption": "Der AST hält die bedeutungsvolle Struktur fest.",
+      "tree": {
+        "label": "Add",
+        "children": [
+          {
+            "label": "Int 12"
+          },
+          {
+            "label": "Int 3"
+          }
+        ]
+      },
+      "index": 14,
+      "start": 406.7916666666667,
+      "duration": 28.916666666666668,
+      "speech_end": 435.12166666666667
+    }
+  ],
+  "slug": "vorlesung-2-video-04",
+  "build_signature": "fec2594f8f4ba6dc83cb3a566a861a5ce778ca2641f9dd627e4cf6f1d3666c22"
+}

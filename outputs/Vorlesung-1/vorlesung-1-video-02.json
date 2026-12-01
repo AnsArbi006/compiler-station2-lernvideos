@@ -1,0 +1,309 @@
+{
+  "lecture": 1,
+  "date": "09.11.2026",
+  "video": 2,
+  "count": 6,
+  "title": "Konkrete Grammatik sicher lesen",
+  "duration": 471.62499999999994,
+  "scenes": [
+    {
+      "heading": "Warum brauchen wir eine Grammatik?",
+      "narration": "Du kannst inzwischen Plus, eins, zwei lesen. Aber unser Programm muss auch erkennen, dass Plus mit nur einer Zahl nicht erlaubt ist. Dafür brauchen wir Regeln, die keine Vermutungen erfordern. Eine Grammatik ist genau so eine Sammlung von Aufbauregeln. Sie beschreibt, wie gültige Eingaben zusammengesetzt werden.",
+      "kind": "compare",
+      "items": [
+        "(+ 1 2) → gültig",
+        "(+ 1) → ungültig",
+        "Grammatik = genaue Aufbauregeln"
+      ],
+      "caption": "Eine Grammatik beschreibt die erlaubte Form.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 27.833333333333332,
+      "speech_end": 30.25
+    },
+    {
+      "heading": "Unsere erste Regel",
+      "narration": "Wir beginnen mit einer kleinen Regel. Links steht der Name einer Struktur, rechts steht ihr erlaubter Aufbau. Die Zeichen mit den zwei Doppelpunkten und dem Gleichheitszeichen liest du als besteht aus. Eform ist hier nur ein Name für Ausdrucksform. Dieser Name wird nicht in ein Lispy Programm hineingeschrieben.",
+      "kind": "code",
+      "items": [
+        "Links: Name einer Struktur",
+        "::= bedeutet hier: besteht aus",
+        "eform = Ausdrucksform"
+      ],
+      "caption": "Regeln beschreiben die Eingabe; sie sind nicht die Eingabe.",
+      "code": [
+        "eform ::= INT"
+      ],
+      "index": 1,
+      "start": 30.833333333333332,
+      "duration": 25.708333333333332,
+      "speech_end": 55.971333333333334
+    },
+    {
+      "heading": "Token statt einzelner Zeichen",
+      "narration": "Bevor ein Parser mit der Grammatik arbeitet, werden Zeichen in kleine Einheiten zerlegt. Diese Einheiten heißen Token. Die Zahl zweiundvierzig besteht aus zwei Zeichen, wird aber als ein Zahlen-Token behandelt. Die Tokenart heißt im Skript Int. Der tatsächlich geschriebene Text, hier zweiundvierzig, heißt Lexem. Mehr Details kommen später.",
+      "kind": "cards",
+      "items": [
+        "Zeichen: 4 und 2",
+        "Ein Token der Art INT",
+        "Lexem: \"42\""
+      ],
+      "caption": "Tokenart benennt die Sorte; Lexem ist der konkrete Text.",
+      "index": 2,
+      "start": 56.541666666666664,
+      "duration": 30.625,
+      "speech_end": 86.59966666666666
+    },
+    {
+      "heading": "Welche Zahltexte sind erlaubt?",
+      "narration": "Die Zahlenschreibweise wird mit der gezeigten Regel beschrieben. Null bis neun bedeutet: Wähle eine Ziffer aus diesem Bereich. Das Plus dahinter bedeutet: mindestens einmal, gegebenenfalls öfter. Damit passen sieben, zweiundvierzig und tausend. Ein Minuszeichen vor der Zahl passt nicht dazu. Hier werden nur Ziffern zugelassen.",
+      "kind": "code",
+      "items": [
+        "[0-9] → eine Ziffer",
+        "+ → mindestens einmal",
+        "42 → zwei passende Ziffern",
+        "-5 → enthält ein unerlaubtes Minus"
+      ],
+      "caption": "INT besteht aus mindestens einer Ziffer.",
+      "code": [
+        "INT ::= [0-9]+"
+      ],
+      "index": 3,
+      "start": 87.16666666666666,
+      "duration": 30.0,
+      "speech_end": 116.60066666666665
+    },
+    {
+      "heading": "Terminal und Nichtterminal",
+      "narration": "Ein Terminal ist ein Baustein, den wir beim Prüfen direkt als Token wiederfinden, etwa eine öffnende Klammer oder ein Zahlen-Token. Ein Nichtterminal ist ein Name für eine zusammengesetzte Struktur, die wir nach Regeln weiter auflösen. Eform ist ein solches Nichtterminal. Es kann für verschiedene vollständige Ausdrücke stehen.",
+      "kind": "compare",
+      "items": [
+        "Terminal: Klammer, Operator, INT-Token",
+        "Nichtterminal: eform",
+        "eform wird durch Regeln weiter beschrieben"
+      ],
+      "caption": "Terminale passen zu Token; Nichtterminale zu Strukturen.",
+      "index": 4,
+      "start": 117.16666666666666,
+      "duration": 27.666666666666668,
+      "speech_end": 144.24866666666665
+    },
+    {
+      "heading": "Drei Möglichkeiten für einen Ausdruck",
+      "narration": "Jetzt siehst du die drei Alternativen. Eine Ausdrucksform kann eine Addition sein, eine Subtraktion oder einfach eine Zahl. Der senkrechte Strich bedeutet oder. Du wählst also eine Möglichkeit aus. Nicht alle Zeilen müssen hintereinander in der Eingabe vorkommen. Jede Alternative ist ein eigener erlaubter Aufbau.",
+      "kind": "code",
+      "items": [
+        "| bedeutet: oder",
+        "Alternative 1: Addition",
+        "Alternative 2: Subtraktion",
+        "Alternative 3: Zahl"
+      ],
+      "caption": "Ein Ausdruck wählt genau eine passende Alternative.",
+      "code": [
+        "eform ::= '(' '+' eform eform+ ')'",
+        "        | '(' '-' eform eform+ ')'",
+        "        | INT"
+      ],
+      "index": 5,
+      "start": 144.83333333333331,
+      "duration": 28.291666666666668,
+      "speech_end": 172.5393333333333
+    },
+    {
+      "heading": "Das Plus hat zwei verschiedene Aufgaben",
+      "narration": "In der Additionsregel erscheinen zwei Pluszeichen mit unterschiedlichen Aufgaben. Das Plus in Anführungszeichen verlangt ein echtes Pluszeichen in der Eingabe. Das Plus direkt hinter eform ist dagegen eine Anweisung in unserer Beschreibung: Wiederhole diese Struktur mindestens einmal. Dieses Wiederholungszeichen wird nicht als zusätzliches Plus in die Eingabe geschrieben.",
+      "kind": "code",
+      "items": [
+        "'+' → echtes Plus im Programm",
+        "eform+ → eine oder mehrere Ausdrucksformen"
+      ],
+      "caption": "Anführungszeichen unterscheiden Zeichen von Beschreibung.",
+      "code": [
+        "'(' '+' eform eform+ ')'"
+      ],
+      "active": 0,
+      "index": 6,
+      "start": 173.12499999999997,
+      "duration": 29.875,
+      "speech_end": 202.43899999999996
+    },
+    {
+      "heading": "Warum mindestens zwei Operanden?",
+      "narration": "Zähle die vorgeschriebenen Ausdrucksformen. Das erste eform liefert genau einen Operanden. Dahinter steht eform plus. Dieser zweite Teil liefert mindestens einen weiteren Operanden. Eins plus mindestens eins ergibt mindestens zwei. Deshalb ist nur eine Zahl nach dem Operator zu wenig. Drei oder vier Zahlen sind dagegen möglich.",
+      "kind": "flow",
+      "items": [
+        "eform → erster Operand",
+        "eform+ → mindestens ein weiterer Operand",
+        "Insgesamt: mindestens 2 Operanden"
+      ],
+      "caption": "Ein fester Operand plus mindestens ein weiterer.",
+      "index": 7,
+      "start": 202.99999999999997,
+      "duration": 31.416666666666668,
+      "speech_end": 233.84999999999997
+    },
+    {
+      "heading": "Die Regel mit zwei Zahlen füllen",
+      "narration": "Wir setzen die Additionsregel jetzt konkret um. Die öffnende Klammer und das Plus sind fest vorgegeben. Für das erste eform wählen wir die Zahlenalternative mit eins. Für die Wiederholung wählen wir genau ein weiteres eform, diesmal die Zahl zwei. Danach schließen wir die Klammer. So entsteht Plus, eins, zwei.",
+      "kind": "flow",
+      "items": [
+        "'(' '+' eform eform+ ')'",
+        "Erstes eform → INT mit Lexem 1",
+        "Wiederholung → INT mit Lexem 2",
+        "Fertige Eingabe: (+ 1 2)"
+      ],
+      "caption": "Jeder Platzhalter wird durch eine erlaubte Form ersetzt.",
+      "index": 8,
+      "start": 234.41666666666663,
+      "duration": 28.25,
+      "speech_end": 262.09866666666665
+    },
+    {
+      "heading": "Noch eine Zahl hinzufügen",
+      "narration": "Bei drei Zahlen ändern wir nicht die ganze Grammatik. Wir nutzen nur die vorhandene Wiederholung öfter. Das erste eform bleibt die Eins. Eform plus liefert jetzt zwei weitere Ausdrucksformen, nämlich zwei und drei. Die Regel erlaubt das bereits. Genau dafür ist die Wiederholung in der Beschreibung praktisch.",
+      "kind": "expression",
+      "items": [
+        "Erster Operand: 1",
+        "Weitere Operanden: 2 und 3",
+        "Ergebnis der Ableitung: (+ 1 2 3)"
+      ],
+      "caption": "Die Wiederholung kann mehrere weitere Operanden liefern.",
+      "tokens": [
+        "(",
+        "+",
+        "1",
+        "2",
+        "3",
+        ")"
+      ],
+      "active": 4,
+      "index": 9,
+      "start": 262.66666666666663,
+      "duration": 28.041666666666668,
+      "speech_end": 290.15666666666664
+    },
+    {
+      "heading": "Rekursion heißt: dieselbe Regel wieder benutzen",
+      "narration": "Ein eform muss keine einzelne Zahl werden. Es darf wieder die vollständige Additions- oder Subtraktionsregel verwenden. Das nennt man Rekursion: Eine Struktur kann kleinere Strukturen derselben Art enthalten. So entsteht ein Ausdruck im Ausdruck. Die inneren Klammern markieren, wo diese kleinere Einheit anfängt und aufhört.",
+      "kind": "expression",
+      "items": [
+        "(+ 1 (- 5 2))",
+        "Äußeres eform: Addition",
+        "Rechtes eform: vollständige Subtraktion"
+      ],
+      "caption": "Rekursion erlaubt verschachtelte Ausdrücke.",
+      "tokens": [
+        "(",
+        "+",
+        "1",
+        "(",
+        "-",
+        "5",
+        "2",
+        ")",
+        ")"
+      ],
+      "active": 4,
+      "index": 10,
+      "start": 290.7083333333333,
+      "duration": 29.125,
+      "speech_end": 319.2783333333333
+    },
+    {
+      "heading": "Was ist EOF?",
+      "narration": "Die Startregel heißt lint. Sie verlangt einen Ausdruck und danach E O F. Diese Abkürzung steht für Ende der Eingabe. Es handelt sich um eine künstliche Markierung, die unser Werkzeug bereitstellt. Du tippst die Buchstaben nicht selbst ans Programmende. Die Regel verlangt damit: Nach dem Ausdruck darf nichts mehr kommen.",
+      "kind": "code",
+      "items": [
+        "lint = Startregel",
+        "EOF = Ende der Eingabe",
+        "EOF wird nicht selbst eingetippt"
+      ],
+      "caption": "Die Startregel verlangt genau einen vollständigen Ausdruck.",
+      "code": [
+        "lint ::= eform EOF"
+      ],
+      "index": 11,
+      "start": 319.8333333333333,
+      "duration": 28.583333333333332,
+      "speech_end": 347.8273333333333
+    },
+    {
+      "heading": "Warum der Rest wichtig ist",
+      "narration": "Betrachte Plus, eins, zwei, und danach noch eine Drei. Die erste Klammergruppe ist für sich korrekt. Wenn der Prüfer dort einfach aufhört, übersieht er die zusätzliche Zahl. Die Forderung nach dem Eingabeende verhindert das. An der Stelle des erwarteten Endes findet er die Drei und meldet einen Syntaxfehler.",
+      "kind": "expression",
+      "items": [
+        "(+ 1 2) 3",
+        "Erster Ausdruck: korrekt",
+        "Erwartet: EOF",
+        "Gefunden: weiteres INT-Token"
+      ],
+      "caption": "Ein gültiger Anfang reicht nicht für ein gültiges Programm.",
+      "tokens": [
+        "(",
+        "+",
+        "1",
+        "2",
+        ")",
+        "3",
+        "EOF"
+      ],
+      "active": 5,
+      "index": 12,
+      "start": 348.41666666666663,
+      "duration": 27.625,
+      "speech_end": 375.4746666666666
+    },
+    {
+      "heading": "Wo bleiben Leerzeichen und Kommentare?",
+      "narration": "Leerzeichen helfen uns, die Schreibweise zu lesen. Kommentare erklären sie für Menschen. In unserer Verarbeitung werden beide vor der eigentlichen Grammatikprüfung übersprungen. Die Grammatik arbeitet dann mit den wichtigen Token. Deshalb muss nach einem Kommentar nicht plötzlich ein zusätzlicher Rechenknoten entstehen. Der Kommentar verändert den Recheninhalt nicht.",
+      "kind": "code",
+      "items": [
+        "Whitespace wird übersprungen",
+        "Kommentare werden übersprungen",
+        "Übrig bleiben die wichtigen Token"
+      ],
+      "caption": "Lesbarkeit im Text erzeugt keine zusätzliche Rechnung.",
+      "code": [
+        "(+ 1 2) ;; eine Addition",
+        "Token: (  +  INT  INT  )  EOF"
+      ],
+      "index": 13,
+      "start": 376.04166666666663,
+      "duration": 31.0,
+      "speech_end": 406.48366666666664
+    },
+    {
+      "heading": "Deine Grammatikprüfung",
+      "narration": "Jetzt prüfst du zwei Eingaben. Die erste enthält eine Subtraktion mit drei Zahlen. Die zweite enthält eine Addition mit nur einer Zahl. Welche Eingabe passt zur Regel mit einem eform und mindestens einem weiteren eform? Denke nur an die Form. Du musst noch keinen Zahlenwert berechnen.",
+      "kind": "quiz",
+      "items": [
+        "A: (- 9 2 1)",
+        "B: (+ 4)",
+        "Welche Eingabe passt zur Grammatik?"
+      ],
+      "caption": "Zähle vollständige Operanden, nicht bloß Zeichen.",
+      "pause_seconds": 5,
+      "index": 14,
+      "start": 407.04166666666663,
+      "duration": 32.75,
+      "speech_end": 434.2196666666666
+    },
+    {
+      "heading": "Auflösung: Regeln statt Bauchgefühl",
+      "narration": "Die Eingabe A ist gültig. Ein erster Operand und zwei weitere erfüllen die Mindestanzahl. Die Eingabe B ist ungültig, weil der zweite Operand fehlt. Du kannst jetzt die Grammatik lesen und Entscheidungen begründen. Im nächsten Video halten wir die erkannte Struktur als Baum fest und vereinfachen sie für die weitere Verarbeitung.",
+      "kind": "compare",
+      "items": [
+        "A: 3 Operanden → gültig",
+        "B: 1 Operand → ungültig",
+        "Nächster Schritt: Struktur als Baum"
+      ],
+      "caption": "Grammatikregeln begründen, warum eine Form erlaubt ist.",
+      "index": 15,
+      "start": 439.79166666666663,
+      "duration": 28.833333333333332,
+      "speech_end": 468.0496666666666
+    }
+  ],
+  "slug": "vorlesung-1-video-02",
+  "build_signature": "3a988b158444fc4dd59b0884e311b83cd6aabe327abafd9cda56d5fd8a163090"
+}

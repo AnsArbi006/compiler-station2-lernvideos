@@ -1,0 +1,413 @@
+1
+00:00:03,354 --> 00:00:07,867
+Bis jetzt haben wir darüber gesprochen, wie man
+einen Parser selbst schreiben
+
+2
+00:00:07,892 --> 00:00:12,967
+kann. ANTLR ist ein Werkzeug, das einen großen
+Teil dieser
+
+3
+00:00:12,992 --> 00:00:15,517
+Arbeit aus einer Grammatik erzeugt.
+
+4
+00:00:16,334 --> 00:00:19,144
+Du beschreibst die Regeln in einer Datei.
+
+5
+00:00:19,962 --> 00:00:24,362
+Daraus entstehen unter anderem ein Lexer und
+ein Parser.
+
+6
+00:00:25,193 --> 00:00:30,096
+Unsere eigene Entscheidung über die Sprache
+bleibt dabei weiterhin nötig.
+
+7
+00:00:31,854 --> 00:00:37,232
+Der Lexer erkennt aus Zeichen zunächst kleine
+Einheiten, die Tokens heißen.
+
+8
+00:00:38,054 --> 00:00:42,509
+Aus einer geschriebenen Zahl wird
+beispielsweise ein Zahlen-Token.
+
+9
+00:00:43,326 --> 00:00:48,256
+Der Parser untersucht anschließend, wie diese
+Tokens zusammenpassen.
+
+10
+00:00:49,087 --> 00:00:54,370
+Die Klammer, das Plus und die Zahlen werden so
+zu einer erkannten Addition.
+
+11
+00:00:55,201 --> 00:01:00,081
+Das Ergebnis dieser Erkennung ist zunächst ein
+Parse-Tree, noch nicht unser
+
+12
+00:01:00,106 --> 00:01:01,163
+eigener AST.
+
+13
+00:01:02,896 --> 00:01:08,274
+Wir beginnen mit einer kleinen Grammatik, die
+nur Zahlen und Addition kennt.
+
+14
+00:01:09,096 --> 00:01:14,162
+Sie ist ein Lernbeispiel, nicht schon die
+vollständige L-Expr-Sprache.
+
+15
+00:01:14,993 --> 00:01:20,267
+Die erste Zeile nennt die Grammatik Lispy; dazu
+gehört eine Datei namens
+
+16
+00:01:20,292 --> 00:01:22,069
+Lispy Punkt g vier.
+
+17
+00:01:22,900 --> 00:01:28,147
+Danach folgen Parser-Regeln mit kleinen
+Anfangsbuchstaben und Lexer-Regeln mit
+
+18
+00:01:28,172 --> 00:01:30,099
+großen Anfangsbuchstaben.
+
+19
+00:01:31,854 --> 00:01:34,692
+Eine Parser-Regel beginnt mit ihrem Namen.
+
+20
+00:01:35,514 --> 00:01:37,821
+Danach steht ein Doppelpunkt.
+
+21
+00:01:38,639 --> 00:01:42,278
+Rechts davon wird beschrieben, was vorkommen
+darf.
+
+22
+00:01:43,109 --> 00:01:47,019
+Ein Semikolon beendet die Regel in der
+Grammatikdatei.
+
+23
+00:01:47,851 --> 00:01:53,134
+Dieses Semikolon verlangt noch kein Semikolon
+in unserer Programmeingabe.
+
+24
+00:01:53,965 --> 00:01:58,491
+Nur wenn wir es zusätzlich als Zeichen in
+einfachen Anführungszeichen
+
+25
+00:01:58,516 --> 00:02:02,413
+hinschreiben, wäre es ein erwartetes
+Eingabezeichen.
+
+26
+00:02:04,188 --> 00:02:09,376
+Die Startregel lexpr erwartet eine eform und
+anschließend EOF.
+
+27
+00:02:10,197 --> 00:02:13,266
+Eform ist der Name unserer Ausdrucksregel.
+
+28
+00:02:14,097 --> 00:02:16,839
+EOF steht für Ende der Eingabe.
+
+29
+00:02:17,657 --> 00:02:20,725
+Bei einer einzelnen Addition passt das.
+
+30
+00:02:21,543 --> 00:02:26,445
+Wenn dahinter noch eine weitere Zahl folgt,
+bleibt ein Rest übrig.
+
+31
+00:02:27,263 --> 00:02:32,251
+Genau diesen Rest soll der Parser mit der
+vollständigen Startregel als Fehler
+
+32
+00:02:32,276 --> 00:02:33,076
+melden.
+
+33
+00:02:34,854 --> 00:02:40,278
+Die erste eform-Alternative erwartet eine
+öffnende Klammer, ein geschriebenes
+
+34
+00:02:40,303 --> 00:02:45,790
+Pluszeichen, einen Ausdruck, weitere Ausdrücke
+und eine schließende Klammer.
+
+35
+00:02:46,625 --> 00:02:49,734
+Das einzelne eform ist verpflichtend.
+
+36
+00:02:50,565 --> 00:02:54,929
+Das anschließende eform mit Plus bedeutet
+mindestens eine weitere
+
+37
+00:02:54,954 --> 00:02:59,983
+Wiederholung. Zusammen sind daher mindestens
+zwei Operanden
+
+38
+00:03:00,008 --> 00:03:05,386
+nötig. Drei oder vier Operanden sind ebenfalls
+erlaubt.
+
+39
+00:03:07,146 --> 00:03:09,413
+Hier lohnt sich ein genauer Blick.
+
+40
+00:03:10,235 --> 00:03:15,427
+Das Plus in einfachen Anführungszeichen ist
+wirklich das Pluszeichen unserer
+
+41
+00:03:15,452 --> 00:03:20,508
+Eingabe. Das Plus direkt hinter dem Regelnamen
+bedeutet dagegen
+
+42
+00:03:20,533 --> 00:03:25,957
+mindestens eine Wiederholung. Ebenso bedeutet
+Sternchen außerhalb von
+
+43
+00:03:25,982 --> 00:03:29,240
+Anführungszeichen beliebig oft, auch keinmal.
+
+44
+00:03:30,072 --> 00:03:35,246
+Ein Fragezeichen bedeutet optional, also
+nullmal oder einmal.
+
+45
+00:03:36,063 --> 00:03:39,009
+Das sind Mengenangaben für Grammatikteile.
+
+46
+00:03:40,771 --> 00:03:43,418
+Der senkrechte Strich bedeutet oder.
+
+47
+00:03:44,254 --> 00:03:48,762
+Eine eform darf also eine Addition oder ein
+Zahlen-Token sein.
+
+48
+00:03:49,580 --> 00:03:54,922
+Die Lexer-Regel INT beschreibt eine oder
+mehrere Ziffern zwischen null und
+
+49
+00:03:54,947 --> 00:03:59,731
+neun. Dadurch kann eine Zahl wie zweiundvierzig
+als ein
+
+50
+00:03:59,756 --> 00:04:02,539
+zusammenhängendes Token erkannt werden.
+
+51
+00:04:03,370 --> 00:04:08,205
+Eine alleinstehende Klammer wäre dagegen keine
+vollständige eform.
+
+52
+00:04:09,979 --> 00:04:15,262
+Die WS-Regel erkennt Leerzeichen, Tabulatoren
+und Zeilenumbrüche.
+
+53
+00:04:16,084 --> 00:04:21,290
+Der Zusatz skip sagt dem Lexer, dass er daraus
+kein normales Token an den
+
+54
+00:04:21,315 --> 00:04:26,508
+Parser weitergeben soll. So kann unsere
+Addition mit oder ohne
+
+55
+00:04:26,533 --> 00:04:29,207
+zusätzliche Abstände geschrieben werden.
+
+56
+00:04:30,038 --> 00:04:35,203
+Wir müssen nicht in jeder Parser-Regel erneut
+erwähnen, wo Leerzeichen erlaubt
+
+57
+00:04:35,228 --> 00:04:35,810
+sind.
+
+58
+00:04:37,563 --> 00:04:41,799
+Hinter einer Alternative kann ein Name mit
+einer Raute stehen.
+
+59
+00:04:42,635 --> 00:04:46,967
+Das ist ein Label, also eine Bezeichnung dieser
+Variante.
+
+60
+00:04:47,798 --> 00:04:52,121
+AddExpr bezeichnet die Additionsalternative,
+intLit die
+
+61
+00:04:52,146 --> 00:04:57,556
+Zahlenalternative. ANTLR kann daraus passende
+Kontextklassen
+
+62
+00:04:57,581 --> 00:05:02,379
+und Visitor-Methoden erzeugen. Das Label ist
+keine neue
+
+63
+00:05:02,404 --> 00:05:06,899
+Parser-Regel, die wir beliebig an anderer
+Stelle aufrufen könnten.
+
+64
+00:05:08,646 --> 00:05:11,823
+Drei Namensarten darfst du auseinanderhalten.
+
+65
+00:05:12,658 --> 00:05:15,903
+Eform ist eine aufrufbare Parser-Regel.
+
+66
+00:05:16,721 --> 00:05:20,700
+Ein Name nach der Raute bezeichnet eine ihrer
+Alternativen.
+
+67
+00:05:21,531 --> 00:05:26,827
+Ein Name vor einem Gleichheitszeichen kann ein
+einzelnes Element markieren,
+
+68
+00:05:26,925 --> 00:05:28,825
+etwa den linken Ausdruck.
+
+69
+00:05:29,656 --> 00:05:34,916
+Wenn wir Alternativen einer Regel mit Labels
+versehen, versehen wir alle ihre
+
+70
+00:05:34,941 --> 00:05:36,909
+Alternativen mit Labels.
+
+71
+00:05:38,646 --> 00:05:43,915
+Betrachte noch einmal den Teil eform, gefolgt
+von eform mit Plus.
+
+72
+00:05:44,751 --> 00:05:48,471
+Wie viele Operanden braucht die Addition
+mindestens?
+
+73
+00:05:49,289 --> 00:05:53,879
+Überlege dabei getrennt: Wie viel verlangt das
+erste eform?
+
+74
+00:05:54,697 --> 00:05:57,588
+Wie viel verlangt die Wiederholung mit Plus?
+
+75
+00:05:58,406 --> 00:06:02,973
+Eine Addition mit nur einem Operanden soll in
+diesem kleinen Beispiel nicht
+
+76
+00:06:02,998 --> 00:06:04,355
+akzeptiert werden.
+
+77
+00:06:11,104 --> 00:06:14,309
+Das erste eform verlangt einen Operanden.
+
+78
+00:06:15,144 --> 00:06:18,960
+Das eform mit Plus verlangt mindestens einen
+weiteren.
+
+79
+00:06:19,791 --> 00:06:23,104
+Insgesamt brauchen wir also mindestens zwei.
+
+80
+00:06:23,935 --> 00:06:27,153
+Der Ausdruck mit zwei und drei passt.
+
+81
+00:06:27,970 --> 00:06:30,957
+Der Ausdruck mit nur zwei passt nicht.
+
+82
+00:06:31,788 --> 00:06:37,293
+Unäres Minus würde deshalb eine eigene
+Alternative benötigen, in der nach dem
+
+83
+00:06:37,318 --> 00:06:40,318
+Minus nur ein einziger Ausdruck verlangt wird.
+
+84
+00:06:42,104 --> 00:06:46,767
+Aus der Grammatik kann ANTLR Lexer, Parser und
+mit entsprechender
+
+85
+00:06:46,792 --> 00:06:52,124
+Generierungsoption Visitor-Klassen erzeugen.
+Der Parser baut
+
+86
+00:06:52,149 --> 00:06:54,837
+einen Parse-Tree mit Grammatikstruktur.
+
+87
+00:06:55,668 --> 00:07:00,467
+Er berechnet dadurch noch kein Ergebnis und
+erzeugt auch nicht automatisch
+
+88
+00:07:00,492 --> 00:07:05,870
+unsere AddExpr-Objekte. Dafür schreiben wir
+einen AST-Builder.
+
+89
+00:07:06,687 --> 00:07:12,283
+Vorher klären wir, wie der Lexer bei
+konkurrierenden Token-Regeln entscheidet.

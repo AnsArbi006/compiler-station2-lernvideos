@@ -1,0 +1,455 @@
+1
+00:00:03,354 --> 00:00:08,778
+Du hast gefragt, ob man bei vielen Zahlen
+einzelne Zweierpaare bildet oder das
+
+2
+00:00:08,803 --> 00:00:13,619
+Zwischenergebnis immer weiterverwendet. Für die
+mehrstellige
+
+3
+00:00:13,644 --> 00:00:17,161
+Subtraktion in Ell Int gilt die zweite
+Möglichkeit.
+
+4
+00:00:17,978 --> 00:00:22,627
+Wir beginnen mit der ersten Zahl und ziehen die
+weiteren Zahlen nacheinander
+
+5
+00:00:22,652 --> 00:00:27,623
+ab. Jetzt bauen wir dazu auch den passenden
+Syntaxbaum.
+
+6
+00:00:29,354 --> 00:00:33,061
+Wir starten klein mit zwanzig, fünf und drei.
+
+7
+00:00:33,897 --> 00:00:37,522
+Der erste Rechenschritt nimmt zwanzig minus
+fünf.
+
+8
+00:00:38,340 --> 00:00:43,555
+Das ergibt fünfzehn. Wir bilden dabei noch
+keine zweite,
+
+9
+00:00:43,625 --> 00:00:48,641
+unabhängige Zweiergruppe. Die Drei wartet, bis
+das erste
+
+10
+00:00:48,666 --> 00:00:54,143
+Ergebnis feststeht. Diese Reihenfolge ist eine
+festgelegte Regel
+
+11
+00:00:54,168 --> 00:00:55,348
+unserer Sprache.
+
+12
+00:00:57,104 --> 00:00:59,724
+Nun verwenden wir die fünfzehn weiter.
+
+13
+00:01:00,560 --> 00:01:04,144
+Von diesem bisherigen Ergebnis ziehen wir drei
+ab.
+
+14
+00:01:04,962 --> 00:01:07,976
+Fünfzehn minus drei ergibt zwölf.
+
+15
+00:01:08,807 --> 00:01:14,176
+Als Klammerung schreiben wir deshalb: erst
+zwanzig minus fünf, dann minus
+
+16
+00:01:14,201 --> 00:01:19,081
+drei. Die Klammer macht sichtbar, dass das
+gesamte erste
+
+17
+00:01:19,106 --> 00:01:22,337
+Ergebnis links in die nächste Rechnung eingeht.
+
+18
+00:01:24,104 --> 00:01:27,309
+Mit fünf Zahlen läuft genau dasselbe weiter.
+
+19
+00:01:28,144 --> 00:01:31,498
+Zwanzig minus fünf ergibt fünfzehn.
+
+20
+00:01:32,329 --> 00:01:34,718
+Minus drei ergibt zwölf.
+
+21
+00:01:35,535 --> 00:01:37,938
+Minus zwei ergibt zehn.
+
+22
+00:01:38,755 --> 00:01:41,240
+Minus fünf ergibt fünf.
+
+23
+00:01:42,071 --> 00:01:46,769
+Jede weitere Zahl wird einmal vom aktuellen
+Ergebnis abgezogen.
+
+24
+00:01:47,601 --> 00:01:51,905
+Die Operanden bleiben dabei in ihrer
+ursprünglichen Reihenfolge.
+
+25
+00:01:52,736 --> 00:01:56,661
+Es entstehen keine voneinander getrennten
+Zahlenpaare.
+
+26
+00:01:58,438 --> 00:02:03,395
+Würden wir zuerst fünf minus drei rechnen,
+bekämen wir zwei.
+
+27
+00:02:04,216 --> 00:02:07,624
+Zwanzig minus diese Zwei ergibt achtzehn.
+
+28
+00:02:08,456 --> 00:02:10,709
+Das ist eine andere Rechnung.
+
+29
+00:02:11,526 --> 00:02:15,917
+Der Unterschied zwischen zwölf und achtzehn
+zeigt, dass die Gruppierung
+
+30
+00:02:15,942 --> 00:02:21,510
+wichtig ist. Bei Subtraktion dürfen wir
+Klammern nicht beliebig verschieben,
+
+31
+00:02:21,730 --> 00:02:24,160
+selbst wenn dieselben Zahlen vorkommen.
+
+32
+00:02:25,938 --> 00:02:29,713
+Unsere Eingabeschreibweise erlaubt viele
+Operanden.
+
+33
+00:02:30,548 --> 00:02:35,441
+Der Subtraktionsknoten im abstrakten Syntaxbaum
+hat trotzdem genau zwei
+
+34
+00:02:35,466 --> 00:02:37,529
+Kinder: links und rechts.
+
+35
+00:02:38,360 --> 00:02:41,347
+Binär bedeutet hier genau zweistellig.
+
+36
+00:02:42,178 --> 00:02:47,113
+Wir brauchen also mehrere solcher Zweierknoten,
+um einen Ausdruck mit drei
+
+37
+00:02:47,138 --> 00:02:49,459
+oder mehr Operanden darzustellen.
+
+38
+00:02:50,276 --> 00:02:53,888
+Die zusätzliche Struktur entsteht durch
+Verschachtelung.
+
+39
+00:02:55,646 --> 00:03:00,739
+Beim Baumaufbau legen wir zunächst Zahlenknoten
+für zwanzig und fünf an.
+
+40
+00:03:01,561 --> 00:03:06,124
+Dann erzeugen wir einen Subtraktionsknoten, der
+beide verbindet.
+
+41
+00:03:06,941 --> 00:03:10,227
+Links hängt zwanzig, rechts hängt fünf.
+
+42
+00:03:11,044 --> 00:03:14,412
+Dieser Teilbaum beschreibt den ersten
+Rechenschritt.
+
+43
+00:03:15,229 --> 00:03:20,906
+Wir speichern seine Struktur, ohne beim Bauen
+bereits fünfzehn auszurechnen.
+
+44
+00:03:21,737 --> 00:03:25,064
+Rechnen und Strukturaufbau bleiben getrennt.
+
+45
+00:03:26,813 --> 00:03:28,916
+Jetzt kommt die Drei hinzu.
+
+46
+00:03:29,752 --> 00:03:33,119
+Wir erzeugen einen neuen Subtraktionsknoten.
+
+47
+00:03:33,950 --> 00:03:37,725
+Sein linkes Kind ist der komplette bisherige
+Baum.
+
+48
+00:03:38,543 --> 00:03:41,896
+Sein rechtes Kind ist der Zahlenknoten drei.
+
+49
+00:03:42,727 --> 00:03:45,021
+Der neue Knoten wird die Wurzel.
+
+50
+00:03:45,852 --> 00:03:51,072
+Dadurch ist festgehalten: Erst die linke
+Teilrechnung, dann davon drei
+
+51
+00:03:51,097 --> 00:03:51,951
+abziehen.
+
+52
+00:03:53,688 --> 00:03:57,653
+Du kannst diesen Baum auch wieder als Lispy
+Text schreiben.
+
+53
+00:03:58,488 --> 00:04:03,912
+Aus der kurzen Form Minus, zwanzig, fünf, drei
+wird eine äußere
+
+54
+00:04:03,937 --> 00:04:08,749
+Subtraktion mit der inneren Subtraktion zwanzig
+minus fünf als erstem
+
+55
+00:04:08,774 --> 00:04:14,206
+Operand. Jede Operation hat jetzt genau zwei
+Operanden.
+
+56
+00:04:15,037 --> 00:04:19,437
+Beide Schreibweisen bedeuten in unserer Sprache
+dieselbe Rechnung.
+
+57
+00:04:21,188 --> 00:04:26,217
+Eine bequeme Schreibweise, die wir in eine
+einfachere Grundform übersetzen
+
+58
+00:04:26,242 --> 00:04:28,930
+können, nennt man syntaktischen Zucker.
+
+59
+00:04:29,765 --> 00:04:33,486
+Das Entfernen dieser Bequemlichkeit heißt
+Desugaring.
+
+60
+00:04:34,303 --> 00:04:39,641
+Hier wird die mehrstellige Operation in mehrere
+binäre Operationen übersetzt.
+
+61
+00:04:40,472 --> 00:04:45,488
+Wir fügen damit keine neue Rechenart hinzu,
+sondern stellen denselben
+
+62
+00:04:45,513 --> 00:04:48,024
+Inhalt mit weniger Grundformen dar.
+
+63
+00:04:49,771 --> 00:04:54,882
+Damit unser Programm den Baum aufbauen kann,
+braucht es eine Stelle für das
+
+64
+00:04:54,907 --> 00:04:57,771
+bisherige Zwischenergebnis des Aufbaus.
+
+65
+00:04:58,607 --> 00:05:01,132
+Diese Variable nennen wir result.
+
+66
+00:05:01,949 --> 00:05:05,249
+Ein solcher Sammelplatz heißt auch Akkumulator.
+
+67
+00:05:06,080 --> 00:05:11,200
+Hier enthält er ausdrücklich einen Baum, keinen
+berechneten Zahlenwert.
+
+68
+00:05:12,031 --> 00:05:15,697
+Am Anfang steckt darin nur der erste Operand.
+
+69
+00:05:17,438 --> 00:05:21,511
+Nach dem Start zeigt result auf den
+Zahlenknoten zwanzig.
+
+70
+00:05:22,333 --> 00:05:27,064
+Bei der Fünf ersetzen wir result durch einen
+Subtraktionsknoten aus dem alten
+
+71
+00:05:27,089 --> 00:05:28,676
+result und der Fünf.
+
+72
+00:05:29,507 --> 00:05:32,290
+Bei der Drei tun wir dasselbe nochmals.
+
+73
+00:05:33,108 --> 00:05:36,529
+Immer wird der bisherige Baum links eingesetzt.
+
+74
+00:05:37,347 --> 00:05:41,475
+Dieses Zusammenfassen von links nennt man Links
+Faltung.
+
+75
+00:05:43,229 --> 00:05:48,068
+Für die Addition verwenden wir dieselbe
+Aufbauregel, aber jeweils einen
+
+76
+00:05:48,093 --> 00:05:53,503
+Additionsknoten. Java kann das mit einer
+Reduktion ausdrücken.
+
+77
+00:05:54,321 --> 00:05:59,268
+Die gezeigte Zeile fasst einen sequentiellen
+Strom von Operanden schrittweise
+
+78
+00:05:59,293 --> 00:06:04,133
+zusammen. Der Konstruktorverweis erzeugt
+jeweils einen neuen
+
+79
+00:06:04,158 --> 00:06:08,829
+Additionsknoten aus dem bisherigen Baum und dem
+nächsten Operanden.
+
+80
+00:06:09,647 --> 00:06:14,740
+Es ist weiterhin Baumaufbau, keine Addition von
+Ergebniswerten.
+
+81
+00:06:16,479 --> 00:06:21,042
+Eine solche Reduktion allein garantiert noch
+nicht zwei Operanden.
+
+82
+00:06:21,864 --> 00:06:26,961
+Wenn die Liste nur ein Element enthält, kann
+sie dieses einfach unverändert
+
+83
+00:06:26,986 --> 00:06:32,677
+zurückgeben. Deshalb muss die Syntaxprüfung die
+Mindestanzahl sichern.
+
+84
+00:06:33,495 --> 00:06:38,003
+Außerdem prüfen wir die Gruppierung besonders
+gut mit Subtraktion.
+
+85
+00:06:38,834 --> 00:06:43,239
+Eine kleine Addition kann einen falschen Baum
+durch dasselbe Ergebnis
+
+86
+00:06:43,264 --> 00:06:43,954
+verdecken.
+
+87
+00:06:45,729 --> 00:06:50,510
+Betrachte Minus, dreißig, acht, zwei, eins.
+
+88
+00:06:51,345 --> 00:06:53,789
+Beginne mit dreißig minus acht.
+
+89
+00:06:54,606 --> 00:06:58,381
+Nimm dann das Ergebnis als neuen linken
+Operanden.
+
+90
+00:06:59,212 --> 00:07:04,291
+Welche Zahl erhältst du nach dem Abziehen der
+Zwei und anschließend der Eins?
+
+91
+00:07:05,122 --> 00:07:10,138
+Überlege außerdem, welcher Operand am Ende das
+rechte Kind der äußersten
+
+92
+00:07:10,163 --> 00:07:11,519
+Subtraktion ist.
+
+93
+00:07:18,271 --> 00:07:21,856
+Dreißig minus acht ergibt zweiundzwanzig.
+
+94
+00:07:22,691 --> 00:07:27,553
+Minus zwei ergibt zwanzig, minus eins ergibt
+neunzehn.
+
+95
+00:07:28,370 --> 00:07:32,240
+Die Eins ist das rechte Kind der äußersten
+Subtraktion.
+
+96
+00:07:33,072 --> 00:07:36,330
+Links steht der gesamte zuvor aufgebaute Baum.
+
+97
+00:07:37,148 --> 00:07:41,466
+Damit können wir auch viele Operanden als
+Zweierknoten darstellen.
+
+98
+00:07:42,283 --> 00:07:47,095
+Als Nächstes trennen wir diese Beschreibung
+sauber von dem Wert, der beim
+
+99
+00:07:47,120 --> 00:07:48,762
+Ausführen entsteht.

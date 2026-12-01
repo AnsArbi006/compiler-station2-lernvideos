@@ -1,0 +1,410 @@
+1
+00:00:03,354 --> 00:00:08,828
+Stell dir einen Finger vor, der unter dem
+nächsten ungelesenen Zeichen steht.
+
+2
+00:00:09,663 --> 00:00:11,835
+So arbeitet unser Lexer.
+
+3
+00:00:12,639 --> 00:00:15,422
+Der Text selbst bleibt unverändert.
+
+4
+00:00:16,239 --> 00:00:19,457
+Nur die Position unseres Fingers wandert
+weiter.
+
+5
+00:00:20,288 --> 00:00:22,813
+Diese Position nennen wir Cursor.
+
+6
+00:00:23,644 --> 00:00:28,347
+Im Java-Code speichert die Variable current den
+Index dieses nächsten
+
+7
+00:00:28,372 --> 00:00:29,185
+Zeichens.
+
+8
+00:00:30,938 --> 00:00:33,884
+Java zählt die Stellen eines Texts ab null.
+
+9
+00:00:34,706 --> 00:00:39,898
+In unserem Text eins, zwei, Plus, drei steht
+die eins deshalb an
+
+10
+00:00:39,923 --> 00:00:45,224
+Position null, die zwei an Position eins, das
+Plus an Position zwei
+
+11
+00:00:45,249 --> 00:00:47,557
+und die drei an Position drei.
+
+12
+00:00:48,388 --> 00:00:53,594
+Das Beispiel dient nur zum Lexer-Lernen; als
+vollständiges L-Int-Programm ist
+
+13
+00:00:53,619 --> 00:00:55,682
+diese Schreibweise nicht erlaubt.
+
+14
+00:00:57,438 --> 00:01:02,639
+Die Hilfsmethode peek bedeutet ungefähr: kurz
+nachschauen.
+
+15
+00:01:03,461 --> 00:01:07,521
+Sie liest, welches Zeichen gerade unter dem
+Cursor liegt.
+
+16
+00:01:08,339 --> 00:01:10,524
+Sie verschiebt den Cursor nicht.
+
+17
+00:01:11,355 --> 00:01:16,792
+Wenn wir peek dreimal nacheinander aufrufen,
+sehen wir immer noch dieselbe
+
+18
+00:01:16,817 --> 00:01:22,403
+eins. Das ist praktisch, wenn wir erst
+entscheiden wollen, welche Art
+
+19
+00:01:22,428 --> 00:01:23,866
+von Token beginnt.
+
+20
+00:01:25,604 --> 00:01:30,910
+Advance bedeutet weitergehen. Diese Methode
+liefert das aktuelle
+
+21
+00:01:30,935 --> 00:01:34,479
+Zeichen und verschiebt danach den Cursor um
+eine Stelle.
+
+22
+00:01:35,296 --> 00:01:38,324
+Beim ersten Aufruf erhalten wir die eins.
+
+23
+00:01:39,141 --> 00:01:42,182
+Anschließend zeigt der Cursor auf die zwei.
+
+24
+00:01:43,014 --> 00:01:48,111
+Anders als peek verändert advance also
+tatsächlich, wo wir als
+
+25
+00:01:48,136 --> 00:01:49,384
+Nächstes lesen.
+
+26
+00:01:51,146 --> 00:01:55,899
+Wir wollen nicht einzelne Token für jede Ziffer
+einer langen Zahl erzeugen.
+
+27
+00:01:56,735 --> 00:02:01,528
+Sobald eine Ziffer beginnt, lesen wir deshalb
+weitere Ziffern dazu.
+
+28
+00:02:02,360 --> 00:02:07,874
+Dieser Vorgang heißt hier readWhile: Lies
+weiter, solange die Bedingung gilt.
+
+29
+00:02:08,691 --> 00:02:13,992
+Unsere Bedingung lautet: Das nächste Zeichen
+ist eine Ziffer zwischen null
+
+30
+00:02:14,017 --> 00:02:14,884
+und neun.
+
+31
+00:02:16,646 --> 00:02:21,386
+Wir beginnen an Position null und merken uns
+diese Startposition.
+
+32
+00:02:22,207 --> 00:02:25,914
+Die eins ist eine Ziffer, also gehen wir
+weiter.
+
+33
+00:02:26,745 --> 00:02:32,001
+Die zwei ist ebenfalls eine Ziffer, also gehen
+wir erneut weiter.
+
+34
+00:02:32,832 --> 00:02:36,118
+Jetzt zeigt der Cursor auf das Pluszeichen.
+
+35
+00:02:36,949 --> 00:02:38,509
+Das ist keine Ziffer.
+
+36
+00:02:39,327 --> 00:02:44,121
+Wir stoppen und nehmen den Text zwischen Start
+und Cursor: zwölf.
+
+37
+00:02:45,896 --> 00:02:50,405
+Ganz wichtig: Die Zahlenschleife hat das Plus
+nur angesehen.
+
+38
+00:02:51,240 --> 00:02:53,792
+Sie hat es nicht mit advance verbraucht.
+
+39
+00:02:54,610 --> 00:02:57,963
+Der Cursor steht deshalb weiterhin auf dem
+Plus.
+
+40
+00:02:58,781 --> 00:03:03,729
+Beim nächsten Aufruf von nextToken kann der
+Lexer es als eigenes Token
+
+41
+00:03:03,754 --> 00:03:08,389
+erkennen. Würden wir es versehentlich mitlesen,
+fehlte der
+
+42
+00:03:08,414 --> 00:03:10,640
+Rechenoperator später komplett.
+
+43
+00:03:12,396 --> 00:03:15,233
+Beim Pluszeichen ist die Sache kürzer.
+
+44
+00:03:16,069 --> 00:03:18,974
+Wir kennen seine Kategorie sofort.
+
+45
+00:03:19,805 --> 00:03:24,454
+Einmal advance verbraucht genau dieses Zeichen,
+danach liefern wir ein
+
+46
+00:03:24,479 --> 00:03:29,205
+Plus-Token. Anschließend steht der Cursor auf
+der drei.
+
+47
+00:03:30,036 --> 00:03:34,694
+Die nächste Zahlenschleife erzeugt daraus ein
+weiteres Zahlentoken.
+
+48
+00:03:35,525 --> 00:03:39,219
+Noch wurde nichts addiert; wir sammeln nur
+Bausteine.
+
+49
+00:03:40,979 --> 00:03:43,355
+Unser Beispiel hat vier Zeichen.
+
+50
+00:03:44,190 --> 00:03:49,138
+Wenn current den Wert vier erreicht, gibt es an
+dieser Stelle kein weiteres
+
+51
+00:03:49,163 --> 00:03:54,355
+Zeichen. Die Methode isAtEnd prüft deshalb: Ist
+der Cursor
+
+52
+00:03:54,380 --> 00:03:56,946
+mindestens so groß wie die Textlänge?
+
+53
+00:03:57,777 --> 00:04:02,535
+Erst danach dürfen wir entscheiden, ob Lesen
+noch erlaubt ist oder ob das
+
+54
+00:04:02,560 --> 00:04:04,718
+Endsignal erzeugt werden muss.
+
+55
+00:04:06,479 --> 00:04:11,260
+Manche Hilfsmethoden liefern am Ende ein
+besonderes Schutzzeichen,
+
+56
+00:04:11,479 --> 00:04:17,002
+beispielsweise das Nullzeichen. Das ist nicht
+die Ziffer null und auch
+
+57
+00:04:17,027 --> 00:04:20,394
+kein Zeichen, das der Benutzer eingetippt hat.
+
+58
+00:04:21,212 --> 00:04:25,884
+Es signalisiert nur intern: Hier gibt es nichts
+mehr zu lesen.
+
+59
+00:04:26,715 --> 00:04:32,134
+Das öffentliche Endsignal in der Tokenliste
+bleibt das separate E-O-F-Token.
+
+60
+00:04:33,896 --> 00:04:39,297
+Lookahead heißt Vorausschau. Manchmal reicht
+das aktuelle Zeichen
+
+61
+00:04:39,322 --> 00:04:44,718
+nicht. Soll ein Lexer zum Beispiel einfaches
+Gleich und doppeltes Gleich
+
+62
+00:04:44,743 --> 00:04:47,811
+unterscheiden, schaut er ein Zeichen weiter.
+
+63
+00:04:48,642 --> 00:04:54,120
+Peek mit Abstand eins betrachtet diese nächste
+Stelle, ohne den Cursor zu
+
+64
+00:04:54,145 --> 00:04:59,115
+bewegen. Dieses Zusatzbeispiel erweitert
+unseren Blick;
+
+65
+00:04:59,158 --> 00:05:02,105
+Gleichzeichen gehören noch nicht zu L-Int.
+
+66
+00:05:03,896 --> 00:05:08,948
+Die Methode scan startet mit dem Eingabetext
+und setzt current auf null.
+
+67
+00:05:09,783 --> 00:05:14,007
+Danach fragt sie nextToken wiederholt nach dem
+nächsten Baustein.
+
+68
+00:05:14,824 --> 00:05:20,370
+NextToken überspringt zuerst unwichtige
+Zeichen, prüft das Ende und erkennt
+
+69
+00:05:20,395 --> 00:05:22,947
+dann Zahl, Operator oder Klammer.
+
+70
+00:05:23,778 --> 00:05:28,767
+Sobald ein E-O-F-Token zurückkommt, ist die
+vollständige Tokenliste
+
+71
+00:05:28,792 --> 00:05:29,537
+fertig.
+
+72
+00:05:31,271 --> 00:05:36,722
+Unser Cursor steht im Text zwölf Plus drei auf
+dem Pluszeichen, also an
+
+73
+00:05:36,747 --> 00:05:41,998
+Position zwei. Wir rufen zuerst peek auf und
+danach
+
+74
+00:05:42,023 --> 00:05:46,463
+einmal advance. Wo steht der Cursor
+anschließend?
+
+75
+00:05:47,281 --> 00:05:50,431
+Und welches Zeichen hat advance zurückgegeben?
+
+76
+00:05:51,246 --> 00:05:53,268
+Überlege mit dem Fingerbild.
+
+77
+00:05:54,088 --> 00:05:57,333
+Erst schauen, dann genau einen Schritt gehen.
+
+78
+00:06:04,104 --> 00:06:09,632
+Peek liefert das Pluszeichen, lässt die
+Position aber unverändert.
+
+79
+00:06:10,454 --> 00:06:15,320
+Advance liefert ebenfalls das Pluszeichen und
+schiebt current von zwei auf
+
+80
+00:06:15,345 --> 00:06:19,799
+drei. Jetzt ist die Ziffer drei als Nächstes
+dran.
+
+81
+00:06:20,617 --> 00:06:23,903
+Wir haben den Operator genau einmal verbraucht.
+
+82
+00:06:24,707 --> 00:06:29,084
+Diese Unterscheidung verhindert, dass Zeichen
+verloren gehen oder
+
+83
+00:06:29,109 --> 00:06:31,919
+versehentlich doppelt verarbeitet werden.
+
+84
+00:06:33,688 --> 00:06:36,240
+Merke dir drei kleine Werkzeuge.
+
+85
+00:06:37,062 --> 00:06:42,345
+Peek schaut, advance geht weiter, isAtEnd
+erkennt die Grenze.
+
+86
+00:06:43,176 --> 00:06:46,720
+Eine Schleife bündelt mehrere Ziffern zu einer
+Zahl.
+
+87
+00:06:47,551 --> 00:06:50,782
+Der Lexer arbeitet auf Zeichenpositionen.
+
+88
+00:06:51,600 --> 00:06:57,032
+Später bekommt der Parser einen eigenen Cursor,
+der über ganze Token läuft.
+
+89
+00:06:57,863 --> 00:07:01,842
+Diese zwei Zeiger dürfen wir nicht miteinander
+verwechseln.

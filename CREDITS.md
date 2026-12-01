@@ -1,0 +1,36 @@
+# Quellen und Produktion
+
+## Fachliche Grundlage
+
+Compilerbau, Bachelor, Wintersemester 2026: [Compiler-CampusMinden/CB-Vorlesung-Bachelor-W26](https://github.com/Compiler-CampusMinden/CB-Vorlesung-Bachelor-W26), von **BC George, Carsten Gips und contributors**. Lizenz laut README: [Creative Commons Attribution–ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Geprüfter Repository-Stand: `23e614e553adf9fdf4feb33326de7953aae756b4`, abgerufen am 30.11.2026. Die verwendeten Originalkapitel liegen unter `sources/course/`.
+
+- Vorlesung 1, 09.11.: `lecture/02-lint/01-lint.md`, `02-grammar.md`, `03-interpreter.md`.
+- Vorlesung 2, 16.11.: `lecture/02-lint/04-lexer.md`, `05-rdparser.md`, `homework/sheet03-lint.md`.
+- Vorlesung 3, 23.11.: `lecture/03-lexpr/01-lexpr.md`, `02-precedence.md`, `03-antlr-grammar.md`, `04-antlr-visitor.md`, `homework/sheet04-lexpr.md`.
+
+Bearbeitung: neue deutsche Erklärtexte, vereinfachte Beispiele, zusätzliche Zwischenschritte, Übungen und eigens gezeichnete Diagramme. Die fachliche Lernaufbereitung und ihre Texte/Diagramme werden ebenfalls unter CC BY-SA 4.0 bereitgestellt. Sie sind keine offiziellen Vorlesungsaufzeichnungen und enthalten keine Stimme oder Abbildung der Lehrenden. Gegenüber dem früheren Materialarchiv wurde die aktuelle Position der Hilfsmethode `asInt` in `InterpreterLint` berücksichtigt.
+
+## Lemo-Opuscar
+
+[lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar), Lemomo/LemoLab, geprüfter Stand `439b98af08b04400f8fd8a8dd19cd773c0c96532`.
+
+Verwendet wurden der Produktionsablauf (Treatment, eigener visueller Stil, Audio vor Bild, reproduzierbare Ausgabe und Qualitätsprüfung) sowie tatsächlich der Code aus `core/tts/tts_zh.py` für Audio-Decodierung und Plausibilitätsprüfung. Die Datei wird unverändert im lokalen Produktionsarchiv unter `vendor/lemo-opuscar/` mitgeliefert. Die Erweiterung in `produce.py` ergänzt deutsche Sprache, Wortzeitmarken, Untertitel, Kapitel und Stapelproduktion. Der projektspezifische Bildrenderer wurde mit Pillow und FFmpeg erstellt, wie vom Lemo-Workflow für einen eigenen Stack vorgesehen.
+
+Der verwendete Code steht unter MIT; die ursprüngliche Lizenzübersicht und Lizenztexte liegen im lokalen Produktionsarchiv in `vendor/lemo-opuscar/`. Es wurden keine Demo-Filme, fremden Figuren, Logos, Demo-Stimmen oder fremden Musikdateien übernommen. Der Produktionsstil ist ein eigener Projektstil mit einer digitalen Lerntafel.
+
+## Sprache, Bilder und Werkzeuge
+
+- Synthetische deutsche Stimme: Microsoft Edge TTS, `de-DE-KatjaNeural`, Sprechtempo `-8%`, über das freie Python-Paket `edge-tts`. Die Stimme ist künstlich erzeugt.
+- Diagramme und Texttafeln: projektspezifischer Python-Renderer, Pillow.
+- Video und Audio: FFmpeg; H.264, 1920×1080, 24 fps, AAC. Lautheit auf ungefähr −16 LUFS normalisiert.
+- Schriften: lokal vorhandenes Arial und Menlo. Schriftdateien werden nicht weitergegeben.
+- Untertitel: Wortzeitmarken der Synthese mit wiederhergestellter Interpunktion. Eingebrannt im Film, zusätzlich separat als SRT zum Bearbeiten.
+- Sprachstichprobe: lokal vorhandenes whisper.cpp mit mehrsprachigem Modell. Das ist eine Stichprobe, keine komplette Prüfung jeder gesprochenen Minute.
+
+Keine Musik oder externen Bildbestände. Die Videothek funktioniert lokal ohne Konten, externe Skripte oder Netzwerkanfragen.
+
+## Übungsbereich
+
+45 neu formulierte Übungsaufgaben und Musterlösungen orientieren sich an den oben genannten Kurskapiteln und Blatt 3/4. Sie wurden am 01.12.2026 ergänzt. Die fachliche Aufbereitung steht ebenfalls unter CC BY-SA 4.0. Praktische Entwürfe werden vom Lernenden selbst anhand der Musterlösung bewertet; es erfolgt keine Codeausführung.

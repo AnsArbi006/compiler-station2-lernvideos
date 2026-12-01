@@ -1,0 +1,277 @@
+{
+  "lecture": 3,
+  "date": "23.11.2026",
+  "video": 4,
+  "count": 9,
+  "title": "Vorrang mit einer gestuften Grammatik bauen",
+  "duration": 430.16666666666663,
+  "scenes": [
+    {
+      "heading": "Eine Grammatik als Bauanleitung",
+      "narration": "Eine Grammatik beschreibt, aus welchen Teilen gültige Eingaben zusammengesetzt sein dürfen. Heute bauen wir eine Grammatik für die gewohnte Schreibweise mit Operatoren zwischen den Zahlen. Unser Ziel ist ganz konkret: Eins plus zwei mal drei soll einen Baum ergeben, in dem zwei mal drei zusammengehört. Dafür verteilen wir Aufgaben auf drei Stufen.",
+      "kind": "flow",
+      "items": [
+        "expr: Addition und Subtraktion",
+        "term: Multiplikation und Division",
+        "atom: Zahl, Vorzeichen oder Klammer"
+      ],
+      "caption": "Jede Stufe übernimmt eine klar begrenzte Aufgabe.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 28.583333333333332,
+      "speech_end": 31.018
+    },
+    {
+      "heading": "Die drei Namen verstehen",
+      "narration": "Expr ist kurz für Ausdruck. Term nennen wir hier eine Teilrechnung, die Multiplikation und Division zusammenhält. Atom ist der kleinste Baustein dieser Einteilung: zum Beispiel eine Zahl. Die Namen allein erzeugen noch keine Bedeutung. Entscheidend ist, welche Regel welche andere Regel aufruft. Expr verwendet term, und term verwendet atom.",
+      "kind": "cards",
+      "items": [
+        "expr → verwendet ganze terms",
+        "term → verwendet ganze atoms",
+        "atom → erkennt die Grundbausteine"
+      ],
+      "caption": "Die Struktur der Regeln erzeugt den Vorrang.",
+      "index": 1,
+      "start": 31.583333333333332,
+      "duration": 31.833333333333332,
+      "speech_end": 62.86533333333333
+    },
+    {
+      "heading": "Die vollständige Bauanleitung",
+      "narration": "Hier steht die gesamte Grammatik. Lies sie zunächst von oben nach unten. Ein Programm enthält einen Ausdruck und danach das Eingabeende. Ein Ausdruck enthält mindestens einen term. Ein term enthält mindestens ein atom. Ein atom kann eine Zahl, ein Minus vor einem atom oder eine geklammerte vollständige Rechnung sein.",
+      "kind": "code",
+      "items": [
+        "EOF bedeutet Eingabeende",
+        "| bedeutet eine Alternative",
+        "* bedeutet beliebig oft, auch keinmal"
+      ],
+      "caption": "Diese vier Regeln beschreiben unsere Ausdruckssprache.",
+      "code": [
+        "program ::= expr EOF",
+        "expr ::= term (('+'|'-') term)*",
+        "term ::= atom (('*'|'/') atom)*",
+        "atom ::= '-' atom",
+        "       | INT",
+        "       | '(' expr ')'"
+      ],
+      "index": 2,
+      "start": 63.416666666666664,
+      "duration": 29.083333333333332,
+      "speech_end": 91.91466666666666
+    },
+    {
+      "heading": "Wiederholung langsam lesen",
+      "narration": "Betrachten wir nur die expr-Regel. Zuerst brauchen wir einen term. Danach darf eine Gruppe beliebig oft wiederholt werden. Jede solche Gruppe besteht aus Plus oder Minus und einem weiteren term. Das Sternchen außerhalb der Anführungszeichen bedeutet hier Wiederholung. Es ist kein Multiplikationszeichen aus unserem Eingabetext, sondern ein Zeichen unserer Grammatikbeschreibung.",
+      "kind": "code",
+      "items": [
+        "Ein term ist Pflicht",
+        "Danach: Operator und nächster term",
+        "Die Wiederholung darf auch leer bleiben"
+      ],
+      "caption": "Ein einzelner term ist bereits ein vollständiger expr.",
+      "code": [
+        "expr ::= term (('+'|'-') term)*",
+        "// Beispiel: term + term - term",
+        "// Auch erlaubt: nur term"
+      ],
+      "index": 3,
+      "start": 92.5,
+      "duration": 32.5,
+      "speech_end": 124.43
+    },
+    {
+      "heading": "Welche Teile gehören zusammen?",
+      "narration": "Jetzt zerlegen wir eins plus zwei mal drei minus vier. Die expr-Stufe sieht drei ganze terms: zuerst eins, danach zwei mal drei und schließlich vier. Sie zerlegt die mittlere Multiplikation nicht selbst. Diese Aufgabe gehört zur term-Stufe. So bleibt die Multiplikation als ein gemeinsamer Operand der Addition zusammen.",
+      "kind": "expression",
+      "items": [
+        "1 + 2 * 3 - 4",
+        "expr sieht: [1] + [2 * 3] - [4]",
+        "term bearbeitet innen: 2 * 3"
+      ],
+      "caption": "Die obere Stufe arbeitet mit fertigen Teilrechnungen.",
+      "tokens": [
+        "1",
+        "+",
+        "[2 * 3]",
+        "-",
+        "4"
+      ],
+      "active": 2,
+      "index": 4,
+      "start": 125.0,
+      "duration": 27.958333333333332,
+      "speech_end": 152.394
+    },
+    {
+      "heading": "Der Parser geht nach unten",
+      "narration": "Ein rekursiv absteigender Parser kann diese Stufen als Methoden umsetzen. ParseExpr fragt zunächst parseTerm. ParseTerm fragt parseAtom. Für die erste Eins liefert parseAtom einen Zahlenknoten. Weil als Nächstes Plus kommt, ist dieser term fertig. Die Kontrolle geht zurück zur expr-Stufe, die das Plus behandeln darf.",
+      "kind": "flow",
+      "items": [
+        "parseExpr → parseTerm → parseAtom",
+        "atom erkennt 1",
+        "term endet vor +",
+        "expr übernimmt +"
+      ],
+      "caption": "Jede Methode verbraucht nur die Zeichen ihrer Zuständigkeit.",
+      "index": 5,
+      "start": 152.95833333333334,
+      "duration": 30.0,
+      "speech_end": 182.39233333333334
+    },
+    {
+      "heading": "Die Multiplikation bleibt im term",
+      "narration": "Nach dem Plus fordert parseExpr einen weiteren vollständigen term an. Dieser beginnt mit der Zwei. Nun folgt ein Sternchen, also bleibt parseTerm zuständig. Es liest die Drei und baut einen MulExpr-Knoten. Erst beim folgenden Minus endet dieser term. ParseExpr erhält die gesamte Multiplikation als einen einzigen rechten Operanden.",
+      "kind": "flow",
+      "items": [
+        "parseTerm liest 2",
+        "Dann * und 3",
+        "Ergebnis: MulExpr(2, 3)",
+        "Beim folgenden − zurück zu parseExpr"
+      ],
+      "caption": "Der stärkere Operator wird auf der tieferen Stufe verarbeitet.",
+      "index": 6,
+      "start": 182.95833333333334,
+      "duration": 31.0,
+      "speech_end": 213.40033333333335
+    },
+    {
+      "heading": "Die Kette als Baum aufbauen",
+      "narration": "Die Wiederholung liefert zunächst eine Folge von Operanden und Operatoren. Für einen binären AST müssen wir daraus ausdrücklich einen Baum bauen. Wir speichern den ersten term als bisheriges Ergebnis. Beim Plus bauen wir AddExpr aus diesem Ergebnis und dem nächsten term. Beim Minus wird dieser bisherige Baum das linke Kind eines neuen SubExpr.",
+      "kind": "code",
+      "items": [
+        "Start: 1",
+        "Nach +: Add(1, Mul(2, 3))",
+        "Nach −: Sub(Add(1, Mul(2, 3)), 4)"
+      ],
+      "caption": "Links-Faltung macht aus der Folge einen links gruppierten Baum.",
+      "code": [
+        "result = parseTerm();",
+        "while (next is + or -) {",
+        "  op = consume();",
+        "  right = parseTerm();",
+        "  result = binary(op, result, right);",
+        "}",
+        "return result;"
+      ],
+      "index": 7,
+      "start": 213.95833333333334,
+      "duration": 29.916666666666668,
+      "speech_end": 243.29633333333334
+    },
+    {
+      "heading": "Das Ergebnis nachvollziehen",
+      "narration": "Den fertigen Baum führt anschließend der Interpreter aus. Zuerst liefert zwei mal drei den Wert sechs. Die Addition von eins und sechs ergibt sieben. Danach folgt die äußere Subtraktion von vier und ergibt drei. Die Links-Faltung und die Grammatikstufen erfüllen unterschiedliche Aufgaben: Die Stufen regeln den Vorrang, die Faltung die Gruppierung innerhalb einer Stufe.",
+      "kind": "flow",
+      "items": [
+        "2 * 3 = 6",
+        "1 + 6 = 7",
+        "7 - 4 = 3",
+        "Stufen: Vorrang · Faltung: Gruppierung"
+      ],
+      "caption": "Beide Regeln müssen im fertigen AST zusammenpassen.",
+      "index": 8,
+      "start": 243.875,
+      "duration": 31.25,
+      "speech_end": 274.557
+    },
+    {
+      "heading": "Was macht eine öffnende Klammer?",
+      "narration": "Wenn parseAtom eine öffnende Klammer sieht, darf innen wieder eine ganze Rechnung stehen. Deshalb ruft es parseExpr auf. Danach erwartet es die schließende Klammer. Als Ergebnis reicht es den inneren AST weiter. Ein eigener Klammerknoten ist dafür nicht nötig: Die gewünschte Gruppierung steckt schon in der Form des inneren Baums.",
+      "kind": "flow",
+      "items": [
+        "( 1 + 2 ) * 3",
+        "atom ruft innen parseExpr auf",
+        "atom erwartet anschließend )",
+        "Der innere AST wird weitergegeben"
+      ],
+      "caption": "Klammern starten innen wieder bei der vollständigen Ausdrucksregel.",
+      "index": 9,
+      "start": 275.125,
+      "duration": 27.875,
+      "speech_end": 302.423
+    },
+    {
+      "heading": "Unäres Minus bindet eng",
+      "narration": "Beim unären Minus ruft parseAtom wieder parseAtom auf. Dadurch umfasst das Vorzeichen genau den folgenden eng gebundenen Baustein. Bei minus eins plus zwei entsteht zunächst null minus eins. Das Plus bleibt für die äußere expr-Stufe übrig. Würden wir stattdessen nach dem Minus parseExpr aufrufen, könnte versehentlich die ganze Summe negiert werden.",
+      "kind": "compare",
+      "items": [
+        "Richtig: atom ::= '-' atom",
+        "−1 + 2 → (0 − 1) + 2 = 1",
+        "Zu weit: '-' expr → −(1 + 2) = −3"
+      ],
+      "caption": "Nach unärem Minus wird ein atom gelesen, kein ganzer expr.",
+      "index": 10,
+      "start": 303.0,
+      "duration": 31.333333333333332,
+      "speech_end": 333.778
+    },
+    {
+      "heading": "Jetzt du: eine Divisionskette",
+      "narration": "Wende dieselbe Idee auf acht geteilt durch vier geteilt durch zwei an. Alle drei Zahlen gehören zu einem term, weil nur Divisionen dazwischenstehen. Der Baum wird von links aufgebaut. Welche beiden Werte verbindet der erste Divisionsknoten? Und was wird danach zum linken Kind des zweiten Divisionsknotens?",
+      "kind": "quiz",
+      "items": [
+        "8 / 4 / 2",
+        "Erster Knoten: Div(?, ?)",
+        "Zweiter Knoten: Div(bisheriger Baum, ?)"
+      ],
+      "caption": "Verfolge die Links-Faltung innerhalb der term-Stufe.",
+      "pause_seconds": 5,
+      "index": 11,
+      "start": 334.3333333333333,
+      "duration": 31.708333333333332,
+      "speech_end": 360.47933333333333
+    },
+    {
+      "heading": "So wächst der Baum nach links",
+      "narration": "Der erste Divisionsknoten verbindet acht und vier. Dieser ganze Knoten wird anschließend das linke Kind des zweiten Divisionsknotens. Rechts kommt die Zwei dazu. Beim Auswerten rechnen wir deshalb acht durch vier gleich zwei und danach zwei durch zwei gleich eins. Eine flache Folge wurde so in einen eindeutig gruppierten Baum umgewandelt.",
+      "kind": "tree",
+      "items": [
+        "Zuerst: Div(8, 4)",
+        "Dann: Div(Div(8, 4), 2)",
+        "Ergebnis: 1"
+      ],
+      "caption": "Der bisherige Baum bleibt als linkes Kind erhalten.",
+      "tree": {
+        "label": "DivExpr",
+        "children": [
+          {
+            "label": "DivExpr",
+            "children": [
+              {
+                "label": "8"
+              },
+              {
+                "label": "4"
+              }
+            ]
+          },
+          {
+            "label": "2"
+          }
+        ]
+      },
+      "index": 12,
+      "start": 366.04166666666663,
+      "duration": 27.958333333333332,
+      "speech_end": 393.41166666666663
+    },
+    {
+      "heading": "Das Eingabeende mitprüfen",
+      "narration": "Eine letzte Kleinigkeit verhindert versteckte Reste: Unsere Startregel endet mit EOF. Nach einem vollständigen Ausdruck dürfen also keine weiteren normalen Tokens übrig bleiben. Die Eingabe eins plus zwei, gefolgt von einer zusätzlichen Drei, muss beanstandet werden. Damit haben wir eine klare Struktur für einen handgeschriebenen Parser. Dieselben Regeln können wir anschließend ANTLR geben.",
+      "kind": "compare",
+      "items": [
+        "program ::= expr EOF",
+        "1 + 2 → vollständig gültig",
+        "1 + 2 3 → unerlaubter Rest",
+        "Nächster Schritt: Parser aus Grammatik erzeugen"
+      ],
+      "caption": "Eine vollständige Startregel verlangt auch das Eingabeende.",
+      "index": 13,
+      "start": 393.99999999999994,
+      "duration": 33.166666666666664,
+      "speech_end": 426.6019999999999
+    }
+  ],
+  "slug": "vorlesung-3-video-04",
+  "build_signature": "d99ef9be7382d63f1d22adc5b1db9f7a567077f3a62a64710f0f485530072e02"
+}

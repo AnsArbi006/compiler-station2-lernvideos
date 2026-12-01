@@ -1,0 +1,251 @@
+{
+  "lecture": 2,
+  "date": "16.11.2026",
+  "video": 3,
+  "count": 8,
+  "title": "Whitespace und Kommentare überspringen",
+  "duration": 442.87499999999994,
+  "scenes": [
+    {
+      "heading": "Nicht alles ist eine Anweisung",
+      "narration": "Ein Programm enthält oft zusätzliche Abstände und Kommentare für Menschen. Für unsere Rechnung sind diese Teile unwichtig. Der Lexer muss sie trotzdem lesen, damit er zum nächsten nützlichen Zeichen gelangt. Wir schauen deshalb auf eine Hilfsmethode namens skipIrrelevant. Übersetzt heißt das ungefähr: Überspringe, was hier keine Bedeutung trägt.",
+      "kind": "compare",
+      "items": [
+        "(+ 1 2)",
+        "(  +   1   2  )"
+      ],
+      "caption": "Abstände verändern diese L-Int-Rechnung nicht.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 29.916666666666668,
+      "speech_end": 32.361999999999995
+    },
+    {
+      "heading": "Was zählt als Whitespace?",
+      "narration": "Whitespace ist ein Sammelbegriff für Leerraum. Dazu gehören normale Leerzeichen, Tabulatoren und Zeilenumbrüche. Ein Tabulator ist der größere Sprung, den du mit der Tab-Taste erzeugst. In L-Int dürfen diese Zeichen zwischen den Bausteinen stehen, ohne selbst als Token beim Parser anzukommen. Das gilt nicht automatisch für jede Programmiersprache.",
+      "kind": "cards",
+      "items": [
+        "Leerzeichen: Abstand zwischen Zeichen",
+        "Tabulator: Einrückung",
+        "Zeilenumbruch: nächste Zeile"
+      ],
+      "caption": "In L-Int wird dieser Leerraum übersprungen.",
+      "index": 1,
+      "start": 32.91666666666667,
+      "duration": 29.583333333333332,
+      "speech_end": 61.94266666666667
+    },
+    {
+      "heading": "Überspringen heißt weitergehen",
+      "narration": "Wenn wir Leerraum überspringen, löschen wir nichts aus dem ursprünglichen Text. Unser Cursor geht einfach weiter, und wir erzeugen dafür kein Token. Bei zwei Leerzeichen vor einer öffnenden Klammer verbraucht advance zuerst das erste Leerzeichen, dann das zweite. Danach bleibt der Cursor auf der Klammer stehen.",
+      "kind": "flow",
+      "items": [
+        "␠ ␠ ( + 1 2 )",
+        "advance, advance → Stopp vor „(“"
+      ],
+      "caption": "Der Quelltext bleibt unverändert.",
+      "index": 2,
+      "start": 62.5,
+      "duration": 24.958333333333332,
+      "speech_end": 86.87
+    },
+    {
+      "heading": "Kommentare beginnen mit zwei Semikolons",
+      "narration": "In unserer Lispy-Sprache beginnt ein Zeilenkommentar mit zwei Semikolons direkt hintereinander. Alles danach gehört bis zum Zeilenende zum Kommentar. Der Text erklärt etwas für Menschen. Er soll nicht ausgeführt werden. Die zwei Semikolons müssen gemeinsam erkannt werden; ein einzelnes Semikolon ist noch kein solcher Kommentaranfang.",
+      "kind": "code",
+      "items": [
+        ";; startet einen Zeilenkommentar",
+        "Kommentar endet am Zeilenende"
+      ],
+      "caption": "Zwei Semikolons kennzeichnen den Kommentar.",
+      "code": [
+        ";; zwei Zahlen addieren",
+        "(+ 1 2)"
+      ],
+      "index": 3,
+      "start": 87.45833333333333,
+      "duration": 28.333333333333332,
+      "speech_end": 115.21233333333333
+    },
+    {
+      "heading": "Zwei Zeichen ansehen",
+      "narration": "Der Lexer steht zunächst auf dem ersten Semikolon. Er schaut mit peek auf dieses Zeichen und mit peek eins auf das folgende. Nur wenn beide Semikolons sind, beginnt der Kommentar. Diese Vorausschau arbeitet auf einzelnen Zeichen. Wir haben hier noch keine Parser-Token und auch keinen Rechenbaum.",
+      "kind": "compare",
+      "items": [
+        "peek() = „;“",
+        "peek(1) = „;“",
+        "zusammen: Kommentarstart „;;“"
+      ],
+      "caption": "Für den Kommentarstart brauchen wir zwei Zeichen.",
+      "index": 4,
+      "start": 115.79166666666666,
+      "duration": 26.458333333333332,
+      "speech_end": 141.69766666666666
+    },
+    {
+      "heading": "Den Kommentar entlanggehen",
+      "narration": "Sobald der Kommentarstart feststeht, bewegt sich der Cursor nach rechts. Er verbraucht die Semikolons und anschließend den Kommentartext. Vor dem Zeilenumbruch oder am Eingabeende stoppt diese innere Schleife. Für die gelesenen Wörter entsteht kein Zahlen-, Operator- oder Namenstoken. Sie bleiben vollständig innerhalb des Kommentars.",
+      "kind": "flow",
+      "items": [
+        ";; nur eine Erklärung ↵",
+        "Cursor läuft bis zum Zeilenumbruch"
+      ],
+      "caption": "Kommentartext erzeugt keine normalen Token.",
+      "index": 5,
+      "start": 142.25,
+      "duration": 28.666666666666668,
+      "speech_end": 170.364
+    },
+    {
+      "heading": "Nach dem Kommentar kommt noch Leerraum",
+      "narration": "Ein übersprungener Kommentar bedeutet nicht automatisch, dass als Nächstes schon eine Rechnung kommt. Häufig folgt zuerst ein Zeilenumbruch, dann eine Einrückung oder ein weiterer Kommentar. Deshalb muss skipIrrelevant wiederholt prüfen. Nach jedem übersprungenen Teil beginnt die Entscheidung erneut am jetzt aktuellen Zeichen.",
+      "kind": "code",
+      "items": [
+        "Kommentar → Zeilenumbruch → Kommentar",
+        "erst danach beginnt ein echtes Token"
+      ],
+      "caption": "Überspringen braucht eine äußere Wiederholung.",
+      "code": [
+        ";; erster Kommentar",
+        "   ;; zweiter Kommentar",
+        "(+ 1 2)"
+      ],
+      "index": 6,
+      "start": 170.91666666666666,
+      "duration": 26.916666666666668,
+      "speech_end": 197.27866666666665
+    },
+    {
+      "heading": "Die Entscheidung als Ablauf",
+      "narration": "Unsere Schleife stellt nacheinander drei Fragen. Ist das Eingabeende erreicht? Dann stoppen. Steht hier Leerraum? Dann ein Zeichen weitergehen und erneut prüfen. Beginnen hier zwei Semikolons? Dann den Kommentar überspringen und erneut prüfen. Trifft nichts zu, gehört das aktuelle Zeichen zum nächsten echten Token, und wir verlassen die Schleife.",
+      "kind": "flow",
+      "items": [
+        "Ende? → stoppen",
+        "Leerraum? → advance und erneut prüfen",
+        "Kommentar? → bis Zeilenende und erneut prüfen",
+        "sonst → nächstes Token beginnt hier"
+      ],
+      "caption": "Wir wiederholen, bis etwas Relevantes beginnt.",
+      "index": 7,
+      "start": 197.83333333333331,
+      "duration": 32.916666666666664,
+      "speech_end": 230.1953333333333
+    },
+    {
+      "heading": "Ein Kommentar ganz am Ende",
+      "narration": "Betrachte einen Text, der nur aus einem Kommentar besteht und keinen abschließenden Zeilenumbruch hat. Der Cursor erreicht irgendwann trotzdem das Textende. Die Kommentar-Schleife muss diese Grenze prüfen. Danach liefert nextToken das künstliche E-O-F-Token. Ohne Endprüfung könnte das Programm sonst über das Ende hinauslesen oder in einer Schleife hängen bleiben.",
+      "kind": "expression",
+      "items": [
+        ";; Kommentar ohne Zeilenumbruch",
+        "Ergebnis der Tokenisierung: EOF"
+      ],
+      "caption": "Auch ohne letzte neue Zeile endet ein Kommentar sicher.",
+      "index": 8,
+      "start": 230.74999999999997,
+      "duration": 30.583333333333332,
+      "speech_end": 260.76
+    },
+    {
+      "heading": "Fortschritt oder Stopp",
+      "narration": "Jede Runde einer überspringenden Schleife muss entweder den Cursor vorwärts bewegen oder aufhören. Das ist unsere Fortschrittsregel. Wenn eine Runde weder ein Zeichen verbraucht noch stoppt, sieht sie danach exakt dieselbe Situation erneut. Dann wiederholt sie sich endlos. Dieses einfache Prüfbild hilft auch bei späteren Parser-Schleifen.",
+      "kind": "compare",
+      "items": [
+        "gut: Zeichen verbrauchen oder stoppen",
+        "gefährlich: gleiche Position erneut ohne Änderung"
+      ],
+      "caption": "Eine Schleife muss Fortschritt machen oder enden.",
+      "index": 9,
+      "start": 261.3333333333333,
+      "duration": 28.083333333333332,
+      "speech_end": 288.8473333333333
+    },
+    {
+      "heading": "Ein unbekanntes Zeichen",
+      "narration": "Was passiert bei einem At-Zeichen mitten in unserer Rechnung? Es passt zu keiner erlaubten Tokenart. Die einfachste Strategie ist eine klare Fehlermeldung und Abbruch. Dazu können wir die Position speichern, damit die Meldung auf die richtige Stelle zeigt. Kommentare zu überspringen bedeutet nicht, beliebige unbekannte Zeichen stillschweigend zu ignorieren.",
+      "kind": "code",
+      "items": [
+        "@ ist kein erlaubtes L-Int-Zeichen",
+        "Meldung: unbekanntes Zeichen an dieser Position"
+      ],
+      "caption": "Ungültige Zeichen verdienen eine erkennbare Fehlermeldung.",
+      "code": [
+        "(+ 12 @ 3)",
+        "      ^"
+      ],
+      "index": 10,
+      "start": 289.41666666666663,
+      "duration": 29.833333333333332,
+      "speech_end": 318.68266666666665
+    },
+    {
+      "heading": "Andere Fehlerstrategien einordnen",
+      "narration": "Es gibt auch den Panic Mode: Der Lexer meldet den Fehler und sucht hinter dem störenden Zeichen weiter. Andere Ansätze versuchen, einzelne Zeichen einzufügen, zu entfernen oder zu ersetzen. Das sind bewusst gewählte Reparaturstrategien. Der Lexer kennt die Absicht des Menschen nicht zuverlässig. Für unseren ersten Interpreter ist verständliches Abbrechen völlig sinnvoll.",
+      "kind": "table",
+      "items": [
+        "Abbruch → Fehler melden und stoppen",
+        "Panic Mode → melden und vorwärts suchen",
+        "Reparatur → mögliche Änderung vermuten"
+      ],
+      "caption": "Fehlerkorrektur muss eine ausdrücklich gewählte Regel sein.",
+      "index": 11,
+      "start": 319.24999999999994,
+      "duration": 31.291666666666668,
+      "speech_end": 349.95599999999996
+    },
+    {
+      "heading": "Welche Token bleiben übrig?",
+      "narration": "Jetzt verbinden wir Leerraum und Kommentare. Oben steht ein Kommentar. Darunter steht die Addition von eins und zwei, mit zusätzlichen Abständen. Hinter der Rechnung steht ein weiterer Kommentar. Welche sinnvollen Token kommen beim Parser an? Du kennst schon alle Regeln: Kommentartext und Leerraum erzeugen hier keine Token.",
+      "kind": "quiz",
+      "items": [
+        ";; Start",
+        "( + 1 2 ) ;; Ende",
+        "Welche Token bleiben für den Parser?"
+      ],
+      "caption": "Blende nur Leerraum und Kommentare aus.",
+      "pause_seconds": 5,
+      "index": 12,
+      "start": 350.54166666666663,
+      "duration": 34.208333333333336,
+      "speech_end": 379.1836666666666
+    },
+    {
+      "heading": "Die Token nach dem Aufräumen",
+      "narration": "Übrig bleiben die öffnende Klammer, Plus, die eins, die zwei und die schließende Klammer. Dazu kommt das künstliche Endsignal. Beide Kommentare und alle Abstände wurden vom Cursor durchlaufen, ohne eigene Token zu erzeugen. Der Parser sieht dadurch die gleiche Liste wie bei einer knapp geschriebenen Addition ohne Kommentare.",
+      "kind": "flow",
+      "items": [
+        "LPAREN → PLUS → INT „1“",
+        "INT „2“ → RPAREN → EOF"
+      ],
+      "caption": "Kommentare ändern diese Rechnung nicht.",
+      "tokens": [
+        "(",
+        "+",
+        "1",
+        "2",
+        ")",
+        "EOF"
+      ],
+      "index": 13,
+      "start": 384.74999999999994,
+      "duration": 26.833333333333332,
+      "speech_end": 411.01599999999996
+    },
+    {
+      "heading": "Die Grenze des Lexers",
+      "narration": "Der Lexer erkennt Formen im Text, aber keine Gedanken. In einer Sprache mit Namen könnte fi zum Beispiel ein erlaubter Name sein, obwohl jemand vielleicht if schreiben wollte. Dieses allgemeine Beispiel gehört noch nicht zu L-Int. Merke dir vor allem: Zeichen erkennen, Unwichtiges überspringen und unbekannte Zeichen verständlich melden sind unterschiedliche Aufgaben.",
+      "kind": "compare",
+      "items": [
+        "bekannte Form → Token bilden",
+        "Leerraum oder Kommentar → überspringen",
+        "unbekanntes Zeichen → Fehlerstrategie"
+      ],
+      "caption": "Der Lexer entscheidet anhand von Regeln, nicht anhand vermuteter Absicht.",
+      "index": 14,
+      "start": 411.58333333333326,
+      "duration": 28.291666666666668,
+      "speech_end": 439.3133333333333
+    }
+  ],
+  "slug": "vorlesung-2-video-03",
+  "build_signature": "c90540e876710ea9bc6253690a836f988a4eed74c39e80a87475e80683882789"
+}

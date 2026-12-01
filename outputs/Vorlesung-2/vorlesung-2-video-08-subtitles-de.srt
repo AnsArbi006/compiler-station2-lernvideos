@@ -1,0 +1,452 @@
+1
+00:00:03,354 --> 00:00:07,252
+Bisher stand der Operator in L-Int vor seinen
+Operanden.
+
+2
+00:00:08,087 --> 00:00:11,359
+Jetzt wechseln wir zur kleinen Sprache C-Int.
+
+3
+00:00:12,190 --> 00:00:16,903
+Hier stehen Operatoren zwischen den Zahlen, wie
+du es vom Rechnen kennst.
+
+4
+00:00:17,734 --> 00:00:23,017
+Sieben minus zwei wird als sieben,
+Minuszeichen, zwei geschrieben.
+
+5
+00:00:23,848 --> 00:00:28,057
+Wir ändern zunächst die Schreibweise, nicht die
+Mathematik.
+
+6
+00:00:29,813 --> 00:00:35,195
+C-Int ist eine kleine C-ähnliche Übungssprache,
+kein vollständiges C plus
+
+7
+00:00:35,220 --> 00:00:40,739
+plus. Unser aktueller Ausschnitt enthält ganze
+Zahlen, Plus,
+
+8
+00:00:40,795 --> 00:00:46,110
+Minus und Klammern. Unser Java-Programm liest
+und berechnet diese
+
+9
+00:00:46,135 --> 00:00:51,558
+Sprache. Die Schreibweise erinnert an C, aber
+der Interpreter
+
+10
+00:00:51,583 --> 00:00:54,516
+muss deshalb nicht selbst in C geschrieben
+sein.
+
+11
+00:00:56,271 --> 00:01:01,545
+Die L-Int-Rechnung Minus mit der Summe aus eins
+und zwei als erstem Operand
+
+12
+00:01:01,570 --> 00:01:06,735
+und drei als zweitem Operand wird in C-Int als
+geklammerte Summe eins plus
+
+13
+00:01:06,760 --> 00:01:09,584
+zwei, danach minus drei geschrieben.
+
+14
+00:01:10,419 --> 00:01:14,561
+Beide Texte meinen erst die Summe und danach
+die Subtraktion.
+
+15
+00:01:15,392 --> 00:01:19,860
+Beide dürfen deshalb zum gleichen abstrakten
+Syntaxbaum führen.
+
+16
+00:01:21,604 --> 00:01:26,267
+Wenn beide Parser denselben Baumtyp erzeugen,
+kann der Interpreter
+
+17
+00:01:26,292 --> 00:01:31,665
+weiterarbeiten wie bisher. Er muss nicht
+wissen, ob der ursprüngliche
+
+18
+00:01:31,690 --> 00:01:34,718
+Operator vorn oder in der Mitte stand.
+
+19
+00:01:35,535 --> 00:01:38,373
+Der Baum hält die Bedeutung bereits fest.
+
+20
+00:01:39,190 --> 00:01:44,410
+Lexer und Parser passen wir an die neue
+Schreibweise an; die Auswertung von
+
+21
+00:01:44,435 --> 00:01:47,843
+Add- und Sub-Knoten bleibt grundsätzlich
+dieselbe.
+
+22
+00:01:49,604 --> 00:01:52,415
+Unsere Regel beginnt bei einem Ausdruck.
+
+23
+00:01:53,250 --> 00:01:56,454
+Ein Ausdruck besteht zunächst aus einem Atom.
+
+24
+00:01:57,285 --> 00:02:02,745
+Danach dürfen beliebig oft Plus oder Minus und
+ein weiteres Atom folgen.
+
+25
+00:02:03,576 --> 00:02:08,986
+Atom ist hier der Name für einen einfachen
+Bestandteil: entweder eine Zahl
+
+26
+00:02:09,011 --> 00:02:12,079
+oder einen vollständig geklammerten Ausdruck.
+
+27
+00:02:12,910 --> 00:02:16,957
+Der Stern bedeutet wieder: null oder mehr
+Wiederholungen.
+
+28
+00:02:18,729 --> 00:02:23,401
+Die Eingabe zweiundvierzig passt bereits zu
+dieser Grammatik.
+
+29
+00:02:24,236 --> 00:02:27,889
+ParseExpr ruft zuerst parseAtom auf.
+
+30
+00:02:28,707 --> 00:02:33,650
+ParseAtom erkennt ein Zahlentoken und baut
+einen Zahlenknoten.
+
+31
+00:02:34,467 --> 00:02:39,927
+Danach folgt kein Plus und kein Minus, also
+läuft die Wiederholung nullmal.
+
+32
+00:02:40,758 --> 00:02:43,324
+Ganz außen erwarten wir E O F.
+
+33
+00:02:44,141 --> 00:02:48,528
+Eine Rechnung muss deshalb nicht zwingend einen
+Operator enthalten.
+
+34
+00:02:50,313 --> 00:02:54,794
+Bei sieben minus zwei liest parseExpr zuerst
+die sieben.
+
+35
+00:02:55,630 --> 00:03:01,148
+Dann erkennt es Minus, verbraucht das Token und
+liest die zwei als nächstes
+
+36
+00:03:01,173 --> 00:03:05,301
+Atom. Daraus baut es einen Sub-Knoten.
+
+37
+00:03:06,119 --> 00:03:09,975
+Bei einem Plus würde es entsprechend einen Add-
+Knoten bauen.
+
+38
+00:03:10,793 --> 00:03:16,134
+Der bisherige Baum ist dabei immer das linke
+Kind, das neu gelesene Atom das
+
+39
+00:03:16,159 --> 00:03:16,864
+rechte.
+
+40
+00:03:18,604 --> 00:03:23,059
+Für sieben minus zwei minus eins wiederholt
+sich der gleiche Schritt.
+
+41
+00:03:23,880 --> 00:03:27,275
+Zuerst entsteht der Baum sieben minus zwei.
+
+42
+00:03:28,106 --> 00:03:33,557
+Danach kommt ein neuer Sub-Knoten hinzu, der
+den bisherigen Baum links und
+
+43
+00:03:33,582 --> 00:03:35,237
+die eins rechts erhält.
+
+44
+00:03:36,068 --> 00:03:39,856
+Wir rechnen also fünf minus eins und bekommen
+vier.
+
+45
+00:03:40,688 --> 00:03:45,798
+Die Schleife realisiert genau die Linksfaltung,
+die wir zuvor kennengelernt
+
+46
+00:03:45,823 --> 00:03:46,405
+haben.
+
+47
+00:03:48,188 --> 00:03:53,720
+Bei Klammer auf, eins plus zwei, Klammer zu
+erkennt parseAtom keine
+
+48
+00:03:53,745 --> 00:03:56,487
+Zahl, sondern eine öffnende Klammer.
+
+49
+00:03:57,309 --> 00:04:01,709
+Es verbraucht sie und ruft parseExpr für den
+Inhalt auf.
+
+50
+00:04:02,526 --> 00:04:07,239
+Danach verlangt es die schließende Klammer und
+gibt den inneren Baum zurück.
+
+51
+00:04:08,056 --> 00:04:12,488
+Die Klammer wird dadurch zur Struktur, nicht zu
+einem zusätzlichen
+
+52
+00:04:12,513 --> 00:04:13,733
+Rechenoperator.
+
+53
+00:04:15,521 --> 00:04:19,377
+Zwei minus sieben ergibt auch in C-Int minus
+fünf.
+
+54
+00:04:20,199 --> 00:04:25,174
+Trotzdem erlaubt unsere aktuelle Grammatik noch
+kein vorangestelltes einzelnes
+
+55
+00:04:25,199 --> 00:04:26,719
+Minus vor einer Zahl.
+
+56
+00:04:27,550 --> 00:04:31,651
+Der Text Minus fünf allein wäre deshalb noch
+nicht gültig.
+
+57
+00:04:32,468 --> 00:04:37,797
+Ein negatives Rechenergebnis ist etwas anderes
+als eine Grammatikregel für
+
+58
+00:04:37,822 --> 00:04:43,041
+einen einstelligen Minusoperator. Diese
+Erweiterung könnten wir
+
+59
+00:04:43,066 --> 00:04:45,183
+später gezielt hinzufügen.
+
+60
+00:04:46,938 --> 00:04:49,354
+Auch die Kommentare passen wir an.
+
+61
+00:04:50,176 --> 00:04:54,535
+In C-Int beginnt ein Zeilenkommentar mit zwei
+Schrägstrichen.
+
+62
+00:04:55,352 --> 00:05:00,500
+Wie zuvor läuft er bis zum Zeilenende oder bis
+zum Ende der Eingabe.
+
+63
+00:05:01,317 --> 00:05:04,603
+Unser Lexer benötigt dafür Zeichen-Vorausschau.
+
+64
+00:05:05,434 --> 00:05:10,327
+Zwei Semikolons gehören zur bisherigen Lispy-
+Schreibweise und sind nicht
+
+65
+00:05:10,352 --> 00:05:13,611
+automatisch der Kommentarstart der neuen
+Sprache.
+
+66
+00:05:15,396 --> 00:05:19,293
+Für diesen Übungsschritt schreiben wir Lexer
+und Parser selbst.
+
+67
+00:05:20,115 --> 00:05:25,335
+Ein Parsergenerator ist ein Werkzeug, das
+solchen Code aus Grammatikregeln
+
+68
+00:05:25,360 --> 00:05:30,031
+erzeugen kann. Dieses Werkzeug nehmen wir hier
+noch nicht.
+
+69
+00:05:30,849 --> 00:05:36,363
+Gerade die eigene Umsetzung zeigt dir, wie
+Zeichen-Cursor, Token-Cursor,
+
+70
+00:05:36,582 --> 00:05:41,173
+Methodenaufrufe und Baumaufbau tatsächlich
+zusammenspielen.
+
+71
+00:05:41,990 --> 00:05:46,363
+Die sichtbaren Helfermethoden sind deshalb Teil
+des Lernziels.
+
+72
+00:05:48,146 --> 00:05:52,193
+Unsere Tests müssen jetzt echten C-Int-Text
+verwenden.
+
+73
+00:05:53,028 --> 00:05:58,302
+Für Subtraktion testen wir sieben minus zwei
+mit dem Ergebnis fünf und zwei
+
+74
+00:05:58,327 --> 00:06:01,382
+minus sieben mit dem Ergebnis minus fünf.
+
+75
+00:06:02,213 --> 00:06:06,531
+Dazu kommen eine einzelne Zahl, Klammern und
+Kommentare.
+
+76
+00:06:07,362 --> 00:06:12,405
+Eine fehlende Schlussklammer oder zusätzliche
+Zahl soll weiterhin einen Fehler
+
+77
+00:06:12,430 --> 00:06:17,419
+ergeben. Alte Lispy-Klammerformen passen nicht
+unverändert
+
+78
+00:06:17,444 --> 00:06:18,189
+hierher.
+
+79
+00:06:19,938 --> 00:06:22,340
+Wir übersetzen noch eine Rechnung.
+
+80
+00:06:23,162 --> 00:06:28,626
+In L-Int steht Minus, dann zehn und dann die
+geklammerte Summe aus drei
+
+81
+00:06:28,651 --> 00:06:34,088
+und fünf. Wie muss der C-Int-Text aussehen,
+damit dieselbe
+
+82
+00:06:34,113 --> 00:06:39,523
+Baumstruktur entsteht? Achte darauf, dass die
+Summe gemeinsam
+
+83
+00:06:39,548 --> 00:06:41,502
+der rechte Operand bleibt.
+
+84
+00:06:42,333 --> 00:06:46,203
+Die Klammern sichern hier genau diese
+Zusammengehörigkeit.
+
+85
+00:06:52,938 --> 00:06:58,275
+Richtig ist zehn minus Klammer auf, drei plus
+fünf, Klammer zu.
+
+86
+00:06:59,110 --> 00:07:03,266
+Zuerst ergibt die Summe acht, danach erhalten
+wir zwei.
+
+87
+00:07:04,097 --> 00:07:09,194
+Ohne die Klammer würde unsere links faltende
+Regel zunächst zehn minus drei
+
+88
+00:07:09,219 --> 00:07:11,228
+und danach plus fünf bilden.
+
+89
+00:07:12,059 --> 00:07:17,523
+Das ergäbe zwölf. Gleiche Zahlen und Operatoren
+reichen
+
+90
+00:07:17,548 --> 00:07:20,535
+also nicht; auch die Gruppierung muss stimmen.
+
+91
+00:07:22,313 --> 00:07:27,165
+Zum Vergleich kann ein echtes C-plus-plus-
+Programm die gleiche Infix-Rechnung
+
+92
+00:07:27,190 --> 00:07:32,686
+ausgeben. Ein C-plus-plus-Compiler übersetzt
+dieses Programm in eine
+
+93
+00:07:32,711 --> 00:07:38,375
+ausführbare Datei. Unser Java-Interpreter geht
+einen anderen Weg:
+
+94
+00:07:38,581 --> 00:07:43,184
+Er liest C-Int, baut den Baum und berechnet
+dessen Wert direkt.
+
+95
+00:07:44,002 --> 00:07:49,208
+Damit hast du den Kern dieses Termins erreicht:
+vom Zeichen über Token und
+
+96
+00:07:49,233 --> 00:07:52,288
+Grammatik bis zur überprüften Auswertung.

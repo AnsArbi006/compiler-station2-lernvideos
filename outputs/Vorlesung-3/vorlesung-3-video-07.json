@@ -1,0 +1,280 @@
+{
+  "lecture": 3,
+  "date": "23.11.2026",
+  "video": 7,
+  "count": 9,
+  "title": "Direkte Linksrekursion und Vorrang in ANTLR",
+  "duration": 465.625,
+  "scenes": [
+    {
+      "heading": "Eine zweite Möglichkeit für Vorrang",
+      "narration": "Wir haben Vorrang bereits mit den Stufen expr, term und atom beschrieben. ANTLR vier bietet für geeignete Ausdrucksregeln noch eine andere Möglichkeit: direkte Linksrekursion. Damit können einige Regeln kürzer aussehen. Wir schauen langsam darauf, was dieser Begriff bedeutet und warum die Reihenfolge bestimmter Alternativen hier tatsächlich die Bindungsstärke beeinflusst.",
+      "kind": "compare",
+      "items": [
+        "Gestuft: expr → term → atom",
+        "Alternative: direkte Linksrekursion in ANTLR 4",
+        "Ziel bleibt derselbe passende Rechenbaum"
+      ],
+      "caption": "Unterschiedliche Grammatiken können dieselbe Bedeutung ausdrücken.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 30.5,
+      "speech_end": 32.938
+    },
+    {
+      "heading": "Linksrekursion am kleinen Beispiel",
+      "narration": "Betrachte eine Regel, die sagt: Ein expr kann aus einem expr, einem Pluszeichen und einem weiteren expr bestehen. Rechts vom Doppelpunkt beginnt sie sofort wieder mit demselben Regelnamen. Das heißt direkte Linksrekursion. Direkt bedeutet: Es liegt keine andere Regel dazwischen. Links bedeutet: Der erneute Aufruf steht am Anfang der Alternative.",
+      "kind": "code",
+      "items": [
+        "expr beginnt seine Alternative mit expr",
+        "Direkt: kein Umweg über eine andere Regel",
+        "Links: erneuter Aufruf ganz vorn"
+      ],
+      "caption": "Die Regel verweist gleich am Anfang wieder auf sich selbst.",
+      "code": [
+        "expr : expr '+' expr",
+        "     | INT;"
+      ],
+      "index": 1,
+      "start": 33.5,
+      "duration": 31.75,
+      "speech_end": 64.686
+    },
+    {
+      "heading": "Warum ein einfacher Parser daran scheitert",
+      "narration": "Stell dir einen naiv geschriebenen Parser vor, der diese erste Alternative einfach als Methodenaufrufe übernimmt. ParseExpr ruft sofort wieder parseExpr auf. Dieser Aufruf tut dasselbe. Noch bevor irgendein Eingabezeichen verarbeitet wurde, entstehen weitere Aufrufe. So kommen wir nicht voran. Ein einfacher rekursiv absteigender Parser darf diese Regel deshalb nicht unverändert so ausführen.",
+      "kind": "flow",
+      "items": [
+        "parseExpr",
+        "→ parseExpr",
+        "→ parseExpr",
+        "Noch kein Token verbraucht"
+      ],
+      "caption": "Selbstaufrufe ohne Fortschritt führen bei dieser direkten Umsetzung ins Problem.",
+      "index": 2,
+      "start": 65.25,
+      "duration": 34.666666666666664,
+      "speech_end": 99.34
+    },
+    {
+      "heading": "Was ANTLR anders macht",
+      "narration": "ANTLR vier erkennt geeignete direkt linksrekursive Ausdrucksregeln und formt sie beim Erzeugen des Parsers um. Der erzeugte Code ruft sich deshalb nicht einfach endlos auf dieselbe Weise auf. Dabei kann ANTLR auch Vorrang und Assoziativität berücksichtigen. Das ist eine besondere Fähigkeit dieses Werkzeugs, keine allgemeine Eigenschaft jeder beliebigen Grammatik oder jedes Parsers.",
+      "kind": "flow",
+      "items": [
+        "Direkt linksrekursive Ausdrucksregel",
+        "ANTLR erkennt und transformiert die Regel",
+        "Erzeugter Parser verarbeitet die Eingabe"
+      ],
+      "caption": "ANTLR übernimmt eine passende Umformung der Regel.",
+      "index": 3,
+      "start": 99.91666666666666,
+      "duration": 30.541666666666668,
+      "speech_end": 129.90266666666665
+    },
+    {
+      "heading": "Unser kleiner ANTLR-Ausschnitt",
+      "narration": "Hier sehen wir nur den Parser-Ausschnitt für Zahlen und die vier binären Rechenarten. Die erste rekursive Alternative enthält Mal und Geteilt. Die zweite enthält Plus und Minus. Die letzte erlaubt eine Zahl als Basis. Klammern und unäres Minus lassen wir in diesem kleinen Ausschnitt weg, damit die Vorrangentscheidung klar sichtbar bleibt.",
+      "kind": "code",
+      "items": [
+        "Erste rekursive Gruppe: * und /",
+        "Zweite rekursive Gruppe: + und −",
+        "INT: Ausgangspunkt ohne weiteren Selbstaufruf"
+      ],
+      "caption": "Mehrere Operatorgruppen stehen in getrennten Alternativen.",
+      "code": [
+        "program : expr EOF;",
+        "expr : expr ('*' | '/') expr",
+        "     | expr ('+' | '-') expr",
+        "     | INT;"
+      ],
+      "index": 4,
+      "start": 130.45833333333331,
+      "duration": 28.958333333333332,
+      "speech_end": 158.8603333333333
+    },
+    {
+      "heading": "Die frühere rekursive Alternative bindet stärker",
+      "narration": "Bei dieser ANTLR-Ausdrucksregel hat die frühere linksrekursive Alternative den höheren Vorrang. Deshalb bindet die Gruppe mit Mal und Geteilt stärker als die Gruppe mit Plus und Minus. Die Basisalternative mit INT ist kein zusätzlicher Rechenoperator. Entscheidend ist hier die Reihenfolge der konkurrierenden rekursiven Operatoralternativen.",
+      "kind": "table",
+      "items": [
+        "Weiter oben: * und / → stärker",
+        "Weiter unten: + und − → schwächer",
+        "INT ist die Basisalternative"
+      ],
+      "caption": "Die Reihenfolge der rekursiven Gruppen bildet den Vorrang ab.",
+      "index": 5,
+      "start": 159.41666666666666,
+      "duration": 27.416666666666668,
+      "speech_end": 186.28266666666667
+    },
+    {
+      "heading": "Zwei plus drei mal vier",
+      "narration": "Die Eingabe zwei plus drei mal vier wird dadurch wie erwartet gruppiert. Drei mal vier gehört zusammen und wird zum rechten Kind der Addition. Beim Auswerten liefert die Multiplikation zwölf, anschließend ergibt zwei plus zwölf vierzehn. Im AST steht also wieder Addition oben und die stärker gebundene Multiplikation tiefer darunter.",
+      "kind": "tree",
+      "items": [
+        "2 + (3 * 4)",
+        "3 * 4 = 12",
+        "2 + 12 = 14"
+      ],
+      "caption": "Die kürzere Grammatik soll denselben richtigen Baum ergeben.",
+      "tree": {
+        "label": "AddExpr",
+        "children": [
+          {
+            "label": "2"
+          },
+          {
+            "label": "MulExpr",
+            "children": [
+              {
+                "label": "3"
+              },
+              {
+                "label": "4"
+              }
+            ]
+          }
+        ]
+      },
+      "index": 6,
+      "start": 186.83333333333331,
+      "duration": 28.208333333333332,
+      "speech_end": 214.46733333333333
+    },
+    {
+      "heading": "Gleiche Gruppe bedeutet gleicher Vorrang",
+      "narration": "Mal und Geteilt stehen gemeinsam in einer Alternative. Damit haben sie in diesem Beispiel denselben Vorrang. Für die gezeigten binären Operatoralternativen verwendet ANTLR standardmäßig Linksassoziativität. Acht geteilt durch vier geteilt durch zwei wird daher links gruppiert. Zuerst ergibt acht durch vier zwei, anschließend zwei durch zwei eins.",
+      "kind": "compare",
+      "items": [
+        "* und / stehen in derselben Alternative",
+        "8 / 4 / 2 → (8 / 4) / 2",
+        "Ergebnis: 1"
+      ],
+      "caption": "Gemeinsamer Vorrang und Linksassoziativität gehören beide zur Struktur.",
+      "index": 7,
+      "start": 215.04166666666666,
+      "duration": 30.375,
+      "speech_end": 244.83566666666667
+    },
+    {
+      "heading": "Warum Auslagern hier etwas ändern kann",
+      "narration": "Vielleicht möchten wir alle Operatorzeichen in eine eigene Regel namens operator auslagern. Das sieht aufgeräumt aus. Wenn expr danach aber nur noch eine einzige rekursive Operatoralternative enthält, sieht diese Vorrangtechnik keine getrennten Gruppen mehr. Die verschiedenen Zeichen in der Hilfsregel stellen die vorherigen Vorrangstufen nicht automatisch wieder her.",
+      "kind": "code",
+      "items": [
+        "Nur noch eine rekursive Alternative in expr",
+        "Keine getrennte Mal- und Plus-Stufe mehr",
+        "Die Hilfsregel erzeugt keinen eigenen Operatorvorrang"
+      ],
+      "caption": "Eine scheinbare Vereinfachung kann die Bedeutung verändern.",
+      "code": [
+        "expr : expr operator expr | INT;",
+        "operator : '*' | '/' | '+' | '-';"
+      ],
+      "index": 8,
+      "start": 245.41666666666666,
+      "duration": 29.041666666666668,
+      "speech_end": 273.8906666666667
+    },
+    {
+      "heading": "Der sichtbare Unterschied",
+      "narration": "In dieser ausgelagerten Variante liegen die binären Operatoren auf derselben Stufe. Zwei plus drei mal vier wird dann links gruppiert: Zuerst zwei plus drei gleich fünf, danach fünf mal vier gleich zwanzig. Unser gewünschtes Ergebnis wäre vierzehn. Deshalb prüfen wir nach einer Grammatikänderung nicht nur, ob sie erzeugt werden kann, sondern auch ihre Baumstruktur.",
+      "kind": "compare",
+      "items": [
+        "Getrennte Gruppen: 2 + (3 * 4) = 14",
+        "Eine Gruppe: (2 + 3) * 4 = 20",
+        "Gleiche Eingabe, andere Grammatikstruktur"
+      ],
+      "caption": "Erfolgreiche Codeerzeugung beweist noch keinen richtigen Vorrang.",
+      "index": 9,
+      "start": 274.4583333333333,
+      "duration": 30.166666666666668,
+      "speech_end": 304.0603333333333
+    },
+    {
+      "heading": "Indirekte Linksrekursion erkennen",
+      "narration": "Eine andere Falle ist der Umweg über mehrere Regeln. Wenn expr zuerst expM aufruft und expM seinerseits zuerst expr, landen wir vor dem Lesen eines Tokens wieder am Anfang. Das heißt indirekte Linksrekursion. Diese Form unterstützt ANTLR vier nicht. Wir müssen die Regeln umgestalten, beispielsweise zu einer gestuften Grammatik oder einer geeigneten direkten Form.",
+      "kind": "code",
+      "items": [
+        "expr → expM → expr",
+        "Der Selbstbezug läuft über eine andere Regel",
+        "ANTLR 4 unterstützt diese indirekte Form nicht"
+      ],
+      "caption": "Direkte und indirekte Linksrekursion sind verschieden.",
+      "code": [
+        "expr : expM | INT;",
+        "expM : expr '*' expr;"
+      ],
+      "index": 10,
+      "start": 304.625,
+      "duration": 33.583333333333336,
+      "speech_end": 337.635
+    },
+    {
+      "heading": "Welche Alternative muss oben stehen?",
+      "narration": "Wir wollen wieder die übliche Regel Punkt vor Strich. In unserer direkten ANTLR-Ausdrucksregel gibt es eine rekursive Gruppe für Plus und Minus und eine für Mal und Geteilt. Welche Gruppe muss zuerst stehen? Überlege außerdem, was bei zwei plus drei mal vier passieren würde, wenn wir die beiden Gruppen vertauschen.",
+      "kind": "quiz",
+      "items": [
+        "Gruppe A: expr (+ | −) expr",
+        "Gruppe B: expr (* | /) expr",
+        "Welche Gruppe steht zuerst?"
+      ],
+      "caption": "Die frühere rekursive Operatorgruppe bindet stärker.",
+      "pause_seconds": 5,
+      "index": 11,
+      "start": 338.2083333333333,
+      "duration": 31.791666666666668,
+      "speech_end": 364.42633333333333
+    },
+    {
+      "heading": "Die passende Reihenfolge",
+      "narration": "Die Gruppe mit Mal und Geteilt steht zuerst. Dadurch erhalten wir zwei plus Klammer drei mal vier und damit vierzehn. Bei vertauschter Reihenfolge würde Plus stärker binden. Dann entstünde Klammer zwei plus drei mal vier mit dem Ergebnis zwanzig. Die Position der Alternativen ist hier also Teil der Sprachdefinition und keine bloße Geschmacksfrage.",
+      "kind": "compare",
+      "items": [
+        "Richtig: zuerst * /, danach + −",
+        "2 + (3 * 4) = 14",
+        "Vertauscht: (2 + 3) * 4 = 20"
+      ],
+      "caption": "Die Reihenfolge gehört bei dieser ANTLR-Form zur Bedeutung.",
+      "index": 12,
+      "start": 370.0,
+      "duration": 29.541666666666668,
+      "speech_end": 398.954
+    },
+    {
+      "heading": "Rechtsassoziativität ausdrücklich angeben",
+      "narration": "Manche andere Sprachen benötigen rechtsassoziative Operatoren. Als separates Beispiel betrachten wir Potenzieren: zwei hoch drei hoch zwei soll dann als zwei hoch Klammer drei hoch zwei verstanden werden. ANTLR kann das mit assoc gleich right an der passenden Alternative beschreiben. Potenzieren ist hier nur ein Anschauungsbeispiel und keine neue Funktion unserer L-Expr-Sprache.",
+      "kind": "code",
+      "items": [
+        "Rechtsassoziatives Beispiel: 2 ^ (3 ^ 2)",
+        "Die Eigenschaft wird ausdrücklich markiert",
+        "Potenzieren gehört nicht zu unserer L-Expr-Stufe"
+      ],
+      "caption": "Abweichende Assoziativität muss gezielt angegeben werden.",
+      "code": [
+        "expr : <assoc=right> expr '^' expr",
+        "     | INT;"
+      ],
+      "index": 13,
+      "start": 399.5416666666667,
+      "duration": 30.625,
+      "speech_end": 429.5756666666667
+    },
+    {
+      "heading": "Welche Variante passt zum eigenen Parser?",
+      "narration": "Die gestufte Grammatik und die passende direkt linksrekursive ANTLR-Grammatik können denselben gewünschten AST liefern. Ihre Parse-Trees sehen jedoch unterschiedlich aus, weil sie unterschiedliche Grammatikregeln abbilden. Deshalb muss der AST-Builder zur jeweiligen Grammatik passen. Als Nächstes schauen wir auf den Visitor: Er hilft uns, aus diesen erkannten Strukturen unsere eigenen Baumknoten zu bauen.",
+      "kind": "flow",
+      "items": [
+        "Grammatikvariante → ihr eigener Parse-Tree",
+        "Passender Visitor → gemeinsamer AST",
+        "Derselbe Interpreter kann diesen AST auswerten"
+      ],
+      "caption": "Unterschiedliche Parse-Trees können in denselben AST übersetzt werden.",
+      "index": 14,
+      "start": 430.1666666666667,
+      "duration": 32.458333333333336,
+      "speech_end": 462.0486666666667
+    }
+  ],
+  "slug": "vorlesung-3-video-07",
+  "build_signature": "035f63db38022114556ce721ae761d652e3e9928a546b902738a4fd707c5d591"
+}

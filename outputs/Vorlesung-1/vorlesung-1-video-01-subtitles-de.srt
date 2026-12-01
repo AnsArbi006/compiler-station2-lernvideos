@@ -1,0 +1,457 @@
+1
+00:00:03,354 --> 00:00:08,080
+Stell dir vor, du schreibst acht minus drei in
+eine Datei.
+
+2
+00:00:08,916 --> 00:00:12,419
+Für dich ist klar: Das Ergebnis ist fünf.
+
+3
+00:00:13,250 --> 00:00:16,400
+Der Computer bekommt zunächst aber nur Zeichen.
+
+4
+00:00:17,231 --> 00:00:22,518
+Wir wollen selbst ein kleines Programm bauen,
+das solche Eingaben versteht und
+
+5
+00:00:22,543 --> 00:00:28,030
+ausrechnet. Genau dafür beginnen wir mit einer
+sehr kleinen Sprache.
+
+6
+00:00:29,771 --> 00:00:34,637
+Eine Programmiersprache legt fest, welche
+Eingaben erlaubt sind und was sie
+
+7
+00:00:34,662 --> 00:00:39,202
+bedeuten. Unsere erfundene Sprache heißt Lispy.
+
+8
+00:00:40,020 --> 00:00:44,556
+Ell Int ist ihre erste, besonders einfache
+Ausbaustufe.
+
+9
+00:00:45,373 --> 00:00:49,080
+Int erinnert an Integer, also ganze Zahlen.
+
+10
+00:00:49,911 --> 00:00:53,808
+Heute gibt es Zahlen, Addition und Subtraktion.
+
+11
+00:00:54,639 --> 00:00:57,164
+Mehr brauchen wir für den Einstieg nicht.
+
+12
+00:00:58,896 --> 00:01:03,898
+Ein Interpreter ist das Programm, das eine
+Eingabe nach den Regeln dieser
+
+13
+00:01:03,923 --> 00:01:08,753
+Sprache ausführt. Bei unserer Rechensprache
+bedeutet
+
+14
+00:01:08,778 --> 00:01:11,575
+ausführen: das Ergebnis bestimmen.
+
+15
+00:01:12,392 --> 00:01:15,134
+Wir schreiben den Interpreter in Java.
+
+16
+00:01:15,950 --> 00:01:18,543
+Die Eingabe ist trotzdem Lispy.
+
+17
+00:01:19,362 --> 00:01:24,215
+Die Sprache des Werkzeugs und die Sprache
+seiner Eingabe sind also zwei
+
+18
+00:01:24,240 --> 00:01:25,501
+verschiedene Dinge.
+
+19
+00:01:27,271 --> 00:01:29,456
+Du kennst zwei plus fünf.
+
+20
+00:01:30,278 --> 00:01:35,751
+In Lispy schreiben wir stattdessen Klammer auf,
+Plus, zwei, fünf,
+
+21
+00:01:35,808 --> 00:01:40,683
+Klammer zu. Das Pluszeichen steht vor den
+beiden Zahlen.
+
+22
+00:01:41,501 --> 00:01:44,705
+Diese Schreibweise heißt Präfixnotation.
+
+23
+00:01:45,523 --> 00:01:51,095
+Prä bedeutet davor. An der Rechnung ändert das
+nichts: Zwei und
+
+24
+00:01:51,120 --> 00:01:53,903
+fünf werden addiert, das ergibt sieben.
+
+25
+00:01:55,688 --> 00:01:58,009
+Jetzt geben wir den Teilen Namen.
+
+26
+00:01:58,831 --> 00:02:03,937
+Das Plus ist der Operator: Er sagt, welche
+Rechnung ausgeführt wird.
+
+27
+00:02:04,755 --> 00:02:09,209
+Zwei und fünf sind die Operanden: Mit ihnen
+wird gerechnet.
+
+28
+00:02:10,026 --> 00:02:13,774
+Die Klammern zeigen, welche Teile
+zusammengehören.
+
+29
+00:02:14,605 --> 00:02:17,103
+Sie sind keine zusätzlichen Zahlen.
+
+30
+00:02:17,920 --> 00:02:22,062
+Diese drei Rollen bleiben auch bei
+schwierigeren Beispielen gleich.
+
+31
+00:02:23,813 --> 00:02:27,669
+Einen solchen auswertbaren Baustein nennen wir
+Ausdruck.
+
+32
+00:02:28,505 --> 00:02:31,274
+Das englische Wort ist Expression.
+
+33
+00:02:32,091 --> 00:02:36,491
+Ein Ausdruck beschreibt etwas, dessen Wert wir
+bestimmen können.
+
+34
+00:02:37,322 --> 00:02:42,198
+Sogar die einzelne Zahl zweiundvierzig ist ein
+vollständiger Ausdruck.
+
+35
+00:02:43,029 --> 00:02:45,350
+Hier ist keine Rechnung nötig.
+
+36
+00:02:46,168 --> 00:02:49,005
+Ihr Wert ist einfach zweiundvierzig.
+
+37
+00:02:49,836 --> 00:02:53,557
+Ein Ell Int Programm besteht genau aus einem
+Ausdruck.
+
+38
+00:02:55,313 --> 00:02:57,607
+Bei Minus lesen wir genauso.
+
+39
+00:02:58,428 --> 00:03:03,702
+In der Klammer steht zuerst der Operator,
+danach der erste und danach der
+
+40
+00:03:03,727 --> 00:03:09,151
+zweite Operand. Minus, acht, drei bedeutet acht
+
+41
+00:03:09,176 --> 00:03:12,625
+minus drei. Das ergibt fünf.
+
+42
+00:03:13,442 --> 00:03:17,964
+Wenn wir die Zahlen vertauschen, steht dort
+drei minus acht.
+
+43
+00:03:18,795 --> 00:03:21,021
+Dann bekommen wir minus fünf.
+
+44
+00:03:21,839 --> 00:03:24,078
+Die Reihenfolge ist entscheidend.
+
+45
+00:03:25,854 --> 00:03:29,235
+Minus fünf ist ein möglicher Ergebniswert.
+
+46
+00:03:30,057 --> 00:03:34,828
+Aber ein direkt geschriebenes negatives
+Zahlenliteral gehört noch nicht zu
+
+47
+00:03:34,853 --> 00:03:40,127
+dieser Sprachstufe. Wir erzeugen den Wert
+deshalb durch null minus
+
+48
+00:03:40,152 --> 00:03:44,525
+fünf. Die Null wird nicht selbst negativ
+gemacht.
+
+49
+00:03:45,342 --> 00:03:49,511
+Sie ist der erste Operand einer ganz normalen
+Subtraktion.
+
+50
+00:03:50,342 --> 00:03:52,623
+Von null ziehen wir fünf ab.
+
+51
+00:03:54,354 --> 00:03:58,822
+Ein Literal ist eine Zahl, die direkt im
+Programmtext steht.
+
+52
+00:03:59,658 --> 00:04:04,968
+Ell Int erlaubt dort nur nichtnegative
+Ganzzahlen, also beispielsweise null,
+
+53
+00:04:05,052 --> 00:04:10,162
+fünf oder zweiundvierzig. Das bedeutet nicht,
+dass jedes
+
+54
+00:04:10,188 --> 00:04:13,052
+berechnete Ergebnis positiv sein muss.
+
+55
+00:04:13,883 --> 00:04:18,736
+Die erlaubte Eingabeschreibweise und der
+spätere Ergebniswert sind zwei
+
+56
+00:04:18,761 --> 00:04:20,172
+verschiedene Fragen.
+
+57
+00:04:21,938 --> 00:04:25,645
+Schauen wir auf zehn minus Klammer drei plus
+fünf.
+
+58
+00:04:26,466 --> 00:04:28,774
+In Lispy steht außen Minus.
+
+59
+00:04:29,591 --> 00:04:32,008
+Der erste Operand ist zehn.
+
+60
+00:04:32,825 --> 00:04:37,809
+Der zweite Operand ist der ganze Ausdruck Plus,
+drei, fünf.
+
+61
+00:04:38,627 --> 00:04:42,225
+Dieser innere Ausdruck gehört vollständig
+zusammen.
+
+62
+00:04:43,056 --> 00:04:48,289
+Wir haben außen weiterhin zwei Operanden,
+obwohl insgesamt drei Zahlen im
+
+63
+00:04:48,314 --> 00:04:49,453
+Text stehen.
+
+64
+00:04:51,188 --> 00:04:54,664
+Wir berechnen zunächst den Wert des rechten
+Operanden.
+
+65
+00:04:55,499 --> 00:04:58,160
+Drei plus fünf ergibt acht.
+
+66
+00:04:58,977 --> 00:05:03,540
+Jetzt kann die äußere Subtraktion mit diesem
+Wert weiterarbeiten.
+
+67
+00:05:04,371 --> 00:05:06,543
+Es bleibt zehn minus acht.
+
+68
+00:05:07,374 --> 00:05:12,662
+Das ergibt zwei. Du musst also nicht sämtliche
+Zahlen blind von
+
+69
+00:05:12,687 --> 00:05:14,464
+links nach rechts verrechnen.
+
+70
+00:05:15,295 --> 00:05:19,668
+Die Klammerstruktur sagt, welche Teilrechnung
+zusammengehört.
+
+71
+00:05:21,396 --> 00:05:26,602
+In dieser Sprachstufe braucht eine Addition
+oder Subtraktion mindestens zwei
+
+72
+00:05:26,627 --> 00:05:30,569
+Operanden. Mehr sind ebenfalls erlaubt.
+
+73
+00:05:31,387 --> 00:05:36,729
+Bei zwanzig minus fünf minus drei rechnen wir
+zuerst zwanzig minus fünf und
+
+74
+00:05:36,754 --> 00:05:39,333
+ziehen dann drei vom Zwischenergebnis ab.
+
+75
+00:05:40,164 --> 00:05:43,993
+Eine einzelne Zahl nach dem Plus reicht dagegen
+nicht.
+
+76
+00:05:44,811 --> 00:05:48,273
+Die genaue Aufbauregel folgt im nächsten Video.
+
+77
+00:05:50,021 --> 00:05:53,062
+Zwei Semikolons beginnen einen Kommentar.
+
+78
+00:05:53,898 --> 00:05:58,845
+Alles danach bis zum Zeilenende ist eine Notiz
+für Menschen und wird nicht
+
+79
+00:05:58,870 --> 00:06:04,144
+mitgerechnet. Ein fertiger Ausdruck ist dagegen
+bereits das ganze
+
+80
+00:06:04,169 --> 00:06:09,484
+Programm. Wenn dahinter noch eine weitere Zahl
+steht, ist das keine
+
+81
+00:06:09,509 --> 00:06:14,538
+erlaubte Fortsetzung. Wir erwarten genau einen
+vollständigen
+
+82
+00:06:14,563 --> 00:06:15,363
+Ausdruck.
+
+83
+00:06:17,104 --> 00:06:20,050
+Für diese beiden Fragen gibt es Fachwörter.
+
+84
+00:06:20,886 --> 00:06:25,965
+Syntax fragt: Ist die Eingabe nach unseren
+Schreibregeln aufgebaut?
+
+85
+00:06:26,783 --> 00:06:30,775
+Semantik fragt: Was bedeutet die gültige
+Eingabe?
+
+86
+00:06:31,592 --> 00:06:35,775
+Bei Minus, zwei, sieben ist die Syntax korrekt.
+
+87
+00:06:36,592 --> 00:06:40,191
+Die Bedeutung ist die Subtraktion zwei minus
+sieben.
+
+88
+00:06:41,022 --> 00:06:44,973
+Der Interpreter führt sie aus und liefert minus
+fünf.
+
+89
+00:06:46,729 --> 00:06:49,648
+Prüfe jetzt den Ausdruck auf dem Bildschirm.
+
+90
+00:06:50,484 --> 00:06:55,690
+Außen steht Plus. Links steht eins und rechts
+die vollständige
+
+91
+00:06:55,715 --> 00:06:57,710
+Rechnung fünf minus zwei.
+
+92
+00:06:58,527 --> 00:07:03,298
+Welche Rechnung musst du zuerst lösen, damit du
+anschließend den Wert des
+
+93
+00:07:03,323 --> 00:07:05,794
+gesamten Ausdrucks bestimmen kannst?
+
+94
+00:07:06,611 --> 00:07:11,337
+Halte das Video bei Bedarf an und gehe wirklich
+nur einen Schritt weiter.
+
+95
+00:07:18,104 --> 00:07:21,512
+Fünf minus zwei ergibt zuerst drei.
+
+96
+00:07:22,348 --> 00:07:24,764
+Danach addieren wir eins und drei.
+
+97
+00:07:25,595 --> 00:07:27,957
+Das Gesamtergebnis ist vier.
+
+98
+00:07:28,774 --> 00:07:32,427
+Du kannst jetzt die Grundformen von Ell Int
+lesen.
+
+99
+00:07:33,258 --> 00:07:37,780
+Als Nächstes schreiben wir die erlaubten Formen
+als präzise Regeln auf.
+
+100
+00:07:38,598 --> 00:07:40,457
+Das nennt sich Grammatik.
+
+101
+00:07:41,288 --> 00:07:46,163
+Sie hilft unserem späteren Programm, gültige
+Eingaben zu erkennen.

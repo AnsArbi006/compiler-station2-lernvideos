@@ -1,0 +1,24 @@
+# Compilerbau · Station 2
+
+[Videos ansehen](https://ansarbi006.github.io/compiler-station2-lernvideos/) · [Wissen prüfen](https://ansarbi006.github.io/compiler-station2-lernvideos/quiz.html)
+
+23 deutschsprachige Lernvideos zu den Vorlesungen vom 09.11., 16.11. und 23.11.2026 mit Kapitelmarken, Erklärungstexten und gewichteten Video-Häkchen. Dazu 45 Übungen: 12 für Vorlesung 1, 18 für Vorlesung 2 und 15 für Vorlesung 3.
+
+Die Übungen orientieren sich an der individuellen Themenliste und den Kursaufgaben auf Blatt 3/4. Sie sind keine vollständige oder offizielle Prüfungsvorhersage. Auswahlfragen und kurze Antworten werden automatisch geprüft. Praktische Code-/Grammatikaufgaben enthalten Musterlösungen zur Selbstkontrolle; Code wird nicht ausgeführt.
+
+Die statische Seite läuft auf GitHub Pages und funktioniert auch auf dem Handy, unabhängig vom lokalen Computer. JavaScript muss aktiviert sein. Der Lernstand bleibt im Browser und wird nicht auf einen Server übertragen. Für einen Gerätewechsel lassen sich Video-Häkchen und Übungsantworten als JSON exportieren und importieren; automatische Synchronisierung gibt es nicht.
+
+## Lokal öffnen
+
+Im Repository `python3 -m http.server 8767 --bind 127.0.0.1` starten und `http://127.0.0.1:8767/` öffnen. Die MP4-Dateien können auch direkt in einem Medienplayer abgespielt werden.
+
+## Dateien
+
+- `index.html`: Videothek, Kapitel und Erklärungstexte
+- `quiz.html` und `quiz/`: Aufgaben, Lösungen und Übungsoberfläche
+- `progress-transfer.js`: Lernstand exportieren/importieren
+- `outputs/`: Videos, Poster, Zeitmarken, Drehbücher und Untertitel
+- `sources/course/`: zugrunde liegende Kurskapitel und Übungsblätter
+- `CREDITS.md`: Quellen, Bearbeitung und Lizenzen
+
+Fachliche Grundlage: [Compiler-CampusMinden/CB-Vorlesung-Bachelor-W26](https://github.com/Compiler-CampusMinden/CB-Vorlesung-Bachelor-W26), BC George, Carsten Gips und contributors. Bearbeitete Lerntexte und Diagramme: CC BY-SA 4.0. Keine offiziellen Vorlesungsaufzeichnungen. Deutsche synthetische Sprecherstimme.

@@ -1,0 +1,411 @@
+1
+00:00:03,354 --> 00:00:06,980
+Ein Interpreter führt unsere kleinen Programme
+aus.
+
+2
+00:00:07,815 --> 00:00:12,568
+Dazu bekommt er einen AST, also den bereits
+gebauten Rechenbaum.
+
+3
+00:00:13,386 --> 00:00:17,772
+Seine Methode eval fragt: Welchen Wert hat
+dieser Ausdruck?
+
+4
+00:00:18,603 --> 00:00:22,324
+Heute ergänzen wir Multiplikation und Division.
+
+5
+00:00:23,141 --> 00:00:28,388
+Außerdem schauen wir genau auf negative
+Ergebnisse, damit eine Java-Division
+
+6
+00:00:28,413 --> 00:00:30,571
+später keine Überraschung ist.
+
+7
+00:00:32,313 --> 00:00:37,935
+IntLiteral und IntVal klingen ähnlich, haben
+aber unterschiedliche Aufgaben.
+
+8
+00:00:38,771 --> 00:00:43,918
+IntLiteral ist ein Baumknoten und sagt: Im
+Programm steht diese Zahl.
+
+9
+00:00:44,749 --> 00:00:47,763
+IntVal ist ein Ergebnis der Ausführung.
+
+10
+00:00:48,581 --> 00:00:53,406
+Beim Auswerten einer geschriebenen Zwei
+entsteht also ein Ergebnisobjekt mit
+
+11
+00:00:53,431 --> 00:00:58,882
+dem Wert zwei. Der Interpreter übersetzt
+Baumstruktur in berechnete
+
+12
+00:00:58,907 --> 00:00:59,516
+Werte.
+
+13
+00:01:01,271 --> 00:01:06,015
+Für eine Multiplikation reicht es nicht, die
+beiden Kinder als Zahlen
+
+14
+00:01:06,040 --> 00:01:10,499
+anzusehen. Ein Kind kann selbst eine Rechnung
+sein.
+
+15
+00:01:11,316 --> 00:01:15,254
+Deshalb rufen wir für links und rechts wieder
+eval auf.
+
+16
+00:01:16,072 --> 00:01:20,870
+Bei zwei mal Klammer drei plus vier erhalten
+wir so links zwei und rechts
+
+17
+00:01:20,895 --> 00:01:25,811
+sieben. Erst danach multiplizieren wir diese
+beiden Werte.
+
+18
+00:01:27,563 --> 00:01:30,808
+Wir schreiben nicht den ganzen Interpreter noch
+einmal.
+
+19
+00:01:31,630 --> 00:01:35,894
+In Java kann eine Klasse von einer vorhandenen
+Klasse erben.
+
+20
+00:01:36,725 --> 00:01:41,260
+Das bedeutet: Sie übernimmt deren verfügbare
+Fähigkeiten.
+
+21
+00:01:42,091 --> 00:01:45,921
+Unser InterpreterLexpr erweitert
+InterpreterLint.
+
+22
+00:01:46,738 --> 00:01:49,820
+Die Methode eval ergänzen wir um neue Fälle.
+
+23
+00:01:50,651 --> 00:01:55,364
+Dieses Ersetzen einer geerbten Methodenfassung
+nennt man Überschreiben.
+
+24
+00:01:57,146 --> 00:02:00,799
+Die erweiterte Methode unterscheidet den
+Knotentyp.
+
+25
+00:02:01,620 --> 00:02:06,333
+Ist es eine Multiplikation, rechnet sie den
+neuen Fall aus.
+
+26
+00:02:07,164 --> 00:02:10,219
+Ist es eine Division, ebenfalls.
+
+27
+00:02:11,036 --> 00:02:15,572
+Für bekannte Knoten wie Addition ruft sie super
+Punkt eval auf.
+
+28
+00:02:16,403 --> 00:02:19,539
+Super meint hier die geerbte Methodenfassung.
+
+29
+00:02:20,370 --> 00:02:25,780
+Der default-Zweig bedeutet also: Für alles
+Übrige verwende die bisherige
+
+30
+00:02:25,805 --> 00:02:26,686
+Behandlung.
+
+31
+00:02:28,438 --> 00:02:32,865
+Hier siehst du die ausgearbeitete Lösungsidee
+für den Divisionsfall.
+
+32
+00:02:33,700 --> 00:02:38,236
+Wir werten zuerst das linke Kind aus und holen
+dessen ganze Zahl.
+
+33
+00:02:39,067 --> 00:02:40,994
+Dasselbe tun wir rechts.
+
+34
+00:02:41,825 --> 00:02:46,714
+Danach teilen wir links durch rechts und
+verpacken das Ergebnis in IntVal.
+
+35
+00:02:47,532 --> 00:02:52,480
+Die konkreten Hilfsmethodennamen folgen dem
+Kurs; entscheidend ist diese
+
+36
+00:02:52,505 --> 00:02:53,453
+Reihenfolge.
+
+37
+00:02:55,229 --> 00:02:58,148
+Der äußere Baumknoten ist Addition.
+
+38
+00:02:58,970 --> 00:03:03,180
+Deshalb landet dieser erste Aufruf bei der
+geerbten Methode.
+
+39
+00:03:03,997 --> 00:03:09,430
+Jetzt muss diese Methode ihr rechtes Kind
+auswerten: eine Multiplikation.
+
+40
+00:03:10,261 --> 00:03:12,867
+Dafür ruft sie erneut eval auf.
+
+41
+00:03:13,698 --> 00:03:18,157
+Dieser erneute Aufruf verwendet wieder die
+erweiterte Fassung unseres
+
+42
+00:03:18,182 --> 00:03:23,442
+tatsächlichen Objekts. Die neue Multiplikation
+bleibt also
+
+43
+00:03:23,467 --> 00:03:24,389
+erreichbar.
+
+44
+00:03:26,146 --> 00:03:29,690
+Das ist die Idee hinter dynamischer
+Methodenauswahl.
+
+45
+00:03:30,512 --> 00:03:35,093
+Welches eval bei einem gewöhnlichen Aufruf
+ausgeführt wird, hängt vom
+
+46
+00:03:35,118 --> 00:03:39,984
+tatsächlichen Interpreterobjekt ab. Super wählt
+nur für den
+
+47
+00:03:40,009 --> 00:03:43,471
+unmittelbaren Aufruf die geerbte
+Methodenfassung.
+
+48
+00:03:44,303 --> 00:03:49,164
+Es macht aus unserem L-Expr-Interpreter keinen
+L-Int-Interpreter.
+
+49
+00:03:49,995 --> 00:03:53,961
+Deshalb ergeben eins plus zwei mal drei am Ende
+sieben.
+
+50
+00:03:55,729 --> 00:03:58,580
+Unsere Sprache verwendet ganze Zahlen.
+
+51
+00:03:59,416 --> 00:04:02,878
+Sieben geteilt durch drei liefert deshalb zwei.
+
+52
+00:04:03,709 --> 00:04:06,125
+Der Nachkommateil wird entfernt.
+
+53
+00:04:06,943 --> 00:04:09,563
+Bei Java geschieht das in Richtung null.
+
+54
+00:04:10,380 --> 00:04:15,532
+Das ist besonders bei negativen Zahlen wichtig:
+Minus sieben geteilt durch
+
+55
+00:04:15,557 --> 00:04:17,484
+drei liefert minus zwei.
+
+56
+00:04:18,302 --> 00:04:23,123
+Es wird nicht zur nächstkleineren ganzen Zahl
+minus drei abgerundet.
+
+57
+00:04:24,896 --> 00:04:29,722
+In Lispy müssen wir den negativen Operanden als
+eigene Minus-Anweisung
+
+58
+00:04:29,747 --> 00:04:34,889
+schreiben. Der Ausdruck auf dem Bildschirm
+teilt minus sieben durch
+
+59
+00:04:34,914 --> 00:04:40,242
+drei. Zuerst liefert die innere Minus-Anweisung
+den Wert minus
+
+60
+00:04:40,267 --> 00:04:45,609
+sieben. Danach rechnet die Division mit den
+beiden erhaltenen Zahlen
+
+61
+00:04:45,634 --> 00:04:47,398
+und liefert minus zwei.
+
+62
+00:04:48,216 --> 00:04:52,384
+Die Klammern zeigen, welcher Ausdruck ein
+Operand ist.
+
+63
+00:04:54,146 --> 00:04:58,451
+Eine Division durch null kann grammatisch
+korrekt geschrieben sein.
+
+64
+00:04:59,273 --> 00:05:02,613
+Der Parser kann deshalb einen Baum dafür bauen.
+
+65
+00:05:03,430 --> 00:05:05,846
+Das macht sie aber nicht ausführbar.
+
+66
+00:05:06,664 --> 00:05:11,476
+Wenn Java versucht, ganze Zahlen durch null zu
+teilen, entsteht eine
+
+67
+00:05:11,501 --> 00:05:17,087
+ArithmeticException. Das ist ein
+Laufzeitfehler: Die Form
+
+68
+00:05:17,112 --> 00:05:21,933
+des Programms passt, seine Ausführung scheitert
+an dieser Operation.
+
+69
+00:05:23,688 --> 00:05:26,620
+Jetzt kannst du die Regel selbst anwenden.
+
+70
+00:05:27,442 --> 00:05:31,855
+Stelle dir vor, beide Kinder wurden bereits
+ausgewertet.
+
+71
+00:05:32,673 --> 00:05:35,891
+Links steht minus neun, rechts zwei.
+
+72
+00:05:36,708 --> 00:05:40,076
+Welches ganzzahlige Ergebnis liefert Java?
+
+73
+00:05:40,893 --> 00:05:42,847
+Denke an die Richtung null.
+
+74
+00:05:43,665 --> 00:05:47,847
+Vergleiche anschließend mit neun geteilt durch
+minus zwei.
+
+75
+00:05:48,665 --> 00:05:52,970
+Halte das Video gern an, bevor die Auflösung
+erscheint.
+
+76
+00:05:59,729 --> 00:06:02,472
+Beide Rechnungen liefern minus vier.
+
+77
+00:06:03,293 --> 00:06:07,503
+Das mathematische Ergebnis wäre jeweils minus
+viereinhalb.
+
+78
+00:06:08,321 --> 00:06:12,721
+Wir entfernen den Nachkommateil und gehen damit
+Richtung null.
+
+79
+00:06:13,538 --> 00:06:18,404
+Minus fünf wäre eine Abrundung nach unten;
+genau das macht diese
+
+80
+00:06:18,429 --> 00:06:23,554
+Java-Division nicht. Die Regel bleibt dieselbe,
+unabhängig
+
+81
+00:06:23,579 --> 00:06:27,734
+davon, auf welcher Seite das negative
+Vorzeichen steht.
+
+82
+00:06:29,479 --> 00:06:33,811
+Beim Prüfen des Interpreters brauchen wir alte
+und neue Fälle.
+
+83
+00:06:34,633 --> 00:06:39,703
+Addition muss weiter funktionieren,
+Multiplikation auch innerhalb einer
+
+84
+00:06:39,728 --> 00:06:44,767
+Addition. Für Division prüfen wir positive
+Zahlen,
+
+85
+00:06:44,946 --> 00:06:47,797
+negative Zahlen und null als Teiler.
+
+86
+00:06:48,614 --> 00:06:53,725
+Vorrang und Klammerung entscheidet dieser
+Interpreter nicht neu: Sie stecken
+
+87
+00:06:53,750 --> 00:06:58,929
+schon im AST. Genau diese Baumform untersuchen
+wir im nächsten
+
+88
+00:06:58,954 --> 00:06:59,604
+Video.

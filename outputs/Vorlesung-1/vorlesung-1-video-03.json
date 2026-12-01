@@ -1,0 +1,383 @@
+{
+  "lecture": 1,
+  "date": "09.11.2026",
+  "video": 3,
+  "count": 6,
+  "title": "Vom Parse-Tree zum AST",
+  "duration": 475.99999999999994,
+  "scenes": [
+    {
+      "heading": "Warum überhaupt ein Baum?",
+      "narration": "Die Eingabe Minus, Klammer Plus, eins, zwei, dann drei, enthält eine Rechnung in einer Rechnung. Eine flache Liste von Zahlen reicht nicht, um diese Beziehungen klar festzuhalten. Deshalb zeichnen wir einen Baum. Er zeigt, welche Operation welche Teile zusammenfasst. Genau diese Struktur muss später auch unser Programm speichern.",
+      "kind": "expression",
+      "items": [
+        "(- (+ 1 2) 3)",
+        "Außen: Subtraktion",
+        "Linker Teil: Addition",
+        "Rechter Teil: Zahl 3"
+      ],
+      "caption": "Ein Baum hält fest, welche Teile zusammengehören.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 29.666666666666668,
+      "speech_end": 32.098
+    },
+    {
+      "heading": "Wurzel, Kinder und Blätter",
+      "narration": "Ein Baum besteht aus Knoten und Verbindungen. Der oberste Knoten heißt Wurzel. Die direkt darunter verbundenen Knoten heißen seine Kinder. Ein Knoten ohne weitere Kinder heißt Blatt. Unser Minus steht oben. Die Addition ist sein linkes Kind, die Drei sein rechtes. Die Eins und die Zwei liegen unter dem Plus.",
+      "kind": "tree",
+      "items": [
+        "Wurzel: äußeres Minus",
+        "Kinder: Addition und Zahl 3",
+        "Blätter: Zahlen 1, 2 und 3"
+      ],
+      "caption": "Die Wurzel beschreibt den gesamten Ausdruck.",
+      "tree": {
+        "label": "−",
+        "children": [
+          {
+            "label": "+",
+            "children": [
+              {
+                "label": "1",
+                "children": []
+              },
+              {
+                "label": "2",
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "3",
+            "children": []
+          }
+        ]
+      },
+      "index": 1,
+      "start": 32.66666666666667,
+      "duration": 28.541666666666668,
+      "speech_end": 60.63666666666667
+    },
+    {
+      "heading": "Der genaue Grammatikbaum",
+      "narration": "Wenn wir die Anwendung der Grammatikregeln festhalten, entsteht ein konkreter Syntaxbaum. Man nennt ihn auch Parse Tree. Darin stehen die Regelbegriffe und die tatsächlichen Token. Er dokumentiert also sehr genau, wie der Eingabetext zur Grammatik passt. Auch Klammern und die Markierung für das Eingabeende gehören zu dieser konkreten Sicht.",
+      "kind": "cards",
+      "items": [
+        "Parse-Tree = konkreter Syntaxbaum",
+        "Enthält Regeln wie lint und eform",
+        "Enthält Token: Klammern, Operatoren, Zahlen",
+        "Zeigt die genaue Grammatikstruktur"
+      ],
+      "caption": "Der Parse-Tree erklärt den Aufbau nach der Grammatik.",
+      "index": 2,
+      "start": 61.20833333333334,
+      "duration": 29.75,
+      "speech_end": 90.40233333333335
+    },
+    {
+      "heading": "Ein kleiner Parse-Tree",
+      "narration": "Damit das Bild übersichtlich bleibt, sehen wir zunächst nur die Addition eins plus zwei. Die Ausdrucksregel hat die Kinder öffnende Klammer, Plus, erster Ausdruck, zweiter Ausdruck und schließende Klammer. Die beiden kleinen Ausdrücke stehen hier jeweils für eine Zahl. Der Baum enthält damit auch Teile, die selbst nichts ausrechnen.",
+      "kind": "tree",
+      "items": [
+        "Ausschnitt für (+ 1 2)",
+        "eform(1) und eform(2): je ein Zahlen-Ausdruck",
+        "Klammern sind eigene Token"
+      ],
+      "caption": "Der konkrete Baum bewahrt die Schreibweise.",
+      "tree": {
+        "label": "eform",
+        "children": [
+          {
+            "label": "(",
+            "children": []
+          },
+          {
+            "label": "+",
+            "children": []
+          },
+          {
+            "label": "eform",
+            "children": [
+              {
+                "label": "INT:1",
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "eform",
+            "children": [
+              {
+                "label": "INT:2",
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": ")",
+            "children": []
+          }
+        ]
+      },
+      "index": 3,
+      "start": 90.95833333333334,
+      "duration": 27.125,
+      "speech_end": 117.51233333333334
+    },
+    {
+      "heading": "Was brauchen wir zum Rechnen?",
+      "narration": "Für die Berechnung brauchen wir die Addition und ihre beiden Operanden. Die Klammern müssen dann keine eigenen Knoten mehr sein. Ihre wichtigste Information, nämlich die Gruppierung, steckt bereits in den Verbindungen. Auch Hilfsnamen aus der Grammatik können wegfallen. Wir behalten die wesentliche Struktur und lassen unnötige Schreibdetails weg.",
+      "kind": "compare",
+      "items": [
+        "Behalten: Operationen",
+        "Behalten: Zahlen und ihre Beziehungen",
+        "Weglassen: Klammer-Token",
+        "Weglassen: Grammatik-Hilfsnamen und EOF"
+      ],
+      "caption": "Die Gruppierung bleibt in den Kanten erhalten.",
+      "index": 4,
+      "start": 118.08333333333334,
+      "duration": 28.458333333333332,
+      "speech_end": 145.98133333333334
+    },
+    {
+      "heading": "AST bedeutet abstrakter Syntaxbaum",
+      "narration": "Dieser vereinfachte Baum heißt abstrakter Syntaxbaum. Die englische Abkürzung lautet A S T. Abstrakt bedeutet hier: Wir konzentrieren uns auf die wesentliche Struktur. Bei unserem Beispiel bleibt außen die Subtraktion. Links hängt die Addition mit eins und zwei. Rechts hängt die Drei. Die Bedeutung der Klammerung geht dabei nicht verloren.",
+      "kind": "tree",
+      "items": [
+        "AST = abstrakter Syntaxbaum",
+        "Keine eigenen Klammerknoten",
+        "Gruppierung bleibt unverändert"
+      ],
+      "caption": "Der AST speichert die wesentliche Ausdrucksstruktur.",
+      "tree": {
+        "label": "SubExpr",
+        "children": [
+          {
+            "label": "AddExpr",
+            "children": [
+              {
+                "label": "IntLiteral(1)",
+                "children": []
+              },
+              {
+                "label": "IntLiteral(2)",
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "IntLiteral(3)",
+            "children": []
+          }
+        ]
+      },
+      "index": 5,
+      "start": 146.54166666666669,
+      "duration": 29.791666666666668,
+      "speech_end": 175.75966666666667
+    },
+    {
+      "heading": "Drei Sorten von Knoten",
+      "narration": "Wir brauchen in Ell Int drei Knotensorten. Int Literal steht für eine direkt angegebene ganze Zahl. Add Expression steht für eine Addition. Sub Expression steht für eine Subtraktion. Die englischen Namen siehst du im Code abgekürzt. Ein Zahlenknoten speichert eine Zahl. Die beiden Operationsknoten speichern jeweils zwei Kinder.",
+      "kind": "cards",
+      "items": [
+        "IntLiteral: eine Zahl",
+        "AddExpr: Addition mit zwei Kindern",
+        "SubExpr: Subtraktion mit zwei Kindern"
+      ],
+      "caption": "Drei Knotensorten reichen für diese Sprachstufe.",
+      "index": 6,
+      "start": 176.33333333333334,
+      "duration": 30.041666666666668,
+      "speech_end": 205.81533333333334
+    },
+    {
+      "heading": "Ein gemeinsamer Typ für alle Ausdrücke",
+      "narration": "Die drei Sorten gehören alle zur Gruppe der Ausdrücke. Dafür verwenden wir in Java den gemeinsamen Typ Expression, im Code kurz Expr. Ein Interface beschreibt hier diese gemeinsame Zugehörigkeit. Es legt fest: Ein Zahlenknoten ist ein Ausdruck, und auch ein Additions- oder Subtraktionsknoten ist ein Ausdruck. Wir können sie einheitlich behandeln.",
+      "kind": "code",
+      "items": [
+        "Expr = gemeinsamer Ausdruckstyp",
+        "Alle drei Knotensorten gehören dazu"
+      ],
+      "caption": "Expr fasst die möglichen Ausdrucksknoten zusammen.",
+      "code": [
+        "interface Expr {}"
+      ],
+      "index": 7,
+      "start": 206.375,
+      "duration": 30.708333333333332,
+      "speech_end": 236.505
+    },
+    {
+      "heading": "Was ist ein Record?",
+      "narration": "Ein Record ist eine kurze Java Schreibweise für einen Datenträger. Wir nennen die Daten, die gespeichert werden sollen, direkt in der Deklaration. Java liefert dazu unter anderem den passenden Konstruktor und Zugriffsmethoden. Für unseren Zahlenknoten brauchen wir nur ein Feld mit dem Namen value. Darin liegt die gespeicherte ganze Zahl.",
+      "kind": "code",
+      "items": [
+        "Record = kompakter Datenträger",
+        "value speichert die Zahl",
+        "implements Expr: gehört zu den Ausdrücken"
+      ],
+      "caption": "Der Record beschreibt, welche Daten der Knoten trägt.",
+      "code": [
+        "record IntLiteral(int value)",
+        "    implements Expr {}"
+      ],
+      "index": 8,
+      "start": 237.08333333333334,
+      "duration": 29.416666666666668,
+      "speech_end": 265.9173333333333
+    },
+    {
+      "heading": "Ein Objekt tatsächlich erzeugen",
+      "narration": "Die Record Deklaration ist der Bauplan. Mit new erzeugen wir einen konkreten Knoten nach diesem Bauplan. Wenn wir new Int Literal mit der Zahl eins aufrufen, entsteht ein Zahlenknoten, der eins speichert. Er steht anschließend im Syntaxbaum. Das ist noch nicht die Ausführung einer Rechnung, sondern das Anlegen ihrer Beschreibung.",
+      "kind": "code",
+      "items": [
+        "Deklaration: Bauplan für Zahlenknoten",
+        "new: konkreten Knoten erzeugen",
+        "Gespeicherte Zahl: 1"
+      ],
+      "caption": "Ein erzeugter AST-Knoten ist ein Stück Programmbeschreibung.",
+      "code": [
+        "Expr one = new IntLiteral(1);"
+      ],
+      "index": 9,
+      "start": 266.5,
+      "duration": 27.958333333333332,
+      "speech_end": 293.87
+    },
+    {
+      "heading": "Warum haben Kinder den Typ Expr?",
+      "narration": "Im Additionsrecord heißen die beiden Datenfelder left und right, also links und rechts. Beide haben den Typ Expr. Deshalb darf dort eine Zahl stehen, aber ebenso eine ganze weitere Addition oder Subtraktion. Genau dadurch kann der Baum verschachtelt wachsen. Die gleiche Knotendefinition funktioniert also auch für deutlich größere Ausdrücke.",
+      "kind": "code",
+      "items": [
+        "left: linker Ausdruck",
+        "right: rechter Ausdruck",
+        "Ein Kind darf selbst wieder Kinder haben"
+      ],
+      "caption": "Expr als Kindtyp erlaubt vollständige Teilbäume.",
+      "code": [
+        "record AddExpr(Expr left, Expr right)",
+        "    implements Expr {}",
+        "record SubExpr(Expr left, Expr right)",
+        "    implements Expr {}"
+      ],
+      "index": 10,
+      "start": 294.4583333333333,
+      "duration": 29.583333333333332,
+      "speech_end": 323.4603333333333
+    },
+    {
+      "heading": "Den Baum von unten aufbauen",
+      "narration": "Wir legen zuerst die drei Zahlenknoten an. Danach verbinden wir eins und zwei mit einem Additionsknoten. Diese vollständige Addition wird anschließend das linke Kind einer neuen Subtraktion. Rechts kommt die Drei hin. Achte darauf: Wir verbinden Beschreibungen zu einer größeren Beschreibung. Dabei wird die Summe noch nicht ausgerechnet.",
+      "kind": "code",
+      "items": [
+        "Erst die Zahlenknoten",
+        "Dann die Addition",
+        "Dann die äußere Subtraktion"
+      ],
+      "caption": "Von den Blättern zur Wurzel entsteht der vollständige AST.",
+      "code": [
+        "Expr one = new IntLiteral(1);",
+        "Expr two = new IntLiteral(2);",
+        "Expr three = new IntLiteral(3);",
+        "Expr sum = new AddExpr(one, two);",
+        "Expr whole = new SubExpr(sum, three);"
+      ],
+      "index": 11,
+      "start": 324.04166666666663,
+      "duration": 29.25,
+      "speech_end": 352.7316666666666
+    },
+    {
+      "heading": "Struktur ist noch kein Ergebnis",
+      "narration": "Der fertige Baum sagt: Addiere eins und zwei, und ziehe danach drei ab. Er ist aber noch nicht der Ergebniswert null. Das Ausrechnen übernimmt später der Interpreter. Diese Trennung ist hilfreich, weil wir einen Baum vorher anschauen, prüfen oder verändern können, ohne seine Beschreibung schon durch das Ergebnis zu ersetzen.",
+      "kind": "compare",
+      "items": [
+        "AST: SubExpr mit einem AddExpr als linkem Kind",
+        "Beschreibung: (1 + 2) − 3",
+        "Ergebnis nach Auswertung: 0"
+      ],
+      "caption": "Ein AST beschreibt eine Rechnung; er ist nicht ihr Ergebnis.",
+      "index": 12,
+      "start": 353.29166666666663,
+      "duration": 27.708333333333332,
+      "speech_end": 380.4456666666666
+    },
+    {
+      "heading": "Die abstrakte Grammatik lesen",
+      "narration": "Auch die möglichen Baumformen lassen sich als Regeln zusammenfassen. Ein Ausdruck ist entweder ein Zahlenknoten, eine Addition mit zwei Ausdrücken oder eine Subtraktion mit zwei Ausdrücken. Diese Regel beschreibt unsere Datenstruktur. Sie fordert keine geschriebenen Klammerzeichen. Die konkrete Grammatik und diese abstrakte Grammatik beantworten deshalb unterschiedliche Fragen.",
+      "kind": "code",
+      "items": [
+        "Konkrete Grammatik: Wie sieht die Eingabe aus?",
+        "Abstrakte Grammatik: Wie sieht der AST aus?"
+      ],
+      "caption": "Die abstrakte Grammatik beschreibt die Baumformen.",
+      "code": [
+        "Expr = IntLiteral(Int)",
+        "     | AddExpr(Expr, Expr)",
+        "     | SubExpr(Expr, Expr)"
+      ],
+      "index": 13,
+      "start": 380.99999999999994,
+      "duration": 31.25,
+      "speech_end": 411.68199999999996
+    },
+    {
+      "heading": "Welcher Knoten gehört ganz nach oben?",
+      "narration": "Zeichne im Kopf den Baum für Plus, eins, Klammer Minus, fünf, zwei. Welche Operation steht an der Wurzel? Welcher der beiden Operanden ist wieder ein zusammengesetzter Ausdruck? Du musst noch kein Java schreiben. Suche zuerst nur die äußere Operation und danach ihre beiden vollständigen Teile.",
+      "kind": "quiz",
+      "items": [
+        "(+ 1 (- 5 2))",
+        "Was ist die Wurzel?",
+        "Welche Kinder hat die Wurzel?"
+      ],
+      "caption": "Beginne mit der äußersten Operation.",
+      "pause_seconds": 5,
+      "index": 14,
+      "start": 412.24999999999994,
+      "duration": 31.833333333333332,
+      "speech_end": 438.51599999999996
+    },
+    {
+      "heading": "Auflösung: Die äußere Operation bleibt oben",
+      "narration": "Die Wurzel ist die Addition. Links steht der Zahlenknoten eins. Rechts steht eine Subtraktion mit fünf und zwei als Kindern. Die innere Operation wird nicht zur Wurzel, nur weil sie zuerst ausgerechnet werden muss. Der Baum zeigt Zugehörigkeit. Die Reihenfolge der Auswertung lernen wir anschließend am Interpreter kennen.",
+      "kind": "tree",
+      "items": [
+        "Wurzel: AddExpr",
+        "Links: IntLiteral(1)",
+        "Rechts: vollständige SubExpr"
+      ],
+      "caption": "Äußere Operation oben; innere Operation als Teilbaum.",
+      "tree": {
+        "label": "AddExpr",
+        "children": [
+          {
+            "label": "IntLiteral(1)",
+            "children": []
+          },
+          {
+            "label": "SubExpr",
+            "children": [
+              {
+                "label": "IntLiteral(5)",
+                "children": []
+              },
+              {
+                "label": "IntLiteral(2)",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "index": 15,
+      "start": 444.08333333333326,
+      "duration": 28.916666666666668,
+      "speech_end": 472.41333333333324
+    }
+  ],
+  "slug": "vorlesung-1-video-03",
+  "build_signature": "a3a0d7e7f1e0d11a8ea8c9b528f3f5e4fba809d6d76eb75b9eab89b37c1d4288"
+}

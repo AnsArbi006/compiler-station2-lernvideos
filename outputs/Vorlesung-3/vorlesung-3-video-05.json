@@ -1,0 +1,255 @@
+{
+  "lecture": 3,
+  "date": "23.11.2026",
+  "video": 5,
+  "count": 9,
+  "title": "ANTLR-Grammatiken von Grund auf lesen",
+  "duration": 436.70833333333326,
+  "scenes": [
+    {
+      "heading": "Was ist ANTLR überhaupt?",
+      "narration": "Bis jetzt haben wir darüber gesprochen, wie man einen Parser selbst schreiben kann. ANTLR ist ein Werkzeug, das einen großen Teil dieser Arbeit aus einer Grammatik erzeugt. Du beschreibst die Regeln in einer Datei. Daraus entstehen unter anderem ein Lexer und ein Parser. Unsere eigene Entscheidung über die Sprache bleibt dabei weiterhin nötig.",
+      "kind": "flow",
+      "items": [
+        "Grammatikdatei: Regeln der Sprache",
+        "ANTLR: Code erzeugen",
+        "Lexer und Parser: Eingaben verarbeiten"
+      ],
+      "caption": "ANTLR erzeugt Werkzeuge aus deiner Sprachbeschreibung.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 28.5,
+      "speech_end": 30.922
+    },
+    {
+      "heading": "Lexer und Parser auseinanderhalten",
+      "narration": "Der Lexer erkennt aus Zeichen zunächst kleine Einheiten, die Tokens heißen. Aus einer geschriebenen Zahl wird beispielsweise ein Zahlen-Token. Der Parser untersucht anschließend, wie diese Tokens zusammenpassen. Die Klammer, das Plus und die Zahlen werden so zu einer erkannten Addition. Das Ergebnis dieser Erkennung ist zunächst ein Parse-Tree, noch nicht unser eigener AST.",
+      "kind": "flow",
+      "items": [
+        "Zeichen: (+ 2 3)",
+        "Lexer → Tokens",
+        "Parser → Parse-Tree",
+        "Eigener Builder → AST"
+      ],
+      "caption": "ANTLR liefert die Erkennung; unseren AST bauen wir zusätzlich.",
+      "index": 1,
+      "start": 31.5,
+      "duration": 31.041666666666668,
+      "speech_end": 61.989999999999995
+    },
+    {
+      "heading": "Eine bewusst kleine Beispielgrammatik",
+      "narration": "Wir beginnen mit einer kleinen Grammatik, die nur Zahlen und Addition kennt. Sie ist ein Lernbeispiel, nicht schon die vollständige L-Expr-Sprache. Die erste Zeile nennt die Grammatik Lispy; dazu gehört eine Datei namens Lispy Punkt g vier. Danach folgen Parser-Regeln mit kleinen Anfangsbuchstaben und Lexer-Regeln mit großen Anfangsbuchstaben.",
+      "kind": "code",
+      "items": [
+        "Kleiner Anfang: Parser-Regel",
+        "Großer Anfang: Lexer-Regel",
+        "Dieses Beispiel kennt nur Addition und Zahlen"
+      ],
+      "caption": "Zunächst ein kleines, vollständig überschaubares Sprachstück.",
+      "code": [
+        "grammar Lispy;",
+        "lexpr : eform EOF;",
+        "eform : '(' '+' eform eform+ ')' #addExpr",
+        "      | INT #intLit;",
+        "INT : [0-9]+;",
+        "WS : [ \\t\\r\\n]+ -> skip;"
+      ],
+      "index": 2,
+      "start": 62.54166666666667,
+      "duration": 28.958333333333332,
+      "speech_end": 90.94366666666667
+    },
+    {
+      "heading": "Eine Regel Zeile für Zeile",
+      "narration": "Eine Parser-Regel beginnt mit ihrem Namen. Danach steht ein Doppelpunkt. Rechts davon wird beschrieben, was vorkommen darf. Ein Semikolon beendet die Regel in der Grammatikdatei. Dieses Semikolon verlangt noch kein Semikolon in unserer Programmeingabe. Nur wenn wir es zusätzlich als Zeichen in einfachen Anführungszeichen hinschreiben, wäre es ein erwartetes Eingabezeichen.",
+      "kind": "code",
+      "items": [
+        "Doppelpunkt: Hier beginnt die Regelbeschreibung",
+        "Semikolon: Hier endet die Grammatikregel",
+        "';' wäre dagegen ein Zeichen der Eingabesprache"
+      ],
+      "caption": "Grammatikzeichen und Eingabezeichen sind zwei Ebenen.",
+      "code": [
+        "lexpr : eform EOF;",
+        "// Das Semikolon gehört zur Grammatik.",
+        "// Die Eingabe kann einfach (+ 2 3) sein."
+      ],
+      "index": 3,
+      "start": 91.5,
+      "duration": 32.333333333333336,
+      "speech_end": 123.262
+    },
+    {
+      "heading": "Die Startregel verlangt alles",
+      "narration": "Die Startregel lexpr erwartet eine eform und anschließend EOF. Eform ist der Name unserer Ausdrucksregel. EOF steht für Ende der Eingabe. Bei einer einzelnen Addition passt das. Wenn dahinter noch eine weitere Zahl folgt, bleibt ein Rest übrig. Genau diesen Rest soll der Parser mit der vollständigen Startregel als Fehler melden.",
+      "kind": "compare",
+      "items": [
+        "lexpr : eform EOF;",
+        "(+ 2 3) → passt",
+        "(+ 2 3) 9 → Rest vor EOF"
+      ],
+      "caption": "EOF verhindert, dass nur ein passender Anfang akzeptiert wird.",
+      "index": 4,
+      "start": 123.83333333333334,
+      "duration": 30.666666666666668,
+      "speech_end": 153.91533333333334
+    },
+    {
+      "heading": "Die Addition lesen",
+      "narration": "Die erste eform-Alternative erwartet eine öffnende Klammer, ein geschriebenes Pluszeichen, einen Ausdruck, weitere Ausdrücke und eine schließende Klammer. Das einzelne eform ist verpflichtend. Das anschließende eform mit Plus bedeutet mindestens eine weitere Wiederholung. Zusammen sind daher mindestens zwei Operanden nötig. Drei oder vier Operanden sind ebenfalls erlaubt.",
+      "kind": "code",
+      "items": [
+        "Erstes eform: 1 Pflichtoperand",
+        "eform+: mindestens 1 weiterer Operand",
+        "Zusammen: mindestens 2 Operanden"
+      ],
+      "caption": "Das Plus hinter einer Regel bedeutet Wiederholung.",
+      "code": [
+        "eform : '(' '+' eform eform+ ')' #addExpr",
+        "      | INT #intLit;",
+        "// (+ 2 3)       erlaubt",
+        "// (+ 2 3 4)     erlaubt"
+      ],
+      "index": 5,
+      "start": 154.5,
+      "duration": 32.291666666666664,
+      "speech_end": 186.214
+    },
+    {
+      "heading": "Zwei unterschiedliche Pluszeichen",
+      "narration": "Hier lohnt sich ein genauer Blick. Das Plus in einfachen Anführungszeichen ist wirklich das Pluszeichen unserer Eingabe. Das Plus direkt hinter dem Regelnamen bedeutet dagegen mindestens eine Wiederholung. Ebenso bedeutet Sternchen außerhalb von Anführungszeichen beliebig oft, auch keinmal. Ein Fragezeichen bedeutet optional, also nullmal oder einmal. Das sind Mengenangaben für Grammatikteile.",
+      "kind": "table",
+      "items": [
+        "'+' → geschriebenes Pluszeichen",
+        "eform+ → mindestens einmal",
+        "eform* → nullmal oder öfter",
+        "eform? → nullmal oder einmal"
+      ],
+      "caption": "Anführungszeichen unterscheiden Zeichen von Grammatiknotation.",
+      "index": 6,
+      "start": 186.79166666666666,
+      "duration": 33.625,
+      "speech_end": 219.82566666666665
+    },
+    {
+      "heading": "Alternativen und Zahlen erkennen",
+      "narration": "Der senkrechte Strich bedeutet oder. Eine eform darf also eine Addition oder ein Zahlen-Token sein. Die Lexer-Regel INT beschreibt eine oder mehrere Ziffern zwischen null und neun. Dadurch kann eine Zahl wie zweiundvierzig als ein zusammenhängendes Token erkannt werden. Eine alleinstehende Klammer wäre dagegen keine vollständige eform.",
+      "kind": "expression",
+      "items": [
+        "eform: Addition ODER INT",
+        "INT: eine oder mehrere Ziffern",
+        "42 → ein INT-Token"
+      ],
+      "caption": "Alternativen beschreiben verschiedene zulässige Formen.",
+      "tokens": [
+        "42"
+      ],
+      "active": 0,
+      "index": 7,
+      "start": 220.41666666666666,
+      "duration": 29.208333333333332,
+      "speech_end": 249.03466666666665
+    },
+    {
+      "heading": "Leerzeichen überspringen",
+      "narration": "Die WS-Regel erkennt Leerzeichen, Tabulatoren und Zeilenumbrüche. Der Zusatz skip sagt dem Lexer, dass er daraus kein normales Token an den Parser weitergeben soll. So kann unsere Addition mit oder ohne zusätzliche Abstände geschrieben werden. Wir müssen nicht in jeder Parser-Regel erneut erwähnen, wo Leerzeichen erlaubt sind.",
+      "kind": "compare",
+      "items": [
+        "(+ 2 3)",
+        "( +   2   3 )",
+        "WS erkennt Abstände und überspringt sie"
+      ],
+      "caption": "Abstände werden hier schon beim Lexen behandelt.",
+      "index": 8,
+      "start": 249.625,
+      "duration": 27.583333333333332,
+      "speech_end": 276.635
+    },
+    {
+      "heading": "Wofür sind die Labels da?",
+      "narration": "Hinter einer Alternative kann ein Name mit einer Raute stehen. Das ist ein Label, also eine Bezeichnung dieser Variante. AddExpr bezeichnet die Additionsalternative, intLit die Zahlenalternative. ANTLR kann daraus passende Kontextklassen und Visitor-Methoden erzeugen. Das Label ist keine neue Parser-Regel, die wir beliebig an anderer Stelle aufrufen könnten.",
+      "kind": "cards",
+      "items": [
+        "#addExpr → AddExprContext",
+        "#addExpr → visitAddExpr",
+        "#intLit → IntLitContext und visitIntLit"
+      ],
+      "caption": "Labels benennen Varianten für die spätere Verarbeitung.",
+      "index": 9,
+      "start": 277.2083333333333,
+      "duration": 31.083333333333332,
+      "speech_end": 307.7223333333333
+    },
+    {
+      "heading": "Regelname, Variantenname und Elementname",
+      "narration": "Drei Namensarten darfst du auseinanderhalten. Eform ist eine aufrufbare Parser-Regel. Ein Name nach der Raute bezeichnet eine ihrer Alternativen. Ein Name vor einem Gleichheitszeichen kann ein einzelnes Element markieren, etwa den linken Ausdruck. Wenn wir Alternativen einer Regel mit Labels versehen, versehen wir alle ihre Alternativen mit Labels.",
+      "kind": "code",
+      "items": [
+        "eform: Parser-Regel",
+        "#addExpr: Name einer Alternative",
+        "left=expr: Name eines Elements"
+      ],
+      "caption": "Namen erleichtern den Zugriff auf erkannte Bestandteile.",
+      "code": [
+        "// Schema für ein benanntes Element:",
+        "example : left=expr '+' right=expr;",
+        "// left und right sind Zugriffsbezeichnungen."
+      ],
+      "index": 10,
+      "start": 308.29166666666663,
+      "duration": 30.0,
+      "speech_end": 337.72566666666665
+    },
+    {
+      "heading": "Was ist hier die Mindestanzahl?",
+      "narration": "Betrachte noch einmal den Teil eform, gefolgt von eform mit Plus. Wie viele Operanden braucht die Addition mindestens? Überlege dabei getrennt: Wie viel verlangt das erste eform? Wie viel verlangt die Wiederholung mit Plus? Eine Addition mit nur einem Operanden soll in diesem kleinen Beispiel nicht akzeptiert werden.",
+      "kind": "quiz",
+      "items": [
+        "eform eform+",
+        "Erster Teil verlangt: ?",
+        "Zweiter Teil verlangt mindestens: ?",
+        "Insgesamt mindestens: ?"
+      ],
+      "caption": "Zähle die beiden Anforderungen zusammen.",
+      "pause_seconds": 5,
+      "index": 11,
+      "start": 338.29166666666663,
+      "duration": 32.458333333333336,
+      "speech_end": 365.1816666666666
+    },
+    {
+      "heading": "Die Auflösung und ein häufiger Stolperstein",
+      "narration": "Das erste eform verlangt einen Operanden. Das eform mit Plus verlangt mindestens einen weiteren. Insgesamt brauchen wir also mindestens zwei. Der Ausdruck mit zwei und drei passt. Der Ausdruck mit nur zwei passt nicht. Unäres Minus würde deshalb eine eigene Alternative benötigen, in der nach dem Minus nur ein einziger Ausdruck verlangt wird.",
+      "kind": "compare",
+      "items": [
+        "(+ 2 3) → 2 Operanden → erlaubt",
+        "(+ 2) → 1 Operand → nicht erlaubt",
+        "Unäres Minus: '(' '-' eform ')'"
+      ],
+      "caption": "Wiederholungszeichen bestimmen die erlaubte Anzahl.",
+      "index": 12,
+      "start": 370.74999999999994,
+      "duration": 31.0,
+      "speech_end": 401.16799999999995
+    },
+    {
+      "heading": "Was ANTLR noch nicht für uns erledigt",
+      "narration": "Aus der Grammatik kann ANTLR Lexer, Parser und mit entsprechender Generierungsoption Visitor-Klassen erzeugen. Der Parser baut einen Parse-Tree mit Grammatikstruktur. Er berechnet dadurch noch kein Ergebnis und erzeugt auch nicht automatisch unsere AddExpr-Objekte. Dafür schreiben wir einen AST-Builder. Vorher klären wir, wie der Lexer bei konkurrierenden Token-Regeln entscheidet.",
+      "kind": "flow",
+      "items": [
+        "Grammatik → generierte Klassen",
+        "Eingabe → Parse-Tree",
+        "Eigener AST-Builder → AST",
+        "Interpreter → berechneter Wert"
+      ],
+      "caption": "Erkennen, Baum bauen und auswerten bleiben getrennte Schritte.",
+      "index": 13,
+      "start": 401.74999999999994,
+      "duration": 31.958333333333332,
+      "speech_end": 433.12799999999993
+    }
+  ],
+  "slug": "vorlesung-3-video-05",
+  "build_signature": "1e2642ef9b8b4cffb6a3cc79079282b6e4d2da8db695d75325540409f5224fd2"
+}

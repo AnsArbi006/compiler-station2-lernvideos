@@ -1,0 +1,284 @@
+{
+  "lecture": 3,
+  "date": "23.11.2026",
+  "video": 3,
+  "count": 9,
+  "title": "Vorrang und Assoziativität sicher unterscheiden",
+  "duration": 419.20833333333337,
+  "scenes": [
+    {
+      "heading": "Warum brauchen wir neue Regeln?",
+      "narration": "In Lispy zeigen Klammern und der vorangestellte Operator die Struktur sehr deutlich. In der üblichen Schreibweise steht der Operator zwischen seinen Operanden. Das heißt Infix-Schreibweise. Bei eins plus zwei mal drei müssen wir nun festlegen, welche Teile zusammengehören. Dafür brauchen wir zwei verschiedene Begriffe: Vorrang und Assoziativität.",
+      "kind": "compare",
+      "items": [
+        "Lispy: (+ 1 (* 2 3))",
+        "Infix: 1 + 2 * 3",
+        "Wie werden die Teile gruppiert?"
+      ],
+      "caption": "Infix-Schreibweise braucht Regeln für die Gruppierung.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 29.375,
+      "speech_end": 31.81
+    },
+    {
+      "heading": "Zwei mögliche Klammerungen",
+      "narration": "Schau zunächst nur auf mögliche Klammern. Wenn wir eins plus zwei zuerst zusammennehmen, erhalten wir drei mal drei und damit neun. Wenn wir zwei mal drei zuerst zusammennehmen, erhalten wir eins plus sechs und damit sieben. Dieselben Zahlen und Zeichen reichen also noch nicht aus, um die gewünschte Bedeutung zu erkennen.",
+      "kind": "compare",
+      "items": [
+        "(1 + 2) * 3 → 3 * 3 → 9",
+        "1 + (2 * 3) → 1 + 6 → 7",
+        "Gleiche Zeichen, unterschiedliche Struktur"
+      ],
+      "caption": "Die Gruppierung beeinflusst das Ergebnis.",
+      "index": 1,
+      "start": 32.375,
+      "duration": 26.166666666666668,
+      "speech_end": 57.969
+    },
+    {
+      "heading": "Vorrang bedeutet stärkere Bindung",
+      "narration": "Vorrang beantwortet die Frage: Welcher Operator bindet seine Nachbarn stärker? Bei uns bindet Multiplikation stärker als Addition. Deshalb gehören zwei mal drei zusammen. Die Addition bekommt rechts das Ergebnis dieser gesamten Multiplikation. Du kennst das als Punkt vor Strich. Im Parser müssen wir diese bekannte Regel ausdrücklich abbilden.",
+      "kind": "expression",
+      "items": [
+        "1 + 2 * 3",
+        "* bindet stärker als +",
+        "1 + (2 * 3) = 7"
+      ],
+      "caption": "Vorrang vergleicht verschiedene Bindungsstärken.",
+      "tokens": [
+        "1",
+        "+",
+        "2",
+        "*",
+        "3"
+      ],
+      "active": 3,
+      "index": 2,
+      "start": 58.54166666666667,
+      "duration": 30.125,
+      "speech_end": 88.09566666666667
+    },
+    {
+      "heading": "Der richtige Baum",
+      "narration": "Im Baum steht die Addition oben. Ihr linkes Kind ist eins, ihr rechtes Kind ist die Multiplikation aus zwei und drei. Das wirkt vielleicht zuerst verkehrt: Der stärkere Operator steht weiter unten. Aber genau dadurch muss sein Ergebnis vorliegen, bevor die äußere Addition fertig werden kann. Oben steht die äußere Gesamtaufgabe.",
+      "kind": "tree",
+      "items": [
+        "Oben: äußere Addition",
+        "Rechts innen: Multiplikation",
+        "Zuerst 2 × 3, dann + 1"
+      ],
+      "caption": "Stärker gebundene Teilrechnungen liegen tiefer im Baum.",
+      "tree": {
+        "label": "AddExpr",
+        "children": [
+          {
+            "label": "1"
+          },
+          {
+            "label": "MulExpr",
+            "children": [
+              {
+                "label": "2"
+              },
+              {
+                "label": "3"
+              }
+            ]
+          }
+        ]
+      },
+      "index": 3,
+      "start": 88.66666666666667,
+      "duration": 28.708333333333332,
+      "speech_end": 116.80466666666668
+    },
+    {
+      "heading": "Wenn beide Operatoren gleich stark sind",
+      "narration": "Jetzt betrachten wir acht geteilt durch vier geteilt durch zwei. Beide Operatoren sind Divisionen und damit gleich stark. Die Vorrangregel kann hier nichts unterscheiden. Wir benötigen eine weitere Festlegung: Sollen wir die Kette von links oder von rechts gruppieren? Genau diese Frage beantwortet Assoziativität. Das Wort beschreibt hier eine Klammerungsregel.",
+      "kind": "expression",
+      "items": [
+        "8 / 4 / 2",
+        "Beide Operatoren haben denselben Vorrang",
+        "Links oder rechts gruppieren?"
+      ],
+      "caption": "Gleicher Vorrang führt zur Frage nach der Assoziativität.",
+      "tokens": [
+        "8",
+        "/",
+        "4",
+        "/",
+        "2"
+      ],
+      "active": 1,
+      "index": 4,
+      "start": 117.375,
+      "duration": 30.958333333333332,
+      "speech_end": 147.769
+    },
+    {
+      "heading": "Linksassoziativ Schritt für Schritt",
+      "narration": "Division ist in unserer Sprache linksassoziativ. Wir fassen also zuerst acht geteilt durch vier zusammen. Das liefert zwei. Danach teilen wir diese Zwei durch die letzte Zwei und erhalten eins. Das ist dieselbe schrittweise Weiterverwendung des Ergebnisses, die wir schon bei mehreren Operanden in Lispy kennengelernt haben.",
+      "kind": "flow",
+      "items": [
+        "(8 / 4) / 2",
+        "8 / 4 = 2",
+        "2 / 2 = 1"
+      ],
+      "caption": "Linksassoziativ: Das bisherige Ergebnis steht im nächsten Schritt links.",
+      "index": 5,
+      "start": 148.33333333333334,
+      "duration": 27.666666666666668,
+      "speech_end": 175.43933333333334
+    },
+    {
+      "heading": "Rechts gruppiert käme etwas anderes heraus",
+      "narration": "Bei einer rechten Gruppierung würden wir zuerst vier durch zwei teilen. Das liefert zwei. Danach teilen wir acht durch diese Zwei und erhalten vier. Links kam eins heraus, rechts kommt vier heraus. Assoziativität ist also keine unwichtige Schreibfrage. Sie legt fest, welcher Rechenbaum aus derselben Operatorfolge entstehen soll.",
+      "kind": "compare",
+      "items": [
+        "Links: (8 / 4) / 2 = 1",
+        "Rechts: 8 / (4 / 2) = 4",
+        "Unsere Regel: linksassoziativ"
+      ],
+      "caption": "Division macht unterschiedliche Klammerungen sichtbar.",
+      "index": 6,
+      "start": 176.0,
+      "duration": 29.75,
+      "speech_end": 205.194
+    },
+    {
+      "heading": "Subtraktion ist ebenfalls linksassoziativ",
+      "narration": "Dasselbe prüfen wir mit sieben minus zwei minus eins. Links gruppiert ergibt sieben minus zwei zunächst fünf, danach fünf minus eins gleich vier. Rechts gruppiert wäre zwei minus eins zunächst eins, danach sieben minus eins gleich sechs. In unserer Sprache wählen wir ohne zusätzliche Klammern die erste Variante.",
+      "kind": "compare",
+      "items": [
+        "(7 − 2) − 1 = 4",
+        "7 − (2 − 1) = 6",
+        "Ohne Klammern: Ergebnis 4"
+      ],
+      "caption": "Auch Subtraktionsketten werden von links aufgebaut.",
+      "index": 7,
+      "start": 205.75,
+      "duration": 27.166666666666668,
+      "speech_end": 232.328
+    },
+    {
+      "heading": "Warum Addition als Test oft nicht reicht",
+      "narration": "Bei kleinen Additionen sehen wir unterschiedliche Baumformen am Zahlenwert häufig nicht. Eins plus zwei, danach plus drei ergibt sechs. Eins plus die Summe aus zwei und drei ebenfalls. Trotzdem sind es verschiedene Bäume. Wenn wir Klammerung testen wollen, sind Subtraktion und Division anschaulicher, weil ein falscher Baum dort sofort auffällt.",
+      "kind": "compare",
+      "items": [
+        "(1 + 2) + 3 = 6",
+        "1 + (2 + 3) = 6",
+        "Gleicher Wert beweist nicht die richtige Baumform"
+      ],
+      "caption": "Zum Testen der Klammerung eignen sich Minus und Division besonders.",
+      "index": 8,
+      "start": 232.91666666666666,
+      "duration": 30.291666666666668,
+      "speech_end": 262.63866666666667
+    },
+    {
+      "heading": "Geschriebene Klammern haben Vorrang",
+      "narration": "Wenn du selbst Klammern setzt, geben diese die gewünschte Gruppierung vor. Bei Klammer eins plus zwei, Klammer zu, mal drei wird die Addition zu einem gemeinsamen Operanden. Nun steht Multiplikation oben im Baum und Addition links darunter. Das Ergebnis lautet neun. Die normalen Vorrangregeln gelten innerhalb jeder geklammerten Teilrechnung weiter.",
+      "kind": "tree",
+      "items": [
+        "(1 + 2) * 3",
+        "Klammer bildet einen gemeinsamen Operanden",
+        "3 * 3 = 9"
+      ],
+      "caption": "Klammern können die normale Gruppierung gezielt verändern.",
+      "tree": {
+        "label": "MulExpr",
+        "children": [
+          {
+            "label": "AddExpr",
+            "children": [
+              {
+                "label": "1"
+              },
+              {
+                "label": "2"
+              }
+            ]
+          },
+          {
+            "label": "3"
+          }
+        ]
+      },
+      "index": 9,
+      "start": 263.2083333333333,
+      "duration": 30.0,
+      "speech_end": 292.61833333333334
+    },
+    {
+      "heading": "Auch unäres Minus bekommt seinen Platz",
+      "narration": "Unäres Minus bindet in unserer Ausdruckssprache stärker als Multiplikation und Addition. Bei minus eins plus zwei gehört das Vorzeichen zunächst nur zur Eins. Danach addieren wir zwei und erhalten eins. Wollten wir die ganze Summe negieren, müssten wir minus Klammer eins plus zwei schreiben. Das würde minus drei ergeben.",
+      "kind": "compare",
+      "items": [
+        "−1 + 2 = (−1) + 2 = 1",
+        "−(1 + 2) = −3",
+        "Unäres Minus bindet hier besonders stark"
+      ],
+      "caption": "Der Bereich des Vorzeichens muss klar begrenzt sein.",
+      "index": 10,
+      "start": 293.2083333333333,
+      "duration": 28.541666666666668,
+      "speech_end": 321.1783333333333
+    },
+    {
+      "heading": "Vorrang oder Assoziativität?",
+      "narration": "Ordne die beiden Fragen zu. Erstens: Warum rechnen wir bei zwei plus drei mal vier die Multiplikation innerhalb des rechten Operanden? Zweitens: Warum wird bei acht geteilt durch vier geteilt durch zwei von links gruppiert? Du brauchst keine neuen Zahlen auszurechnen. Gesucht ist nur, welche Regel die jeweilige Entscheidung erklärt.",
+      "kind": "quiz",
+      "items": [
+        "2 + 3 * 4: Welche Regel entscheidet?",
+        "8 / 4 / 2: Welche Regel entscheidet?",
+        "Begriffe: Vorrang und Assoziativität"
+      ],
+      "caption": "Unterscheide unterschiedliche Stärke von gleicher Stärke.",
+      "pause_seconds": 5,
+      "index": 11,
+      "start": 321.75,
+      "duration": 33.875,
+      "speech_end": 350.056
+    },
+    {
+      "heading": "Die Begriffe sauber zuordnen",
+      "narration": "Im ersten Beispiel entscheidet der Vorrang: Multiplikation bindet stärker als Addition. Im zweiten Beispiel entscheidet die Assoziativität: Beide Divisionen haben denselben Vorrang, und wir klammern links. Merke dir deshalb zwei getrennte Fragen. Erst: Welche Teile binden stärker? Danach: Wie gruppieren wir eine Kette auf derselben Stufe?",
+      "kind": "table",
+      "items": [
+        "Vorrang: unterschiedliche Bindungsstärken",
+        "Assoziativität: Gruppierung auf derselben Stufe",
+        "2 + (3 * 4) = 14",
+        "(8 / 4) / 2 = 1"
+      ],
+      "caption": "Zwei Regeln lösen zwei verschiedene Strukturfragen.",
+      "index": 12,
+      "start": 355.625,
+      "duration": 30.166666666666668,
+      "speech_end": 385.227
+    },
+    {
+      "heading": "Wie bringen wir das dem Parser bei?",
+      "narration": "Eine flache Grammatik mit Addition und Multiplikation auf derselben Ebene beschreibt ohne weitere Festlegungen mehrere mögliche Bäume. Wir wollen aber genau den passenden Baum erhalten. Im nächsten Video bauen wir deshalb mehrere Grammatikstufen. Sie bilden die Vorrangregeln ab. Beim anschließenden Baumaufbau verwenden wir eine Links-Faltung für gleich starke Operatoren.",
+      "kind": "code",
+      "items": [
+        "Eine flache Regel lässt mehrere Bäume zu",
+        "Grammatikstufen legen den Vorrang fest",
+        "Links-Faltung baut die gewünschte Kette"
+      ],
+      "caption": "Der Parser muss die gewünschte Struktur ausdrücklich erzeugen.",
+      "code": [
+        "expr ::= expr \"+\" expr",
+        "       | expr \"*\" expr",
+        "       | INT",
+        "// Ohne weitere Regeln mehrdeutig."
+      ],
+      "index": 13,
+      "start": 385.7916666666667,
+      "duration": 30.416666666666668,
+      "speech_end": 415.63366666666667
+    }
+  ],
+  "slug": "vorlesung-3-video-03",
+  "build_signature": "d39f93827f76a78af6bbc8dba675be9b05fda4e067f7c55c4742aba861a572b5"
+}

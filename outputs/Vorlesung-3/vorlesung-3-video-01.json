@@ -1,0 +1,298 @@
+{
+  "lecture": 3,
+  "date": "23.11.2026",
+  "video": 1,
+  "count": 9,
+  "title": "L-Expr: Multiplikation, Division und unäres Minus",
+  "duration": 412.58333333333337,
+  "scenes": [
+    {
+      "heading": "Unsere kleine Sprache wächst",
+      "narration": "Bisher konnte unsere kleine Sprache L Int mit ganzen Zahlen, Addition und Subtraktion umgehen. Jetzt bekommt sie drei neue Möglichkeiten: malnehmen, teilen und ein Vorzeichen umdrehen. Diese erweiterte Sprache heißt L Expr. Wir lernen zuerst die Schreibweise und bauen danach die passenden Rechenbäume. Du brauchst dafür noch keine neue Java-Technik.",
+      "kind": "cards",
+      "items": [
+        "Bisher: Zahlen, + und −",
+        "Neu: ×, ÷ und Vorzeichenwechsel",
+        "L-Int → L-Expr"
+      ],
+      "caption": "Neue Möglichkeiten auf dem bekannten Fundament.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 30.583333333333332,
+      "speech_end": 33.010000000000005
+    },
+    {
+      "heading": "Erst die vertraute Schreibweise",
+      "narration": "In unserer Lispy-Schreibweise steht die Rechenanweisung vorn in der Klammer. Das Beispiel bedeutet: Addiere zwei und drei. Die Zwei und die Drei heißen Operanden. Das sind einfach die Dinge, mit denen gerechnet wird. Eine Klammer umfasst immer eine vollständige Rechenanweisung, also einen Ausdruck.",
+      "kind": "expression",
+      "items": [
+        "(+ 2 3)",
+        "Anweisung: addieren",
+        "Operanden: 2 und 3"
+      ],
+      "caption": "Operator vorn, Operanden dahinter.",
+      "tokens": [
+        "(",
+        "+",
+        "2",
+        "3",
+        ")"
+      ],
+      "active": 1,
+      "index": 1,
+      "start": 33.58333333333333,
+      "duration": 27.041666666666668,
+      "speech_end": 60.06533333333333
+    },
+    {
+      "heading": "Multiplikation lesen",
+      "narration": "Für Multiplikation verwenden wir ein Sternchen. Sternchen, zwei, drei innerhalb einer Klammer bedeutet also zwei mal drei. Das Ergebnis ist sechs. Du musst die Schreibweise nicht im Kopf umsortieren können: Markiere zuerst den Operator und dann seine beiden Operanden. So erkennst du Stück für Stück, was gemeint ist.",
+      "kind": "expression",
+      "items": [
+        "(* 2 3)",
+        "2 × 3 = 6",
+        "* bedeutet Multiplikation"
+      ],
+      "caption": "Das Sternchen ist unsere Mal-Anweisung.",
+      "tokens": [
+        "(",
+        "*",
+        "2",
+        "3",
+        ")"
+      ],
+      "active": 1,
+      "index": 2,
+      "start": 60.625,
+      "duration": 28.208333333333332,
+      "speech_end": 88.283
+    },
+    {
+      "heading": "Ein Ausdruck steckt im anderen",
+      "narration": "Jetzt steht rechts keine einzelne Zahl, sondern eine ganze Addition. Bei zwei mal Klammer drei plus vier rechnen wir zuerst die innere Addition. Sie liefert sieben. Danach bleibt außen zwei mal sieben, also vierzehn. Der innere Ausdruck nimmt denselben Platz ein, an dem vorher eine einzelne Zahl stand.",
+      "kind": "flow",
+      "items": [
+        "(* 2 (+ 3 4))",
+        "(+ 3 4) → 7",
+        "(* 2 7) → 14"
+      ],
+      "caption": "Ein Operand darf selbst eine ganze Rechnung sein.",
+      "index": 3,
+      "start": 88.83333333333333,
+      "duration": 26.291666666666668,
+      "speech_end": 114.57133333333333
+    },
+    {
+      "heading": "Der Baum zeigt die Aufgaben",
+      "narration": "Unser AST ist ein Baum, der nur die Bedeutung der Rechnung enthält. Oben steht hier die Multiplikation. Links hängt die Zwei, rechts die Addition mit Drei und Vier. Der englische Klassenname MulExpr steht für Multiplikationsausdruck. Ein solcher Knoten hat zwei Kinder: einen linken und einen rechten Operanden.",
+      "kind": "tree",
+      "items": [
+        "MulExpr: Multiplikation",
+        "AddExpr: Addition",
+        "IntLiteral: eine geschriebene ganze Zahl"
+      ],
+      "caption": "Die äußere Rechnung steht über ihren Operanden.",
+      "tree": {
+        "label": "MulExpr",
+        "children": [
+          {
+            "label": "2"
+          },
+          {
+            "label": "AddExpr",
+            "children": [
+              {
+                "label": "3"
+              },
+              {
+                "label": "4"
+              }
+            ]
+          }
+        ]
+      },
+      "index": 4,
+      "start": 115.125,
+      "duration": 27.916666666666668,
+      "speech_end": 142.471
+    },
+    {
+      "heading": "Division kommt dazu",
+      "narration": "Der Schrägstrich ist die Anweisung zum Teilen. Zwölf geteilt durch drei ergibt vier. Auch Division bekommt im AST einen eigenen Knotentyp: DivExpr. Genau wie bei Subtraktion darfst du die Seiten nicht vertauschen. Zwölf geteilt durch drei bedeutet etwas anderes als drei geteilt durch zwölf.",
+      "kind": "compare",
+      "items": [
+        "(/ 12 3) → 12 ÷ 3 → 4",
+        "DivExpr(links, rechts)",
+        "Reihenfolge der Operanden bleibt erhalten"
+      ],
+      "caption": "Links wird durch rechts geteilt.",
+      "index": 5,
+      "start": 143.04166666666666,
+      "duration": 26.25,
+      "speech_end": 168.73166666666665
+    },
+    {
+      "heading": "Mehr als zwei Operanden",
+      "narration": "Bei mehreren Operanden arbeiten wir schrittweise von links. Zwölf geteilt durch drei ergibt vier. Dieses Zwischenergebnis teilen wir anschließend durch zwei und erhalten zwei. Wir bilden also keine unabhängigen Zweierpaare. Das bisherige Ergebnis wird immer der linke Operand der nächsten Rechnung. Diese Bauweise heißt Links-Faltung.",
+      "kind": "flow",
+      "items": [
+        "(/ 12 3 2)",
+        "12 ÷ 3 = 4",
+        "4 ÷ 2 = 2",
+        "AST: Div(Div(12, 3), 2)"
+      ],
+      "caption": "Das Zwischenergebnis wandert in den nächsten Schritt.",
+      "index": 6,
+      "start": 169.29166666666666,
+      "duration": 29.458333333333332,
+      "speech_end": 198.17366666666666
+    },
+    {
+      "heading": "Minus mit nur einem Operanden",
+      "narration": "Neu ist eine Minus-Anweisung mit genau einem Operanden: Klammer auf, Minus, fünf, Klammer zu. Sie bedeutet: Drehe das Vorzeichen von fünf um. Das Ergebnis ist minus fünf. Unär bedeutet genau ein Operand. Die bekannte Subtraktion mit zwei Operanden heißt dagegen binär. Das sind Namen für die Anzahl der Operanden.",
+      "kind": "compare",
+      "items": [
+        "(- 5) → Vorzeichenwechsel → −5",
+        "(- 8 3) → Subtraktion → 5",
+        "unär: 1 Operand · binär: 2 Operanden"
+      ],
+      "caption": "Ein Minuszeichen kann zwei unterschiedliche Aufgaben haben.",
+      "index": 7,
+      "start": 198.75,
+      "duration": 30.333333333333332,
+      "speech_end": 228.52
+    },
+    {
+      "heading": "Warum steht plötzlich eine Null da?",
+      "narration": "Für den Vorzeichenwechsel brauchen wir keinen zusätzlichen Baumtyp. Wir benutzen die vorhandene Subtraktion: null minus fünf ergibt minus fünf. Die Null steht wirklich links. Fünf minus null wäre dagegen fünf und würde das Vorzeichen nicht ändern. Wir drehen also nicht die Reihenfolge um, sondern ergänzen links eine Null.",
+      "kind": "flow",
+      "items": [
+        "(- 5)",
+        "SubExpr(IntLiteral(0), IntLiteral(5))",
+        "0 − 5 = −5"
+      ],
+      "caption": "Vorzeichenwechsel wird als null minus Operand gebaut.",
+      "index": 8,
+      "start": 229.08333333333334,
+      "duration": 27.75,
+      "speech_end": 256.26133333333337
+    },
+    {
+      "heading": "Desugaring ganz einfach",
+      "narration": "Diese Übersetzung nennt man Desugaring. Das Wort bedeutet hier: Eine bequeme Schreibweise wird in bereits vorhandene Bausteine übersetzt. Außen darfst du ein unäres Minus schreiben. Innen bekommt der Interpreter eine normale Subtraktion. Der Operand kann wiederum ein ganzer Ausdruck sein, etwa drei plus zwei. Dann bleibt dieser Ausdruck vollständig rechts hängen.",
+      "kind": "tree",
+      "items": [
+        "(- (+ 3 2))",
+        "0 − (3 + 2) = −5",
+        "Kein neuer AST-Typ für unäres Minus nötig"
+      ],
+      "caption": "Bequeme Syntax, bekannte innere Bausteine.",
+      "tree": {
+        "label": "SubExpr",
+        "children": [
+          {
+            "label": "0"
+          },
+          {
+            "label": "AddExpr",
+            "children": [
+              {
+                "label": "3"
+              },
+              {
+                "label": "2"
+              }
+            ]
+          }
+        ]
+      },
+      "index": 9,
+      "start": 256.83333333333337,
+      "duration": 31.625,
+      "speech_end": 287.8753333333334
+    },
+    {
+      "heading": "Schreibweise und Bedeutung trennen",
+      "narration": "Achte auf die Sprache, in der du gerade schreibst. In dieser Lispy-Grammatik schreibst du eine negative Zahl als geklammerte Minus-Anweisung. Eine alleinstehende Zeichenfolge minus drei passt dort nicht als Zahlenliteral. Später verwenden wir C Expr mit einer anderen Schreibweise. Dort ist minus drei ohne diese äußeren Klammern möglich.",
+      "kind": "compare",
+      "items": [
+        "Lispy: (- 3)",
+        "Lispy: -3 ist hier kein einzelnes INT",
+        "C-Expr später: -3"
+      ],
+      "caption": "Gleiche Bedeutung kann verschieden geschrieben werden.",
+      "index": 10,
+      "start": 288.45833333333337,
+      "duration": 28.625,
+      "speech_end": 316.5003333333334
+    },
+    {
+      "heading": "Eine kleine Denkpause",
+      "narration": "Wir setzen die beiden neuen Ideen zusammen. Links steht zwei. Rechts steht eine Minus-Anweisung mit dem einzigen Operanden drei. Überlege zuerst, welchen Wert die rechte Seite liefert. Erst dann rechnest du die äußere Multiplikation. Wenn du mehr Zeit brauchst, halte das Video kurz an.",
+      "kind": "quiz",
+      "items": [
+        "(* 2 (- 3))",
+        "Schritt 1: Welchen Wert liefert (- 3)?",
+        "Schritt 2: Was ergibt die Multiplikation?"
+      ],
+      "caption": "Erst innen verstehen, dann außen rechnen.",
+      "pause_seconds": 5,
+      "index": 11,
+      "start": 317.08333333333337,
+      "duration": 31.458333333333332,
+      "speech_end": 342.9653333333334
+    },
+    {
+      "heading": "Die Auflösung Schritt für Schritt",
+      "narration": "Die rechte Seite wird zu null minus drei. Das ist minus drei. Die äußere Rechnung lautet deshalb zwei mal minus drei und ergibt minus sechs. Im Baum steht oben MulExpr. Sein rechtes Kind ist SubExpr mit Null und Drei. Alle Schritte passen zu Bausteinen, die wir gerade kennengelernt haben.",
+      "kind": "tree",
+      "items": [
+        "(- 3) → 0 − 3 → −3",
+        "2 × (−3) = −6",
+        "Ergebnis: −6"
+      ],
+      "caption": "Der Baum enthält Multiplikation und gewöhnliche Subtraktion.",
+      "tree": {
+        "label": "MulExpr",
+        "children": [
+          {
+            "label": "2"
+          },
+          {
+            "label": "SubExpr",
+            "children": [
+              {
+                "label": "0"
+              },
+              {
+                "label": "3"
+              }
+            ]
+          }
+        ]
+      },
+      "index": 12,
+      "start": 348.5416666666667,
+      "duration": 27.625,
+      "speech_end": 375.5756666666667
+    },
+    {
+      "heading": "Was aus diesem Video bleiben soll",
+      "narration": "L Expr erweitert die bisherigen Regeln. In den Unterlagen stehen alte und neue Regeln teilweise getrennt; für eine vollständige Grammatik führen wir ihre Alternativen zusammen. Multiplikation und Division bekommen eigene binäre Baumknoten. Unäres Minus wird zu null minus Operand. Als Nächstes bringen wir dem Interpreter bei, die neuen Baumknoten tatsächlich auszurechnen.",
+      "kind": "cards",
+      "items": [
+        "Grammatik: alte und neue Alternativen zusammenführen",
+        "Neue AST-Knoten: MulExpr und DivExpr",
+        "Unäres Minus: SubExpr(0, Operand)",
+        "Nächster Schritt: den Interpreter erweitern"
+      ],
+      "caption": "Schreibweise, Baum und Ausführung bleiben getrennte Aufgaben.",
+      "index": 13,
+      "start": 376.1666666666667,
+      "duration": 33.416666666666664,
+      "speech_end": 409.00866666666667
+    }
+  ],
+  "slug": "vorlesung-3-video-01",
+  "build_signature": "0940003afcfb1f7c9d93ebd9e99dd9b89283185474be8485f588000d937775fd"
+}

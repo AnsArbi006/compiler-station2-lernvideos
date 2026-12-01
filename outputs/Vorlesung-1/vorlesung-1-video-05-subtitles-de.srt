@@ -1,0 +1,451 @@
+1
+00:00:03,354 --> 00:00:08,502
+Auf dem Bildschirm stehen zwei Dinge, in denen
+jeweils eine Sieben vorkommt.
+
+2
+00:00:09,351 --> 00:00:13,316
+Das eine heißt Int Literal und gehört zum
+Syntaxbaum.
+
+3
+00:00:14,133 --> 00:00:17,867
+Das andere heißt Int Val und ist ein
+Ergebniswert.
+
+4
+00:00:18,698 --> 00:00:23,846
+Die Zahl ist gleich, aber die Aufgabe dieser
+Objekte ist verschieden.
+
+5
+00:00:24,663 --> 00:00:28,506
+Diese Unterscheidung macht den Interpreter viel
+verständlicher.
+
+6
+00:00:30,271 --> 00:00:35,119
+Ein Ausdruck ist die Beschreibung dessen, was
+ausgewertet werden soll.
+
+7
+00:00:35,941 --> 00:00:40,807
+Bei einer Addition enthält diese Beschreibung
+einen Additionsknoten und seine
+
+8
+00:00:40,832 --> 00:00:45,993
+beiden Kinder. Bei einem Literal ist die
+Beschreibung sehr kurz:
+
+9
+00:00:46,172 --> 00:00:51,795
+Verwende diese Zahl. Beide Varianten gehören
+zum Typ Expr.
+
+10
+00:00:52,612 --> 00:00:57,664
+Dieser Typ sagt noch nicht, dass die Auswertung
+bereits stattgefunden hat.
+
+11
+00:00:59,438 --> 00:01:03,946
+Ein Wert ist das Ergebnis, das bei der
+Auswertung herauskommt.
+
+12
+00:01:04,782 --> 00:01:07,864
+In Ell Int arbeiten wir mit ganzen Zahlen.
+
+13
+00:01:08,695 --> 00:01:14,064
+Unser Java Modell verpackt einen solchen
+Ergebniswert in ein Objekt namens Int
+
+14
+00:01:14,089 --> 00:01:19,535
+Val. Der gemeinsame Obertyp aller Ergebniswerte
+heißt Value,
+
+15
+00:01:19,714 --> 00:01:24,499
+auf Deutsch Wert. Er gehört zur Laufzeit, also
+zum
+
+16
+00:01:24,524 --> 00:01:26,410
+tatsächlichen Ausführen.
+
+17
+00:01:28,188 --> 00:01:32,714
+Die direkt angegebene Sieben und die Addition
+zwei plus fünf sind
+
+18
+00:01:32,739 --> 00:01:38,058
+unterschiedlich aufgebaute Ausdrücke. Der erste
+besteht aus nur einem
+
+19
+00:01:38,083 --> 00:01:42,918
+Zahlenknoten, der zweite aus einem
+Additionsknoten mit zwei Kindern.
+
+20
+00:01:43,735 --> 00:01:47,714
+Trotzdem liefern beide bei der Auswertung den
+Wert sieben.
+
+21
+00:01:48,545 --> 00:01:53,262
+Am Ergebnis allein kannst du den ursprünglichen
+Programmaufbau deshalb nicht
+
+22
+00:01:53,287 --> 00:01:54,019
+erkennen.
+
+23
+00:01:55,771 --> 00:02:00,619
+Wir brauchen nun eine Methode, die aus einem
+Ausdruck einen Wert berechnet.
+
+24
+00:02:01,455 --> 00:02:05,787
+Sie heißt eval, kurz für evaluieren oder
+auswerten.
+
+25
+00:02:06,604 --> 00:02:10,365
+Der Methodenname ist also keine neue Rechenart.
+
+26
+00:02:11,183 --> 00:02:16,172
+Er bedeutet einfach: Bestimme den Wert dieses
+Ausdrucks nach den Regeln
+
+27
+00:02:16,197 --> 00:02:21,212
+unserer Sprache. Die Eingabe ist ein
+Syntaxknoten, die
+
+28
+00:02:21,237 --> 00:02:23,341
+Ausgabe ein Ergebniswert.
+
+29
+00:02:25,104 --> 00:02:28,757
+Die gezeigte Zeile beschreibt die Schnittstelle
+der Methode.
+
+30
+00:02:29,579 --> 00:02:33,462
+Ganz vorne steht Value: Diesen Typ gibt sie
+zurück.
+
+31
+00:02:34,280 --> 00:02:37,212
+In den Klammern steht Expr expr.
+
+32
+00:02:38,030 --> 00:02:43,331
+Das bedeutet: Sie nimmt einen Ausdruck
+entgegen, den wir innerhalb der Methode
+
+33
+00:02:43,356 --> 00:02:48,354
+expr nennen. Den Methodenkörper betrachten wir
+später.
+
+34
+00:02:49,171 --> 00:02:52,525
+Heute reicht es, diese Grenze zu verstehen.
+
+35
+00:02:54,313 --> 00:02:59,052
+Wie bei den Ausdrucksknoten verwenden wir ein
+Interface und einen Record.
+
+36
+00:02:59,901 --> 00:03:02,548
+Value beschreibt die gemeinsame Gruppe.
+
+37
+00:03:03,366 --> 00:03:07,453
+Der Record Int Val speichert eine ganze Zahl im
+Feld v.
+
+38
+00:03:08,271 --> 00:03:12,385
+Das Schlüsselwort implements ordnet ihn der
+Gruppe Value zu.
+
+39
+00:03:13,203 --> 00:03:17,576
+Damit ist er ein gültiger Ergebniswert unseres
+Interpreters.
+
+40
+00:03:18,393 --> 00:03:22,698
+Ein Ausdrucksknoten wird dadurch nicht
+automatisch zu einem Wert.
+
+41
+00:03:24,479 --> 00:03:28,485
+Bei einem Zahlenliteral brauchen wir noch keine
+Teilrechnung.
+
+42
+00:03:29,307 --> 00:03:34,309
+Der Interpreter liest die darin gespeicherte
+Zahl und erzeugt daraus einen Int
+
+43
+00:03:34,334 --> 00:03:35,854
+Val mit derselben Zahl.
+
+44
+00:03:36,685 --> 00:03:40,894
+Aus dem Syntaxknoten für sieben wird der
+Ergebniswert sieben.
+
+45
+00:03:41,726 --> 00:03:43,585
+Die Zahl bleibt gleich.
+
+46
+00:03:44,402 --> 00:03:49,087
+Die Rolle wechselt von Programmbeschreibung zu
+Ergebnis der Auswertung.
+
+47
+00:03:50,854 --> 00:03:56,246
+Eine Addition enthält zwei Ausdrücke, keine
+bereits fertigen Ergebnisse.
+
+48
+00:03:57,068 --> 00:04:00,490
+Deshalb müssen wir zunächst beide Kinder
+auswerten.
+
+49
+00:04:01,307 --> 00:04:05,394
+Links liefert das Literal zwei einen
+Ergebniswert zwei.
+
+50
+00:04:06,212 --> 00:04:10,394
+Rechts liefert das Literal fünf einen
+Ergebniswert fünf.
+
+51
+00:04:11,226 --> 00:04:15,861
+Erst dann liegen die beiden Zahlenwerte vor,
+mit denen wir die eigentliche
+
+52
+00:04:15,886 --> 00:04:17,894
+Addition durchführen können.
+
+53
+00:04:19,646 --> 00:04:22,551
+Java kann mit zwei int Zahlen addieren.
+
+54
+00:04:23,387 --> 00:04:27,338
+Unsere Ergebnisse sind aber Objekte vom Typ
+Value.
+
+55
+00:04:28,156 --> 00:04:31,944
+Wir müssen die darin gespeicherten Zahlen also
+herausholen.
+
+56
+00:04:32,775 --> 00:04:35,857
+Dafür verwenden wir die Hilfsmethode as Int.
+
+57
+00:04:36,675 --> 00:04:41,840
+Sie nimmt einen Wert entgegen, prüft dessen Art
+und liefert bei einem Int Val
+
+58
+00:04:41,865 --> 00:04:44,240
+die enthaltene Java Zahl zurück.
+
+59
+00:04:46,021 --> 00:04:51,580
+Die Methode fragt mit instanceof, ob der
+übergebene Wert wirklich ein Int Val
+
+60
+00:04:51,605 --> 00:04:56,503
+ist. Passt er, wird die enthaltene Zahl an den
+Namen n
+
+61
+00:04:56,528 --> 00:05:00,520
+gebunden. Return gibt diese Zahl zurück.
+
+62
+00:05:01,338 --> 00:05:05,887
+Dieses Prüfen und gleichzeitige Zerlegen heißt
+Pattern Matching.
+
+63
+00:05:06,705 --> 00:05:12,047
+Für jetzt merke dir: Erst die richtige Sorte
+erkennen, dann ihre gespeicherte
+
+64
+00:05:12,072 --> 00:05:13,279
+Zahl verwenden.
+
+65
+00:05:15,021 --> 00:05:19,385
+Wenn der Wert nicht zur erwarteten Sorte passt,
+wirft die Methode eine
+
+66
+00:05:19,410 --> 00:05:23,714
+Exception, also eine Fehlermeldung im
+Programmablauf.
+
+67
+00:05:24,550 --> 00:05:29,701
+In unserer vollständigen kleinen Ell Int
+Sprache liefern gültige Ausdrücke
+
+68
+00:05:29,726 --> 00:05:31,219
+bisher nur Int Val.
+
+69
+00:05:32,036 --> 00:05:37,106
+Die allgemeinere Prüfung ist trotzdem sinnvoll,
+weil spätere Sprachstufen
+
+70
+00:05:37,131 --> 00:05:40,186
+weitere Arten von Werten hinzufügen können.
+
+71
+00:05:41,017 --> 00:05:43,923
+Diese gehören heute noch nicht zur Sprache.
+
+72
+00:05:45,688 --> 00:05:49,109
+Nach dem Entpacken addiert Java die beiden
+Zahlen.
+
+73
+00:05:49,931 --> 00:05:52,619
+Zwei plus fünf ergibt sieben.
+
+74
+00:05:53,437 --> 00:05:58,520
+Weil unsere Methode einen Value zurückgeben
+soll, verpacken wir die Sieben
+
+75
+00:05:58,545 --> 00:06:00,635
+anschließend wieder als Int Val.
+
+76
+00:06:01,453 --> 00:06:06,858
+Der gesamte Ablauf lautet also: Kinder
+auswerten, Zahlen entpacken,
+
+77
+00:06:07,010 --> 00:06:11,043
+rechnen und das Ergebnis wieder als Wertobjekt
+zurückgeben.
+
+78
+00:06:12,813 --> 00:06:17,693
+Wir ersetzen den ursprünglichen Syntaxbaum
+dabei nicht automatisch durch eine
+
+79
+00:06:17,718 --> 00:06:22,982
+Sieben. Der Baum kann weiterhin zeigen, dass
+das Programm zwei
+
+80
+00:06:23,007 --> 00:06:24,703
+plus fünf verlangt hat.
+
+81
+00:06:25,534 --> 00:06:28,793
+Der Ergebniswert wird separat zurückgegeben.
+
+82
+00:06:29,610 --> 00:06:34,830
+So können wir dieselbe Struktur beispielsweise
+untersuchen oder später erneut
+
+83
+00:06:34,855 --> 00:06:40,238
+auswerten. Beschreibung und Resultat haben
+weiterhin getrennte
+
+84
+00:06:40,263 --> 00:06:41,211
+Aufgaben.
+
+85
+00:06:42,979 --> 00:06:47,107
+Stell dir vor, jemand schreibt die Zahl drei
+als Programm.
+
+86
+00:06:47,943 --> 00:06:52,750
+Zuerst bauen wir eine passende Beschreibung in
+unserem Syntaxbaum.
+
+87
+00:06:53,582 --> 00:06:57,234
+Danach wertet der Interpreter diese
+Beschreibung aus.
+
+88
+00:06:58,065 --> 00:07:03,538
+Welche der beiden Bezeichnungen gehört zum
+Baum: Int Literal oder Int Val?
+
+89
+00:07:04,356 --> 00:07:08,389
+Und welche Bezeichnung gehört zum
+zurückgegebenen Ergebnis?
+
+90
+00:07:15,146 --> 00:07:18,595
+Der Baum enthält Int Literal mit der Zahl drei.
+
+91
+00:07:19,430 --> 00:07:22,920
+Die Auswertung gibt Int Val mit der Zahl drei
+zurück.
+
+92
+00:07:23,737 --> 00:07:26,629
+Das Literal beschreibt die Zahl im Programm.
+
+93
+00:07:27,447 --> 00:07:29,632
+Der Wert ist das Resultat.
+
+94
+00:07:30,463 --> 00:07:34,976
+Mit dieser Unterscheidung können wir im
+nächsten Video dem Interpreter durch
+
+95
+00:07:35,001 --> 00:07:39,242
+einen ganzen Baum folgen, ohne seine Knoten mit
+seinen Rückgaben zu
+
+96
+00:07:39,267 --> 00:07:40,202
+verwechseln.

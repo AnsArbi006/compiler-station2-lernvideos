@@ -1,0 +1,282 @@
+{
+  "lecture": 1,
+  "date": "09.11.2026",
+  "video": 5,
+  "count": 6,
+  "title": "Ausdruck und Laufzeitwert unterscheiden",
+  "duration": 464.62500000000006,
+  "scenes": [
+    {
+      "heading": "Sieben ist nicht immer dieselbe Art von Objekt",
+      "narration": "Auf dem Bildschirm stehen zwei Dinge, in denen jeweils eine Sieben vorkommt. Das eine heißt Int Literal und gehört zum Syntaxbaum. Das andere heißt Int Val und ist ein Ergebniswert. Die Zahl ist gleich, aber die Aufgabe dieser Objekte ist verschieden. Diese Unterscheidung macht den Interpreter viel verständlicher.",
+      "kind": "compare",
+      "items": [
+        "IntLiteral(7) → Teil der Programmbeschreibung",
+        "IntVal(7) → Ergebnis einer Auswertung"
+      ],
+      "caption": "Gleiche Zahl, aber unterschiedliche Rolle.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 26.916666666666668,
+      "speech_end": 29.338
+    },
+    {
+      "heading": "Der Ausdruck beschreibt eine Aufgabe",
+      "narration": "Ein Ausdruck ist die Beschreibung dessen, was ausgewertet werden soll. Bei einer Addition enthält diese Beschreibung einen Additionsknoten und seine beiden Kinder. Bei einem Literal ist die Beschreibung sehr kurz: Verwende diese Zahl. Beide Varianten gehören zum Typ Expr. Dieser Typ sagt noch nicht, dass die Auswertung bereits stattgefunden hat.",
+      "kind": "tree",
+      "items": [
+        "Expr = Ausdrucksbeschreibung",
+        "AddExpr beschreibt die Operation",
+        "IntLiteral beschreibt eine Zahl"
+      ],
+      "caption": "Expr gehört zur Syntax des Programms.",
+      "tree": {
+        "label": "AddExpr",
+        "children": [
+          {
+            "label": "IntLiteral(2)",
+            "children": []
+          },
+          {
+            "label": "IntLiteral(5)",
+            "children": []
+          }
+        ]
+      },
+      "index": 1,
+      "start": 29.916666666666668,
+      "duration": 29.166666666666668,
+      "speech_end": 58.510666666666665
+    },
+    {
+      "heading": "Der Wert ist das Resultat",
+      "narration": "Ein Wert ist das Ergebnis, das bei der Auswertung herauskommt. In Ell Int arbeiten wir mit ganzen Zahlen. Unser Java Modell verpackt einen solchen Ergebniswert in ein Objekt namens Int Val. Der gemeinsame Obertyp aller Ergebniswerte heißt Value, auf Deutsch Wert. Er gehört zur Laufzeit, also zum tatsächlichen Ausführen.",
+      "kind": "cards",
+      "items": [
+        "Value = gemeinsamer Typ der Ergebnisse",
+        "IntVal = ganzzahliger Ergebniswert",
+        "Laufzeit = während der Ausführung"
+      ],
+      "caption": "Value gehört zum Ergebnis der Programmausführung.",
+      "index": 2,
+      "start": 59.083333333333336,
+      "duration": 28.75,
+      "speech_end": 87.24533333333333
+    },
+    {
+      "heading": "Verschiedene Ausdrücke können denselben Wert liefern",
+      "narration": "Die direkt angegebene Sieben und die Addition zwei plus fünf sind unterschiedlich aufgebaute Ausdrücke. Der erste besteht aus nur einem Zahlenknoten, der zweite aus einem Additionsknoten mit zwei Kindern. Trotzdem liefern beide bei der Auswertung den Wert sieben. Am Ergebnis allein kannst du den ursprünglichen Programmaufbau deshalb nicht erkennen.",
+      "kind": "compare",
+      "items": [
+        "IntLiteral(7) → IntVal(7)",
+        "AddExpr(2, 5) → IntVal(7)",
+        "Unterschiedliche Struktur, gleicher Ergebniswert"
+      ],
+      "caption": "Ein Wert bewahrt nicht die gesamte Ausdrucksstruktur.",
+      "index": 3,
+      "start": 87.83333333333334,
+      "duration": 27.583333333333332,
+      "speech_end": 114.84333333333335
+    },
+    {
+      "heading": "Was bedeutet eval?",
+      "narration": "Wir brauchen nun eine Methode, die aus einem Ausdruck einen Wert berechnet. Sie heißt eval, kurz für evaluieren oder auswerten. Der Methodenname ist also keine neue Rechenart. Er bedeutet einfach: Bestimme den Wert dieses Ausdrucks nach den Regeln unserer Sprache. Die Eingabe ist ein Syntaxknoten, die Ausgabe ein Ergebniswert.",
+      "kind": "flow",
+      "items": [
+        "Eingabe: Expr",
+        "eval = auswerten",
+        "Ausgabe: Value"
+      ],
+      "caption": "eval führt von der Beschreibung zum Ergebnis.",
+      "index": 4,
+      "start": 115.41666666666667,
+      "duration": 29.333333333333332,
+      "speech_end": 144.1786666666667
+    },
+    {
+      "heading": "Die Methodensignatur lesen",
+      "narration": "Die gezeigte Zeile beschreibt die Schnittstelle der Methode. Ganz vorne steht Value: Diesen Typ gibt sie zurück. In den Klammern steht Expr expr. Das bedeutet: Sie nimmt einen Ausdruck entgegen, den wir innerhalb der Methode expr nennen. Den Methodenkörper betrachten wir später. Heute reicht es, diese Grenze zu verstehen.",
+      "kind": "code",
+      "items": [
+        "Value: Typ des Rückgabewerts",
+        "eval: Name der Methode",
+        "Expr expr: übergebener Ausdruck"
+      ],
+      "caption": "Ein Expr geht hinein, ein Value kommt heraus.",
+      "code": [
+        "Value eval(Expr expr)"
+      ],
+      "index": 5,
+      "start": 144.75,
+      "duration": 29.208333333333332,
+      "speech_end": 173.368
+    },
+    {
+      "heading": "Einen Ergebniswert in Java modellieren",
+      "narration": "Wie bei den Ausdrucksknoten verwenden wir ein Interface und einen Record. Value beschreibt die gemeinsame Gruppe. Der Record Int Val speichert eine ganze Zahl im Feld v. Das Schlüsselwort implements ordnet ihn der Gruppe Value zu. Damit ist er ein gültiger Ergebniswert unseres Interpreters. Ein Ausdrucksknoten wird dadurch nicht automatisch zu einem Wert.",
+      "kind": "code",
+      "items": [
+        "Value: gemeinsamer Ergebnistyp",
+        "IntVal speichert eine Java-int-Zahl",
+        "IntVal ist getrennt von IntLiteral"
+      ],
+      "caption": "Ergebnisse erhalten eigene Datentypen.",
+      "code": [
+        "interface Value {}",
+        "record IntVal(int v) implements Value {}"
+      ],
+      "index": 6,
+      "start": 173.95833333333334,
+      "duration": 30.166666666666668,
+      "speech_end": 203.53633333333335
+    },
+    {
+      "heading": "Ein Literal auswerten",
+      "narration": "Bei einem Zahlenliteral brauchen wir noch keine Teilrechnung. Der Interpreter liest die darin gespeicherte Zahl und erzeugt daraus einen Int Val mit derselben Zahl. Aus dem Syntaxknoten für sieben wird der Ergebniswert sieben. Die Zahl bleibt gleich. Die Rolle wechselt von Programmbeschreibung zu Ergebnis der Auswertung.",
+      "kind": "flow",
+      "items": [
+        "IntLiteral(7)",
+        "Gespeicherte Zahl: 7",
+        "new IntVal(7)"
+      ],
+      "caption": "Beim Literal wird die gespeicherte Zahl zum Laufzeitwert.",
+      "index": 7,
+      "start": 204.125,
+      "duration": 26.375,
+      "speech_end": 229.935
+    },
+    {
+      "heading": "Eine Addition braucht erst die Kinderwerte",
+      "narration": "Eine Addition enthält zwei Ausdrücke, keine bereits fertigen Ergebnisse. Deshalb müssen wir zunächst beide Kinder auswerten. Links liefert das Literal zwei einen Ergebniswert zwei. Rechts liefert das Literal fünf einen Ergebniswert fünf. Erst dann liegen die beiden Zahlenwerte vor, mit denen wir die eigentliche Addition durchführen können.",
+      "kind": "flow",
+      "items": [
+        "eval(linkes Kind) → IntVal(2)",
+        "eval(rechtes Kind) → IntVal(5)",
+        "Jetzt sind beide Ergebnisse verfügbar"
+      ],
+      "caption": "Zuerst die Kinder auswerten, dann ihre Werte kombinieren.",
+      "index": 8,
+      "start": 230.5,
+      "duration": 28.791666666666668,
+      "speech_end": 258.734
+    },
+    {
+      "heading": "Warum müssen wir einen Wert entpacken?",
+      "narration": "Java kann mit zwei int Zahlen addieren. Unsere Ergebnisse sind aber Objekte vom Typ Value. Wir müssen die darin gespeicherten Zahlen also herausholen. Dafür verwenden wir die Hilfsmethode as Int. Sie nimmt einen Wert entgegen, prüft dessen Art und liefert bei einem Int Val die enthaltene Java Zahl zurück.",
+      "kind": "cards",
+      "items": [
+        "IntVal(2) → asInt → Java-int 2",
+        "IntVal(5) → asInt → Java-int 5",
+        "Java rechnet: 2 + 5"
+      ],
+      "caption": "asInt holt die Zahl aus einem passenden Ergebniswert.",
+      "index": 9,
+      "start": 259.2916666666667,
+      "duration": 26.375,
+      "speech_end": 285.0776666666667
+    },
+    {
+      "heading": "Die Typprüfung Schritt für Schritt",
+      "narration": "Die Methode fragt mit instanceof, ob der übergebene Wert wirklich ein Int Val ist. Passt er, wird die enthaltene Zahl an den Namen n gebunden. Return gibt diese Zahl zurück. Dieses Prüfen und gleichzeitige Zerlegen heißt Pattern Matching. Für jetzt merke dir: Erst die richtige Sorte erkennen, dann ihre gespeicherte Zahl verwenden.",
+      "kind": "code",
+      "items": [
+        "instanceof: passt der tatsächliche Typ?",
+        "IntVal(int n): gespeicherte Zahl als n verfügbar",
+        "return n: diese Zahl zurückgeben",
+        "Hilfsmethode im InterpreterLint"
+      ],
+      "caption": "Der passende Werttyp wird geprüft und geöffnet.",
+      "code": [
+        "protected int asInt(Value v) {",
+        "    if (v instanceof IntVal(int n))",
+        "        return n;",
+        "    throw new RuntimeException(\"number expected\");",
+        "}"
+      ],
+      "index": 10,
+      "start": 285.6666666666667,
+      "duration": 29.0,
+      "speech_end": 314.1166666666667
+    },
+    {
+      "heading": "Was passiert bei einem unpassenden Wert?",
+      "narration": "Wenn der Wert nicht zur erwarteten Sorte passt, wirft die Methode eine Exception, also eine Fehlermeldung im Programmablauf. In unserer vollständigen kleinen Ell Int Sprache liefern gültige Ausdrücke bisher nur Int Val. Die allgemeinere Prüfung ist trotzdem sinnvoll, weil spätere Sprachstufen weitere Arten von Werten hinzufügen können. Diese gehören heute noch nicht zur Sprache.",
+      "kind": "cards",
+      "items": [
+        "Aktuell: gültige L-Int-Ausdrücke liefern IntVal",
+        "Später: weitere Wertarten möglich",
+        "Unpassender Typ → verständlicher Fehler"
+      ],
+      "caption": "Die allgemeine Wertstruktur bereitet spätere Erweiterungen vor.",
+      "index": 11,
+      "start": 314.6666666666667,
+      "duration": 30.666666666666668,
+      "speech_end": 344.7486666666667
+    },
+    {
+      "heading": "Nach dem Rechnen wieder verpacken",
+      "narration": "Nach dem Entpacken addiert Java die beiden Zahlen. Zwei plus fünf ergibt sieben. Weil unsere Methode einen Value zurückgeben soll, verpacken wir die Sieben anschließend wieder als Int Val. Der gesamte Ablauf lautet also: Kinder auswerten, Zahlen entpacken, rechnen und das Ergebnis wieder als Wertobjekt zurückgeben.",
+      "kind": "flow",
+      "items": [
+        "Kinder auswerten → IntVal(2), IntVal(5)",
+        "Entpacken → 2 und 5",
+        "Rechnen → 7",
+        "Verpacken → IntVal(7)"
+      ],
+      "caption": "Auswerten, entpacken, rechnen, verpacken.",
+      "index": 12,
+      "start": 345.33333333333337,
+      "duration": 27.125,
+      "speech_end": 371.88733333333334
+    },
+    {
+      "heading": "Der Baum bleibt als Beschreibung erhalten",
+      "narration": "Wir ersetzen den ursprünglichen Syntaxbaum dabei nicht automatisch durch eine Sieben. Der Baum kann weiterhin zeigen, dass das Programm zwei plus fünf verlangt hat. Der Ergebniswert wird separat zurückgegeben. So können wir dieselbe Struktur beispielsweise untersuchen oder später erneut auswerten. Beschreibung und Resultat haben weiterhin getrennte Aufgaben.",
+      "kind": "compare",
+      "items": [
+        "AST bleibt: AddExpr mit zwei Kindern",
+        "Rückgabe ist: IntVal(7)",
+        "Aufbau des Programms bleibt untersuchbar"
+      ],
+      "caption": "Die Auswertung liefert einen Wert separat zum AST.",
+      "index": 13,
+      "start": 372.45833333333337,
+      "duration": 30.166666666666668,
+      "speech_end": 402.06033333333335
+    },
+    {
+      "heading": "Ordne die drei Stationen zu",
+      "narration": "Stell dir vor, jemand schreibt die Zahl drei als Programm. Zuerst bauen wir eine passende Beschreibung in unserem Syntaxbaum. Danach wertet der Interpreter diese Beschreibung aus. Welche der beiden Bezeichnungen gehört zum Baum: Int Literal oder Int Val? Und welche Bezeichnung gehört zum zurückgegebenen Ergebnis?",
+      "kind": "quiz",
+      "items": [
+        "Eingabetext: 3",
+        "Baum: IntLiteral(3) oder IntVal(3)?",
+        "Ergebnis: IntLiteral(3) oder IntVal(3)?"
+      ],
+      "caption": "Trenne Eingabetext, Beschreibung und Ergebnis.",
+      "pause_seconds": 5,
+      "index": 14,
+      "start": 402.62500000000006,
+      "duration": 32.166666666666664,
+      "speech_end": 429.20300000000003
+    },
+    {
+      "heading": "Auflösung und Übergang",
+      "narration": "Der Baum enthält Int Literal mit der Zahl drei. Die Auswertung gibt Int Val mit der Zahl drei zurück. Das Literal beschreibt die Zahl im Programm. Der Wert ist das Resultat. Mit dieser Unterscheidung können wir im nächsten Video dem Interpreter durch einen ganzen Baum folgen, ohne seine Knoten mit seinen Rückgaben zu verwechseln.",
+      "kind": "flow",
+      "items": [
+        "Text \"3\"",
+        "AST: IntLiteral(3)",
+        "eval",
+        "Ergebnis: IntVal(3)"
+      ],
+      "caption": "IntLiteral gehört zum AST, IntVal zum Ergebnis.",
+      "index": 15,
+      "start": 434.79166666666674,
+      "duration": 26.833333333333332,
+      "speech_end": 461.03366666666676
+    }
+  ],
+  "slug": "vorlesung-1-video-05",
+  "build_signature": "4c9bdb9788d3cd259f35ae4bac1e67493ebe40c58fcf82efebd75f14951e3fa4"
+}

@@ -1,0 +1,284 @@
+{
+  "lecture": 3,
+  "date": "23.11.2026",
+  "video": 2,
+  "count": 9,
+  "title": "Den Interpreter erweitern und richtig dividieren",
+  "duration": 424.0,
+  "scenes": [
+    {
+      "heading": "Aus einem Baum wird eine Zahl",
+      "narration": "Ein Interpreter führt unsere kleinen Programme aus. Dazu bekommt er einen AST, also den bereits gebauten Rechenbaum. Seine Methode eval fragt: Welchen Wert hat dieser Ausdruck? Heute ergänzen wir Multiplikation und Division. Außerdem schauen wir genau auf negative Ergebnisse, damit eine Java-Division später keine Überraschung ist.",
+      "kind": "flow",
+      "items": [
+        "AST: MulExpr(2, 3)",
+        "eval: Ausdruck auswerten",
+        "Wert: IntVal(6)"
+      ],
+      "caption": "Der Interpreter berechnet den Wert eines fertigen Baums.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 28.958333333333332,
+      "speech_end": 31.402
+    },
+    {
+      "heading": "Bauplan und Ergebnis unterscheiden",
+      "narration": "IntLiteral und IntVal klingen ähnlich, haben aber unterschiedliche Aufgaben. IntLiteral ist ein Baumknoten und sagt: Im Programm steht diese Zahl. IntVal ist ein Ergebnis der Ausführung. Beim Auswerten einer geschriebenen Zwei entsteht also ein Ergebnisobjekt mit dem Wert zwei. Der Interpreter übersetzt Baumstruktur in berechnete Werte.",
+      "kind": "compare",
+      "items": [
+        "IntLiteral(2): Teil des Programms",
+        "eval(IntLiteral(2))",
+        "IntVal(2): Ergebnis der Ausführung"
+      ],
+      "caption": "Ein Ausdruck beschreibt eine Rechnung, ein Wert ist ihr Ergebnis.",
+      "index": 1,
+      "start": 31.958333333333332,
+      "duration": 28.958333333333332,
+      "speech_end": 60.33633333333333
+    },
+    {
+      "heading": "Zwei Kinder zuerst auswerten",
+      "narration": "Für eine Multiplikation reicht es nicht, die beiden Kinder als Zahlen anzusehen. Ein Kind kann selbst eine Rechnung sein. Deshalb rufen wir für links und rechts wieder eval auf. Bei zwei mal Klammer drei plus vier erhalten wir so links zwei und rechts sieben. Erst danach multiplizieren wir diese beiden Werte.",
+      "kind": "tree",
+      "items": [
+        "links: eval(2) → 2",
+        "rechts: eval(3 + 4) → 7",
+        "Ergebnis: 2 × 7 → 14"
+      ],
+      "caption": "Jedes Kind wird vollständig ausgewertet.",
+      "tree": {
+        "label": "MulExpr",
+        "children": [
+          {
+            "label": "2"
+          },
+          {
+            "label": "AddExpr",
+            "children": [
+              {
+                "label": "3"
+              },
+              {
+                "label": "4"
+              }
+            ]
+          }
+        ]
+      },
+      "index": 2,
+      "start": 60.916666666666664,
+      "duration": 26.291666666666668,
+      "speech_end": 86.65466666666666
+    },
+    {
+      "heading": "Vorhandene Fähigkeiten übernehmen",
+      "narration": "Wir schreiben nicht den ganzen Interpreter noch einmal. In Java kann eine Klasse von einer vorhandenen Klasse erben. Das bedeutet: Sie übernimmt deren verfügbare Fähigkeiten. Unser InterpreterLexpr erweitert InterpreterLint. Die Methode eval ergänzen wir um neue Fälle. Dieses Ersetzen einer geerbten Methodenfassung nennt man Überschreiben.",
+      "kind": "code",
+      "items": [
+        "extends: vorhandene Klasse erweitern",
+        "eval: neue Fälle ergänzen",
+        "Alte Fälle weiterverwenden"
+      ],
+      "caption": "Vererbung erlaubt die schrittweise Erweiterung.",
+      "code": [
+        "class InterpreterLexpr",
+        "    extends InterpreterLint {",
+        "  // eval wird hier erweitert",
+        "}"
+      ],
+      "index": 3,
+      "start": 87.20833333333333,
+      "duration": 29.583333333333332,
+      "speech_end": 116.21033333333332
+    },
+    {
+      "heading": "Neue Fälle, bekannte Rückfallebene",
+      "narration": "Die erweiterte Methode unterscheidet den Knotentyp. Ist es eine Multiplikation, rechnet sie den neuen Fall aus. Ist es eine Division, ebenfalls. Für bekannte Knoten wie Addition ruft sie super Punkt eval auf. Super meint hier die geerbte Methodenfassung. Der default-Zweig bedeutet also: Für alles Übrige verwende die bisherige Behandlung.",
+      "kind": "code",
+      "items": [
+        "MulExpr → neue Multiplikation",
+        "DivExpr → neue Division",
+        "Andere Knoten → bisherige Methode"
+      ],
+      "caption": "Super ruft für diesen Aufruf die geerbte Methodenfassung auf.",
+      "code": [
+        "switch (expr) {",
+        "  case MulExpr m -> /* malnehmen */",
+        "  case DivExpr d -> /* teilen */",
+        "  default -> super.eval(expr);",
+        "}"
+      ],
+      "index": 4,
+      "start": 116.79166666666666,
+      "duration": 31.291666666666668,
+      "speech_end": 147.52166666666665
+    },
+    {
+      "heading": "Die Division selbst ergänzen",
+      "narration": "Hier siehst du die ausgearbeitete Lösungsidee für den Divisionsfall. Wir werten zuerst das linke Kind aus und holen dessen ganze Zahl. Dasselbe tun wir rechts. Danach teilen wir links durch rechts und verpacken das Ergebnis in IntVal. Die konkreten Hilfsmethodennamen folgen dem Kurs; entscheidend ist diese Reihenfolge.",
+      "kind": "code",
+      "items": [
+        "1. Linkes Kind auswerten",
+        "2. Rechtes Kind auswerten",
+        "3. Ganze Zahlen teilen und Ergebnis einpacken"
+      ],
+      "caption": "Die Division arbeitet mit den Werten beider Kinder.",
+      "code": [
+        "case DivExpr d -> {",
+        "  int a = asInt(eval(d.left()));",
+        "  int b = asInt(eval(d.right()));",
+        "  yield new IntVal(a / b);",
+        "}"
+      ],
+      "index": 5,
+      "start": 148.08333333333331,
+      "duration": 26.791666666666668,
+      "speech_end": 174.3013333333333
+    },
+    {
+      "heading": "Was passiert bei eins plus zwei mal drei?",
+      "narration": "Der äußere Baumknoten ist Addition. Deshalb landet dieser erste Aufruf bei der geerbten Methode. Jetzt muss diese Methode ihr rechtes Kind auswerten: eine Multiplikation. Dafür ruft sie erneut eval auf. Dieser erneute Aufruf verwendet wieder die erweiterte Fassung unseres tatsächlichen Objekts. Die neue Multiplikation bleibt also erreichbar.",
+      "kind": "tree",
+      "items": [
+        "AddExpr → super.eval für diesen Knoten",
+        "Rechtes Kind: neuer Aufruf von eval",
+        "MulExpr → erweiterter Interpreter"
+      ],
+      "caption": "Auch eine alte Operation darf neue Operationen als Kinder haben.",
+      "tree": {
+        "label": "AddExpr",
+        "children": [
+          {
+            "label": "1"
+          },
+          {
+            "label": "MulExpr",
+            "children": [
+              {
+                "label": "2"
+              },
+              {
+                "label": "3"
+              }
+            ]
+          }
+        ]
+      },
+      "index": 6,
+      "start": 174.87499999999997,
+      "duration": 30.916666666666668,
+      "speech_end": 205.22099999999998
+    },
+    {
+      "heading": "Super verändert nicht das Objekt",
+      "narration": "Das ist die Idee hinter dynamischer Methodenauswahl. Welches eval bei einem gewöhnlichen Aufruf ausgeführt wird, hängt vom tatsächlichen Interpreterobjekt ab. Super wählt nur für den unmittelbaren Aufruf die geerbte Methodenfassung. Es macht aus unserem L-Expr-Interpreter keinen L-Int-Interpreter. Deshalb ergeben eins plus zwei mal drei am Ende sieben.",
+      "kind": "flow",
+      "items": [
+        "Ein Objekt: InterpreterLexpr",
+        "super.eval: geerbte Fassung dieses Aufrufs",
+        "Rekursive eval-Aufrufe: dynamische Methodenauswahl",
+        "1 + (2 × 3) = 7"
+      ],
+      "caption": "Super wechselt die Methodenfassung, nicht die Identität des Objekts.",
+      "index": 7,
+      "start": 205.79166666666663,
+      "duration": 29.583333333333332,
+      "speech_end": 234.79366666666664
+    },
+    {
+      "heading": "Ganzzahlige Division",
+      "narration": "Unsere Sprache verwendet ganze Zahlen. Sieben geteilt durch drei liefert deshalb zwei. Der Nachkommateil wird entfernt. Bei Java geschieht das in Richtung null. Das ist besonders bei negativen Zahlen wichtig: Minus sieben geteilt durch drei liefert minus zwei. Es wird nicht zur nächstkleineren ganzen Zahl minus drei abgerundet.",
+      "kind": "table",
+      "items": [
+        "7 / 3 = 2",
+        "−7 / 3 = −2",
+        "7 / −3 = −2",
+        "−7 / −3 = 2"
+      ],
+      "caption": "Java entfernt den Nachkommateil in Richtung null.",
+      "index": 8,
+      "start": 235.37499999999997,
+      "duration": 29.166666666666668,
+      "speech_end": 263.969
+    },
+    {
+      "heading": "Negative Operanden in Lispy",
+      "narration": "In Lispy müssen wir den negativen Operanden als eigene Minus-Anweisung schreiben. Der Ausdruck auf dem Bildschirm teilt minus sieben durch drei. Zuerst liefert die innere Minus-Anweisung den Wert minus sieben. Danach rechnet die Division mit den beiden erhaltenen Zahlen und liefert minus zwei. Die Klammern zeigen, welcher Ausdruck ein Operand ist.",
+      "kind": "flow",
+      "items": [
+        "(/ (- 7) 3)",
+        "(- 7) → 0 − 7 → −7",
+        "−7 / 3 → −2"
+      ],
+      "caption": "Die negative Zahl entsteht durch einen inneren Ausdruck.",
+      "index": 9,
+      "start": 264.54166666666663,
+      "duration": 29.25,
+      "speech_end": 293.2076666666666
+    },
+    {
+      "heading": "Darf man durch null teilen?",
+      "narration": "Eine Division durch null kann grammatisch korrekt geschrieben sein. Der Parser kann deshalb einen Baum dafür bauen. Das macht sie aber nicht ausführbar. Wenn Java versucht, ganze Zahlen durch null zu teilen, entsteht eine ArithmeticException. Das ist ein Laufzeitfehler: Die Form des Programms passt, seine Ausführung scheitert an dieser Operation.",
+      "kind": "compare",
+      "items": [
+        "(/ 1 0)",
+        "Syntax: gültige Divisionsform",
+        "Ausführung: Division durch 0 → Fehler"
+      ],
+      "caption": "Grammatisch gültig bedeutet nicht fehlerfrei ausführbar.",
+      "index": 10,
+      "start": 293.79166666666663,
+      "duration": 29.541666666666668,
+      "speech_end": 322.76966666666664
+    },
+    {
+      "heading": "Kurze Übung zur Division",
+      "narration": "Jetzt kannst du die Regel selbst anwenden. Stelle dir vor, beide Kinder wurden bereits ausgewertet. Links steht minus neun, rechts zwei. Welches ganzzahlige Ergebnis liefert Java? Denke an die Richtung null. Vergleiche anschließend mit neun geteilt durch minus zwei. Halte das Video gern an, bevor die Auflösung erscheint.",
+      "kind": "quiz",
+      "items": [
+        "−9 / 2 = ?",
+        "9 / −2 = ?",
+        "Nachkommateil in Richtung 0 entfernen"
+      ],
+      "caption": "Zuerst das Vorzeichen bestimmen, dann den Nachkommateil entfernen.",
+      "pause_seconds": 5,
+      "index": 11,
+      "start": 323.3333333333333,
+      "duration": 36.041666666666664,
+      "speech_end": 353.7993333333333
+    },
+    {
+      "heading": "Die beiden Ergebnisse",
+      "narration": "Beide Rechnungen liefern minus vier. Das mathematische Ergebnis wäre jeweils minus viereinhalb. Wir entfernen den Nachkommateil und gehen damit Richtung null. Minus fünf wäre eine Abrundung nach unten; genau das macht diese Java-Division nicht. Die Regel bleibt dieselbe, unabhängig davon, auf welcher Seite das negative Vorzeichen steht.",
+      "kind": "compare",
+      "items": [
+        "−9 / 2 → −4,5 → −4",
+        "9 / −2 → −4,5 → −4",
+        "Nicht −5: Java teilt in Richtung 0"
+      ],
+      "caption": "Das Vorzeichen ändert die Rundungsregel nicht.",
+      "index": 12,
+      "start": 359.375,
+      "duration": 29.75,
+      "speech_end": 388.569
+    },
+    {
+      "heading": "Was wir kontrollieren",
+      "narration": "Beim Prüfen des Interpreters brauchen wir alte und neue Fälle. Addition muss weiter funktionieren, Multiplikation auch innerhalb einer Addition. Für Division prüfen wir positive Zahlen, negative Zahlen und null als Teiler. Vorrang und Klammerung entscheidet dieser Interpreter nicht neu: Sie stecken schon im AST. Genau diese Baumform untersuchen wir im nächsten Video.",
+      "kind": "cards",
+      "items": [
+        "Alte Rechnungen funktionieren weiter",
+        "Neue Knoten auch verschachtelt prüfen",
+        "Division: positiv, negativ, durch 0",
+        "Vorrang ist bereits im AST festgelegt"
+      ],
+      "caption": "Der Interpreter folgt dem Baum, den der Parser vorbereitet hat.",
+      "index": 13,
+      "start": 389.125,
+      "duration": 31.875,
+      "speech_end": 420.431
+    }
+  ],
+  "slug": "vorlesung-3-video-02",
+  "build_signature": "637ceb2e5e1ddc29fc5b8714fb7f2087f7f1323d20ec73d507fb40185e029bf7"
+}

@@ -1,0 +1,296 @@
+{
+  "lecture": 1,
+  "date": "09.11.2026",
+  "video": 1,
+  "count": 6,
+  "title": "Lispy lesen und L-Int verstehen",
+  "duration": 470.58333333333326,
+  "scenes": [
+    {
+      "heading": "Wozu eine eigene Sprache?",
+      "narration": "Stell dir vor, du schreibst acht minus drei in eine Datei. Für dich ist klar: Das Ergebnis ist fünf. Der Computer bekommt zunächst aber nur Zeichen. Wir wollen selbst ein kleines Programm bauen, das solche Eingaben versteht und ausrechnet. Genau dafür beginnen wir mit einer sehr kleinen Sprache.",
+      "kind": "flow",
+      "items": [
+        "Eingabetext: 8 − 3",
+        "Unser Programm verarbeitet die Eingabe",
+        "Ergebnis: 5"
+      ],
+      "caption": "Vom geschriebenen Text zum berechneten Ergebnis.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 26.416666666666668,
+      "speech_end": 28.858
+    },
+    {
+      "heading": "Was bedeutet L-Int?",
+      "narration": "Eine Programmiersprache legt fest, welche Eingaben erlaubt sind und was sie bedeuten. Unsere erfundene Sprache heißt Lispy. Ell Int ist ihre erste, besonders einfache Ausbaustufe. Int erinnert an Integer, also ganze Zahlen. Heute gibt es Zahlen, Addition und Subtraktion. Mehr brauchen wir für den Einstieg nicht.",
+      "kind": "cards",
+      "items": [
+        "Lispy = unsere kleine Programmiersprache",
+        "L-Int = erste Sprachstufe",
+        "Integer = ganze Zahl",
+        "Operationen: + und −"
+      ],
+      "caption": "L-Int ist ein bewusst kleiner Anfang.",
+      "index": 1,
+      "start": 29.416666666666668,
+      "duration": 29.125,
+      "speech_end": 57.986666666666665
+    },
+    {
+      "heading": "Was macht ein Interpreter?",
+      "narration": "Ein Interpreter ist das Programm, das eine Eingabe nach den Regeln dieser Sprache ausführt. Bei unserer Rechensprache bedeutet ausführen: das Ergebnis bestimmen. Wir schreiben den Interpreter in Java. Die Eingabe ist trotzdem Lispy. Die Sprache des Werkzeugs und die Sprache seiner Eingabe sind also zwei verschiedene Dinge.",
+      "kind": "flow",
+      "items": [
+        "Lispy-Eingabe",
+        "Interpreter, in Java geschrieben",
+        "Berechneter Wert"
+      ],
+      "caption": "Der Interpreter führt die Regeln der Sprache aus.",
+      "index": 2,
+      "start": 58.54166666666667,
+      "duration": 28.375,
+      "speech_end": 86.34366666666668
+    },
+    {
+      "heading": "Warum steht das Plus vorne?",
+      "narration": "Du kennst zwei plus fünf. In Lispy schreiben wir stattdessen Klammer auf, Plus, zwei, fünf, Klammer zu. Das Pluszeichen steht vor den beiden Zahlen. Diese Schreibweise heißt Präfixnotation. Prä bedeutet davor. An der Rechnung ändert das nichts: Zwei und fünf werden addiert, das ergibt sieben.",
+      "kind": "expression",
+      "items": [
+        "Gewohnt: 2 + 5",
+        "Lispy: (+ 2 5)",
+        "Ergebnis: 7"
+      ],
+      "caption": "Präfix: Der Operator steht zuerst.",
+      "tokens": [
+        "(",
+        "+",
+        "2",
+        "5",
+        ")"
+      ],
+      "active": 1,
+      "index": 3,
+      "start": 86.91666666666667,
+      "duration": 28.416666666666668,
+      "speech_end": 114.74266666666668
+    },
+    {
+      "heading": "Operator und Operanden",
+      "narration": "Jetzt geben wir den Teilen Namen. Das Plus ist der Operator: Er sagt, welche Rechnung ausgeführt wird. Zwei und fünf sind die Operanden: Mit ihnen wird gerechnet. Die Klammern zeigen, welche Teile zusammengehören. Sie sind keine zusätzlichen Zahlen. Diese drei Rollen bleiben auch bei schwierigeren Beispielen gleich.",
+      "kind": "expression",
+      "items": [
+        "Operator: +",
+        "Erster Operand: 2",
+        "Zweiter Operand: 5",
+        "Klammern begrenzen den gesamten Ausdruck"
+      ],
+      "caption": "Operator sagt was; Operanden sagen womit.",
+      "tokens": [
+        "(",
+        "+",
+        "2",
+        "5",
+        ")"
+      ],
+      "active": 2,
+      "index": 4,
+      "start": 115.33333333333334,
+      "duration": 28.125,
+      "speech_end": 142.89533333333335
+    },
+    {
+      "heading": "Ein Ausdruck liefert einen Wert",
+      "narration": "Einen solchen auswertbaren Baustein nennen wir Ausdruck. Das englische Wort ist Expression. Ein Ausdruck beschreibt etwas, dessen Wert wir bestimmen können. Sogar die einzelne Zahl zweiundvierzig ist ein vollständiger Ausdruck. Hier ist keine Rechnung nötig. Ihr Wert ist einfach zweiundvierzig. Ein Ell Int Programm besteht genau aus einem Ausdruck.",
+      "kind": "compare",
+      "items": [
+        "42 → Wert 42",
+        "(+ 2 5) → Wert 7",
+        "Beides sind vollständige Ausdrücke"
+      ],
+      "caption": "Ein Ausdruck kann eine Zahl oder eine Rechnung sein.",
+      "index": 5,
+      "start": 143.45833333333334,
+      "duration": 31.5,
+      "speech_end": 174.38033333333334
+    },
+    {
+      "heading": "Subtraktion: Die Reihenfolge zählt",
+      "narration": "Bei Minus lesen wir genauso. In der Klammer steht zuerst der Operator, danach der erste und danach der zweite Operand. Minus, acht, drei bedeutet acht minus drei. Das ergibt fünf. Wenn wir die Zahlen vertauschen, steht dort drei minus acht. Dann bekommen wir minus fünf. Die Reihenfolge ist entscheidend.",
+      "kind": "compare",
+      "items": [
+        "(- 8 3) → 8 − 3 = 5",
+        "(- 3 8) → 3 − 8 = −5"
+      ],
+      "caption": "Bei Minus darfst du die Operanden nicht vertauschen.",
+      "index": 6,
+      "start": 174.95833333333334,
+      "duration": 30.541666666666668,
+      "speech_end": 204.92033333333333
+    },
+    {
+      "heading": "Warum null minus fünf?",
+      "narration": "Minus fünf ist ein möglicher Ergebniswert. Aber ein direkt geschriebenes negatives Zahlenliteral gehört noch nicht zu dieser Sprachstufe. Wir erzeugen den Wert deshalb durch null minus fünf. Die Null wird nicht selbst negativ gemacht. Sie ist der erste Operand einer ganz normalen Subtraktion. Von null ziehen wir fünf ab.",
+      "kind": "expression",
+      "items": [
+        "Eingabe: (- 0 5)",
+        "Rechnung: 0 − 5",
+        "Ergebnis: −5"
+      ],
+      "caption": "Null minus fünf ergibt minus fünf.",
+      "tokens": [
+        "(",
+        "-",
+        "0",
+        "5",
+        ")"
+      ],
+      "active": 2,
+      "index": 7,
+      "start": 205.5,
+      "duration": 28.5,
+      "speech_end": 233.446
+    },
+    {
+      "heading": "Schreibweise und Ergebnis unterscheiden",
+      "narration": "Ein Literal ist eine Zahl, die direkt im Programmtext steht. Ell Int erlaubt dort nur nichtnegative Ganzzahlen, also beispielsweise null, fünf oder zweiundvierzig. Das bedeutet nicht, dass jedes berechnete Ergebnis positiv sein muss. Die erlaubte Eingabeschreibweise und der spätere Ergebniswert sind zwei verschiedene Fragen.",
+      "kind": "compare",
+      "items": [
+        "-5 → kein gültiges L-Int-Literal",
+        "(- 0 5) → gültiger Ausdruck",
+        "Ergebnis dieses Ausdrucks: −5"
+      ],
+      "caption": "Nichtnegative Literale können negative Ergebnisse liefern.",
+      "index": 8,
+      "start": 234.0,
+      "duration": 27.583333333333332,
+      "speech_end": 261.01
+    },
+    {
+      "heading": "Ein Operand darf eine Rechnung sein",
+      "narration": "Schauen wir auf zehn minus Klammer drei plus fünf. In Lispy steht außen Minus. Der erste Operand ist zehn. Der zweite Operand ist der ganze Ausdruck Plus, drei, fünf. Dieser innere Ausdruck gehört vollständig zusammen. Wir haben außen weiterhin zwei Operanden, obwohl insgesamt drei Zahlen im Text stehen.",
+      "kind": "expression",
+      "items": [
+        "(- 10 (+ 3 5))",
+        "Äußerer Operator: −",
+        "Operand links: 10",
+        "Operand rechts: (+ 3 5)"
+      ],
+      "caption": "Ein vollständiger Ausdruck kann ein Operand sein.",
+      "tokens": [
+        "(",
+        "-",
+        "10",
+        "(",
+        "+",
+        "3",
+        "5",
+        ")",
+        ")"
+      ],
+      "active": 4,
+      "index": 9,
+      "start": 261.5833333333333,
+      "duration": 29.25,
+      "speech_end": 290.2733333333333
+    },
+    {
+      "heading": "Erst die innere Rechnung",
+      "narration": "Wir berechnen zunächst den Wert des rechten Operanden. Drei plus fünf ergibt acht. Jetzt kann die äußere Subtraktion mit diesem Wert weiterarbeiten. Es bleibt zehn minus acht. Das ergibt zwei. Du musst also nicht sämtliche Zahlen blind von links nach rechts verrechnen. Die Klammerstruktur sagt, welche Teilrechnung zusammengehört.",
+      "kind": "flow",
+      "items": [
+        "(- 10 (+ 3 5))",
+        "Innere Rechnung: 3 + 5 = 8",
+        "Äußere Rechnung: 10 − 8 = 2"
+      ],
+      "caption": "Zuerst Werte der Teil-Ausdrücke bestimmen.",
+      "index": 10,
+      "start": 290.8333333333333,
+      "duration": 30.208333333333332,
+      "speech_end": 320.4833333333333
+    },
+    {
+      "heading": "Wie viele Operanden sind erlaubt?",
+      "narration": "In dieser Sprachstufe braucht eine Addition oder Subtraktion mindestens zwei Operanden. Mehr sind ebenfalls erlaubt. Bei zwanzig minus fünf minus drei rechnen wir zuerst zwanzig minus fünf und ziehen dann drei vom Zwischenergebnis ab. Eine einzelne Zahl nach dem Plus reicht dagegen nicht. Die genaue Aufbauregel folgt im nächsten Video.",
+      "kind": "compare",
+      "items": [
+        "(+ 1 2) → erlaubt",
+        "(+ 1 2 3) → erlaubt",
+        "(+ 1) → nicht erlaubt",
+        "(- 20 5 3) → (20 − 5) − 3"
+      ],
+      "caption": "Eine Operation braucht mindestens zwei Operanden.",
+      "index": 11,
+      "start": 321.04166666666663,
+      "duration": 28.625,
+      "speech_end": 349.1076666666666
+    },
+    {
+      "heading": "Kommentare und ein vollständiges Programm",
+      "narration": "Zwei Semikolons beginnen einen Kommentar. Alles danach bis zum Zeilenende ist eine Notiz für Menschen und wird nicht mitgerechnet. Ein fertiger Ausdruck ist dagegen bereits das ganze Programm. Wenn dahinter noch eine weitere Zahl steht, ist das keine erlaubte Fortsetzung. Wir erwarten genau einen vollständigen Ausdruck.",
+      "kind": "code",
+      "items": [
+        "Kommentar: ab ;; bis zum Zeilenende",
+        "Ein Programm: genau ein Ausdruck"
+      ],
+      "caption": "Kommentare erklären; ein zweiter Ausdruck gehört nicht dazu.",
+      "code": [
+        "(+ 2 5) ;; ergibt sieben",
+        "",
+        "(+ 2 5) 3 ;; unerlaubter Rest"
+      ],
+      "index": 12,
+      "start": 349.66666666666663,
+      "duration": 27.083333333333332,
+      "speech_end": 376.1966666666666
+    },
+    {
+      "heading": "Syntax und Semantik",
+      "narration": "Für diese beiden Fragen gibt es Fachwörter. Syntax fragt: Ist die Eingabe nach unseren Schreibregeln aufgebaut? Semantik fragt: Was bedeutet die gültige Eingabe? Bei Minus, zwei, sieben ist die Syntax korrekt. Die Bedeutung ist die Subtraktion zwei minus sieben. Der Interpreter führt sie aus und liefert minus fünf.",
+      "kind": "compare",
+      "items": [
+        "Syntax: Ist (- 2 7) erlaubt? → ja",
+        "Semantik: Was bedeutet es? → 2 − 7",
+        "Ergebnis: −5"
+      ],
+      "caption": "Syntax beschreibt die Form, Semantik die Bedeutung.",
+      "index": 13,
+      "start": 376.74999999999994,
+      "duration": 29.625,
+      "speech_end": 405.82399999999996
+    },
+    {
+      "heading": "Deine kurze Denkpause",
+      "narration": "Prüfe jetzt den Ausdruck auf dem Bildschirm. Außen steht Plus. Links steht eins und rechts die vollständige Rechnung fünf minus zwei. Welche Rechnung musst du zuerst lösen, damit du anschließend den Wert des gesamten Ausdrucks bestimmen kannst? Halte das Video bei Bedarf an und gehe wirklich nur einen Schritt weiter.",
+      "kind": "quiz",
+      "items": [
+        "(+ 1 (- 5 2))",
+        "Welcher Teil wird zuerst ausgerechnet?",
+        "Welchen Wert hat der gesamte Ausdruck?"
+      ],
+      "caption": "Erst den inneren Ausdruck, dann den äußeren.",
+      "pause_seconds": 5,
+      "index": 14,
+      "start": 406.37499999999994,
+      "duration": 31.375,
+      "speech_end": 432.18499999999995
+    },
+    {
+      "heading": "Auflösung und nächster Schritt",
+      "narration": "Fünf minus zwei ergibt zuerst drei. Danach addieren wir eins und drei. Das Gesamtergebnis ist vier. Du kannst jetzt die Grundformen von Ell Int lesen. Als Nächstes schreiben wir die erlaubten Formen als präzise Regeln auf. Das nennt sich Grammatik. Sie hilft unserem späteren Programm, gültige Eingaben zu erkennen.",
+      "kind": "flow",
+      "items": [
+        "(- 5 2) → 3",
+        "(+ 1 3) → 4",
+        "Nächstes Video: die Grammatik"
+      ],
+      "caption": "Operator zuerst lesen und Operanden vollständig erfassen.",
+      "index": 15,
+      "start": 437.74999999999994,
+      "duration": 29.833333333333332,
+      "speech_end": 466.99199999999996
+    }
+  ],
+  "slug": "vorlesung-1-video-01",
+  "build_signature": "2f82dd88098d39a3b72a1e3d6bcaa431ee74a3e694584a70c3bbf50d7a6aa7dc"
+}

@@ -1,0 +1,435 @@
+1
+00:00:03,354 --> 00:00:08,651
+Wir haben Vorrang bereits mit den Stufen expr,
+term und atom beschrieben.
+
+2
+00:00:09,486 --> 00:00:14,919
+ANTLR vier bietet für geeignete Ausdrucksregeln
+noch eine andere Möglichkeit:
+
+3
+00:00:15,030 --> 00:00:20,263
+direkte Linksrekursion. Damit können einige
+Regeln kürzer
+
+4
+00:00:20,288 --> 00:00:25,711
+aussehen. Wir schauen langsam darauf, was
+dieser Begriff bedeutet
+
+5
+00:00:25,736 --> 00:00:30,073
+und warum die Reihenfolge bestimmter
+Alternativen hier tatsächlich die
+
+6
+00:00:30,098 --> 00:00:32,106
+Bindungsstärke beeinflusst.
+
+7
+00:00:33,854 --> 00:00:39,205
+Betrachte eine Regel, die sagt: Ein expr kann
+aus einem expr,
+
+8
+00:00:39,316 --> 00:00:43,241
+einem Pluszeichen und einem weiteren expr
+bestehen.
+
+9
+00:00:44,076 --> 00:00:48,884
+Rechts vom Doppelpunkt beginnt sie sofort
+wieder mit demselben Regelnamen.
+
+10
+00:00:49,715 --> 00:00:52,471
+Das heißt direkte Linksrekursion.
+
+11
+00:00:53,288 --> 00:00:57,837
+Direkt bedeutet: Es liegt keine andere Regel
+dazwischen.
+
+12
+00:00:58,668 --> 00:01:03,843
+Links bedeutet: Der erneute Aufruf steht am
+Anfang der Alternative.
+
+13
+00:01:05,604 --> 00:01:10,770
+Stell dir einen naiv geschriebenen Parser vor,
+der diese erste Alternative
+
+14
+00:01:10,795 --> 00:01:13,768
+einfach als Methodenaufrufe übernimmt.
+
+15
+00:01:14,603 --> 00:01:18,582
+ParseExpr ruft sofort wieder parseExpr auf.
+
+16
+00:01:19,399 --> 00:01:21,666
+Dieser Aufruf tut dasselbe.
+
+17
+00:01:22,497 --> 00:01:27,622
+Noch bevor irgendein Eingabezeichen verarbeitet
+wurde, entstehen weitere
+
+18
+00:01:27,647 --> 00:01:31,096
+Aufrufe. So kommen wir nicht voran.
+
+19
+00:01:31,913 --> 00:01:36,548
+Ein einfacher rekursiv absteigender Parser darf
+diese Regel deshalb nicht
+
+20
+00:01:36,573 --> 00:01:38,500
+unverändert so ausführen.
+
+21
+00:01:40,271 --> 00:01:45,531
+ANTLR vier erkennt geeignete direkt
+linksrekursive Ausdrucksregeln und formt
+
+22
+00:01:45,556 --> 00:01:47,742
+sie beim Erzeugen des Parsers um.
+
+23
+00:01:48,577 --> 00:01:53,239
+Der erzeugte Code ruft sich deshalb nicht
+einfach endlos auf dieselbe Weise
+
+24
+00:01:53,264 --> 00:01:58,104
+auf. Dabei kann ANTLR auch Vorrang und
+Assoziativität
+
+25
+00:01:58,129 --> 00:02:03,778
+berücksichtigen. Das ist eine besondere
+Fähigkeit dieses Werkzeugs,
+
+26
+00:02:03,903 --> 00:02:09,077
+keine allgemeine Eigenschaft jeder beliebigen
+Grammatik oder jedes Parsers.
+
+27
+00:02:10,813 --> 00:02:15,394
+Hier sehen wir nur den Parser-Ausschnitt für
+Zahlen und die vier binären
+
+28
+00:02:15,419 --> 00:02:20,778
+Rechenarten. Die erste rekursive Alternative
+enthält Mal und
+
+29
+00:02:20,803 --> 00:02:25,380
+Geteilt. Die zweite enthält Plus und Minus.
+
+30
+00:02:26,211 --> 00:02:29,089
+Die letzte erlaubt eine Zahl als Basis.
+
+31
+00:02:29,907 --> 00:02:35,126
+Klammern und unäres Minus lassen wir in diesem
+kleinen Ausschnitt weg, damit
+
+32
+00:02:35,151 --> 00:02:38,029
+die Vorrangentscheidung klar sichtbar bleibt.
+
+33
+00:02:39,771 --> 00:02:45,031
+Bei dieser ANTLR-Ausdrucksregel hat die frühere
+linksrekursive Alternative den
+
+34
+00:02:45,056 --> 00:02:50,606
+höheren Vorrang. Deshalb bindet die Gruppe mit
+Mal und Geteilt stärker
+
+35
+00:02:50,631 --> 00:02:53,115
+als die Gruppe mit Plus und Minus.
+
+36
+00:02:53,933 --> 00:02:58,700
+Die Basisalternative mit INT ist kein
+zusätzlicher Rechenoperator.
+
+37
+00:02:59,531 --> 00:03:03,677
+Entscheidend ist hier die Reihenfolge der
+konkurrierenden rekursiven
+
+38
+00:03:03,702 --> 00:03:05,439
+Operatoralternativen.
+
+39
+00:03:07,188 --> 00:03:12,742
+Die Eingabe zwei plus drei mal vier wird
+dadurch wie erwartet gruppiert.
+
+40
+00:03:13,578 --> 00:03:18,222
+Drei mal vier gehört zusammen und wird zum
+rechten Kind der Addition.
+
+41
+00:03:19,053 --> 00:03:24,409
+Beim Auswerten liefert die Multiplikation
+zwölf, anschließend ergibt zwei
+
+42
+00:03:24,434 --> 00:03:29,803
+plus zwölf vierzehn. Im AST steht also wieder
+Addition oben
+
+43
+00:03:29,828 --> 00:03:33,630
+und die stärker gebundene Multiplikation tiefer
+darunter.
+
+44
+00:03:35,396 --> 00:03:39,415
+Mal und Geteilt stehen gemeinsam in einer
+Alternative.
+
+45
+00:03:40,237 --> 00:03:44,067
+Damit haben sie in diesem Beispiel denselben
+Vorrang.
+
+46
+00:03:44,898 --> 00:03:50,267
+Für die gezeigten binären Operatoralternativen
+verwendet ANTLR standardmäßig
+
+47
+00:03:50,292 --> 00:03:55,878
+Linksassoziativität. Acht geteilt durch vier
+geteilt durch zwei wird
+
+48
+00:03:55,903 --> 00:04:01,336
+daher links gruppiert. Zuerst ergibt acht durch
+vier zwei,
+
+49
+00:04:01,569 --> 00:04:04,012
+anschließend zwei durch zwei eins.
+
+50
+00:04:05,771 --> 00:04:10,121
+Vielleicht möchten wir alle Operatorzeichen in
+eine eigene Regel namens
+
+51
+00:04:10,146 --> 00:04:14,455
+operator auslagern. Das sieht aufgeräumt aus.
+
+52
+00:04:15,273 --> 00:04:20,696
+Wenn expr danach aber nur noch eine einzige
+rekursive Operatoralternative
+
+53
+00:04:20,721 --> 00:04:25,189
+enthält, sieht diese Vorrangtechnik keine
+getrennten Gruppen mehr.
+
+54
+00:04:26,006 --> 00:04:30,071
+Die verschiedenen Zeichen in der Hilfsregel
+stellen die vorherigen
+
+55
+00:04:30,096 --> 00:04:33,042
+Vorrangstufen nicht automatisch wieder her.
+
+56
+00:04:34,813 --> 00:04:40,100
+In dieser ausgelagerten Variante liegen die
+binären Operatoren auf derselben
+
+57
+00:04:40,125 --> 00:04:45,032
+Stufe. Zwei plus drei mal vier wird dann links
+gruppiert:
+
+58
+00:04:45,238 --> 00:04:50,535
+Zuerst zwei plus drei gleich fünf, danach fünf
+mal vier gleich zwanzig.
+
+59
+00:04:51,352 --> 00:04:54,434
+Unser gewünschtes Ergebnis wäre vierzehn.
+
+60
+00:04:55,265 --> 00:05:00,077
+Deshalb prüfen wir nach einer Grammatikänderung
+nicht nur, ob sie erzeugt
+
+61
+00:05:00,102 --> 00:05:03,211
+werden kann, sondern auch ihre Baumstruktur.
+
+62
+00:05:04,979 --> 00:05:09,121
+Eine andere Falle ist der Umweg über mehrere
+Regeln.
+
+63
+00:05:09,943 --> 00:05:15,407
+Wenn expr zuerst expM aufruft und expM
+seinerseits zuerst
+
+64
+00:05:15,432 --> 00:05:20,063
+expr, landen wir vor dem Lesen eines Tokens
+wieder am Anfang.
+
+65
+00:05:20,894 --> 00:05:23,799
+Das heißt indirekte Linksrekursion.
+
+66
+00:05:24,617 --> 00:05:27,780
+Diese Form unterstützt ANTLR vier nicht.
+
+67
+00:05:28,611 --> 00:05:34,021
+Wir müssen die Regeln umgestalten,
+beispielsweise zu einer gestuften Grammatik
+
+68
+00:05:34,046 --> 00:05:36,802
+oder einer geeigneten direkten Form.
+
+69
+00:05:38,563 --> 00:05:41,889
+Wir wollen wieder die übliche Regel Punkt vor
+Strich.
+
+70
+00:05:42,697 --> 00:05:48,121
+In unserer direkten ANTLR-Ausdrucksregel gibt
+es eine rekursive Gruppe für
+
+71
+00:05:48,146 --> 00:05:51,866
+Plus und Minus und eine für Mal und Geteilt.
+
+72
+00:05:52,697 --> 00:05:55,358
+Welche Gruppe muss zuerst stehen?
+
+73
+00:05:56,189 --> 00:06:01,708
+Überlege außerdem, was bei zwei plus drei mal
+vier passieren würde, wenn wir
+
+74
+00:06:01,733 --> 00:06:03,605
+die beiden Gruppen vertauschen.
+
+75
+00:06:10,354 --> 00:06:13,858
+Die Gruppe mit Mal und Geteilt steht zuerst.
+
+76
+00:06:14,693 --> 00:06:19,568
+Dadurch erhalten wir zwei plus Klammer drei mal
+vier und damit vierzehn.
+
+77
+00:06:20,399 --> 00:06:24,242
+Bei vertauschter Reihenfolge würde Plus stärker
+binden.
+
+78
+00:06:25,073 --> 00:06:30,288
+Dann entstünde Klammer zwei plus drei mal vier
+mit dem Ergebnis zwanzig.
+
+79
+00:06:31,120 --> 00:06:36,054
+Die Position der Alternativen ist hier also
+Teil der Sprachdefinition und
+
+80
+00:06:36,079 --> 00:06:38,128
+keine bloße Geschmacksfrage.
+
+81
+00:06:39,896 --> 00:06:44,581
+Manche andere Sprachen benötigen
+rechtsassoziative Operatoren.
+
+82
+00:06:45,403 --> 00:06:50,908
+Als separates Beispiel betrachten wir
+Potenzieren: zwei hoch drei hoch zwei
+
+83
+00:06:50,933 --> 00:06:55,197
+soll dann als zwei hoch Klammer drei hoch zwei
+verstanden werden.
+
+84
+00:06:56,028 --> 00:07:00,120
+ANTLR kann das mit assoc gleich right an der
+passenden Alternative
+
+85
+00:07:00,145 --> 00:07:05,691
+beschreiben. Potenzieren ist hier nur ein
+Anschauungsbeispiel und keine
+
+86
+00:07:05,716 --> 00:07:08,730
+neue Funktion unserer L-Expr-Sprache.
+
+87
+00:07:10,521 --> 00:07:16,094
+Die gestufte Grammatik und die passende direkt
+linksrekursive ANTLR-Grammatik
+
+88
+00:07:16,119 --> 00:07:18,807
+können denselben gewünschten AST liefern.
+
+89
+00:07:19,629 --> 00:07:24,386
+Ihre Parse-Trees sehen jedoch unterschiedlich
+aus, weil sie unterschiedliche
+
+90
+00:07:24,411 --> 00:07:29,522
+Grammatikregeln abbilden. Deshalb muss der AST-
+Builder zur
+
+91
+00:07:29,547 --> 00:07:35,238
+jeweiligen Grammatik passen. Als Nächstes
+schauen wir auf den Visitor:
+
+92
+00:07:35,485 --> 00:07:40,487
+Er hilft uns, aus diesen erkannten Strukturen
+unsere eigenen Baumknoten zu
+
+93
+00:07:40,512 --> 00:07:41,216
+bauen.

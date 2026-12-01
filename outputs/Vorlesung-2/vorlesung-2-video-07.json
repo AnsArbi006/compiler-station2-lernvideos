@@ -1,0 +1,288 @@
+{
+  "lecture": 2,
+  "date": "16.11.2026",
+  "video": 7,
+  "count": 8,
+  "title": "Die gesamte L-Int-Pipeline prüfen",
+  "duration": 442.5416666666667,
+  "scenes": [
+    {
+      "heading": "Der ganze Weg einer Rechnung",
+      "narration": "Wir verbinden jetzt die bisher getrennten Teile. Aus eingetipptem Text werden Token. Aus Token entsteht ein Ausdrucksbaum. Aus dem Baum berechnet der Interpreter einen Wert. Diesen Weg nennen wir Pipeline, also eine Verarbeitungskette. Jede Stufe bekommt ein bestimmtes Eingabeformat und liefert ein bestimmtes Ergebnis an die nächste Stufe.",
+      "kind": "flow",
+      "items": [
+        "Text → Lexer → Token",
+        "Token → Parser → AST",
+        "AST → Interpreter → Wert"
+      ],
+      "caption": "Jede Stufe hat eine klar abgegrenzte Aufgabe.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 29.541666666666668,
+      "speech_end": 31.978
+    },
+    {
+      "heading": "Unser durchgängiges Beispiel",
+      "narration": "Wir verwenden zehn minus die Summe aus drei und fünf. Bevor wir Technik anschauen, rechnen wir das von Hand aus. Drei plus fünf ergibt acht. Zehn minus acht ergibt zwei. Diese zwei ist unser erwartetes Endergebnis. Sie hilft später, Fehler zu entdecken, ersetzt aber nicht die Prüfung der Zwischenstufen.",
+      "kind": "expression",
+      "items": [
+        "(- 10 (+ 3 5))",
+        "3 + 5 = 8",
+        "10 - 8 = 2"
+      ],
+      "caption": "Das erwartete Ergebnis steht vor dem Test fest.",
+      "index": 1,
+      "start": 32.54166666666667,
+      "duration": 28.791666666666668,
+      "speech_end": 60.77566666666667
+    },
+    {
+      "heading": "Stufe eins: Zeichen zu Token",
+      "narration": "Der Lexer liest zunächst die äußere Klammer, Minus und die ganze zehn. Danach folgen die innere Klammer, Plus, drei, fünf und zwei schließende Klammern. Abschließend fügt er das Endsignal an. Das sind zehn Token einschließlich E O F. Die beiden Zeichen der zehn sind in genau einem Zahlentoken zusammengefasst.",
+      "kind": "cards",
+      "items": [
+        "10 ist ein INT-Token, nicht zwei Ziffern-Token",
+        "zwei Schlussklammern bleiben zwei Token"
+      ],
+      "caption": "Prüfe sowohl Tokenarten als auch ihre Lexeme.",
+      "tokens": [
+        "(",
+        "-",
+        "10",
+        "(",
+        "+",
+        "3",
+        "5",
+        ")",
+        ")",
+        "EOF"
+      ],
+      "active": 2,
+      "index": 2,
+      "start": 61.33333333333334,
+      "duration": 28.166666666666668,
+      "speech_end": 88.91933333333334
+    },
+    {
+      "heading": "Stufe zwei: Token zu Baum",
+      "narration": "Der Parser erkennt die äußere Subtraktion. Ihr linkes Kind ist die zehn. Ihr rechtes Kind ist die gesamte innere Addition mit drei und fünf. Die Klammern sind im Baum keine eigenen Rechenknoten. Sie haben beim Einlesen bestimmt, dass die Addition zusammengehört und rechts unter der Subtraktion sitzt.",
+      "kind": "tree",
+      "items": [
+        "Wurzel: Sub",
+        "links: Int 10",
+        "rechts: Add mit 3 und 5"
+      ],
+      "caption": "Der AST bewahrt die Klammerung als Struktur.",
+      "tree": {
+        "label": "Sub",
+        "children": [
+          {
+            "label": "Int 10"
+          },
+          {
+            "label": "Add",
+            "children": [
+              {
+                "label": "Int 3"
+              },
+              {
+                "label": "Int 5"
+              }
+            ]
+          }
+        ]
+      },
+      "index": 3,
+      "start": 89.50000000000001,
+      "duration": 26.0,
+      "speech_end": 114.92600000000002
+    },
+    {
+      "heading": "Stufe drei: Baum zu Wert",
+      "narration": "Der Interpreter betrachtet den Wurzelknoten Sub. Um ihn auszuwerten, braucht er beide Kinderwerte. Links bekommt er zehn. Rechts wertet er zuerst den Add-Knoten aus und bekommt acht. Dann bildet er zehn minus acht. Das Resultat ist ein IntVal mit dem Wert zwei, also ein Datenpaket für das Ergebnis.",
+      "kind": "flow",
+      "items": [
+        "eval(Int 10) → 10",
+        "eval(Add(3,5)) → 8",
+        "eval(Sub(10,8)) → IntVal(2)"
+      ],
+      "caption": "Die Auswertung folgt der Struktur des Baums.",
+      "index": 4,
+      "start": 115.50000000000001,
+      "duration": 28.083333333333332,
+      "speech_end": 143.014
+    },
+    {
+      "heading": "Was ein Test überhaupt macht",
+      "narration": "Ein Test vergleicht tatsächliches und erwartetes Verhalten. Wir geben zum Beispiel einen bekannten Text hinein und erwarten ein bestimmtes Ergebnis. Wenn beides nicht übereinstimmt, meldet der Test einen Fehler. Das ist kein Beweis für alle denkbaren Programme. Es ist eine gezielte Kontrolle für Fälle, die wir bewusst ausgewählt haben.",
+      "kind": "compare",
+      "items": [
+        "Eingabe: (- 10 (+ 3 5))",
+        "Erwartung: IntVal(2)",
+        "tatsächliches Ergebnis damit vergleichen"
+      ],
+      "caption": "Ein Test braucht eine klare, vorher bekannte Erwartung.",
+      "index": 5,
+      "start": 143.58333333333334,
+      "duration": 28.166666666666668,
+      "speech_end": 171.16933333333333
+    },
+    {
+      "heading": "Den Lexer allein prüfen",
+      "narration": "Für einen Lexer-Test brauchen wir noch keinen Parser. Wir geben Text hinein und vergleichen die vollständige Tokenliste. Bei zwölf erwarten wir ein I-N-T-Token mit dem Lexem zwölf und anschließend E O F. Außerdem testen wir Plus, Minus und beide Klammern. So sehen wir sofort, wenn ein Zeichenfall in nextToken fehlt.",
+      "kind": "table",
+      "items": [
+        "„12“ → INT „12“, EOF",
+        "„+“ → PLUS, EOF",
+        "„-“ → MINUS, EOF",
+        "„)“ → RPAREN, EOF"
+      ],
+      "caption": "Einzelne Lexer-Tests dürfen auch Tokenfragmente verwenden.",
+      "index": 6,
+      "start": 171.75,
+      "duration": 27.416666666666668,
+      "speech_end": 198.61599999999999
+    },
+    {
+      "heading": "Den Parser allein prüfen",
+      "narration": "Für einen Parser-Test können wir die Tokenliste direkt vorbereiten. Danach vergleichen wir nicht nur irgendein Endergebnis, sondern die Baumstruktur. Bei acht minus drei minus eins muss der bisherige Sub-Baum links stehen. Ein falsch rechts geschachtelter Baum kann an anderen Eingaben zufällig gleich wirken. Die Strukturprüfung macht den Fehler trotzdem sichtbar.",
+      "kind": "tree",
+      "items": [
+        "erwartet: Sub(Sub(8,3),1)",
+        "prüfen: Knotentypen und Kinderpositionen"
+      ],
+      "caption": "Ein Parser-Test kontrolliert den Aufbau des AST.",
+      "tree": {
+        "label": "Sub",
+        "children": [
+          {
+            "label": "Sub",
+            "children": [
+              {
+                "label": "Int 8"
+              },
+              {
+                "label": "Int 3"
+              }
+            ]
+          },
+          {
+            "label": "Int 1"
+          }
+        ]
+      },
+      "index": 7,
+      "start": 199.16666666666666,
+      "duration": 30.0,
+      "speech_end": 228.60066666666665
+    },
+    {
+      "heading": "Den Interpreter allein prüfen",
+      "narration": "Den Interpreter können wir mit einem von Hand gebauten Baum testen. Dann sind Lexer und Parser überhaupt nicht beteiligt. Für Sub mit sieben links und zwei rechts erwarten wir fünf. Vertauschen wir die Kinder, erwarten wir minus fünf. Diese zwei Tests prüfen, ob die Subtraktionsreihenfolge im Interpreter wirklich stimmt.",
+      "kind": "compare",
+      "items": [
+        "Sub(Int 7, Int 2) → 5",
+        "Sub(Int 2, Int 7) → -5"
+      ],
+      "caption": "Gegenbeispiele machen eine vertauschte Reihenfolge sichtbar.",
+      "index": 8,
+      "start": 229.16666666666666,
+      "duration": 28.666666666666668,
+      "speech_end": 257.25666666666666
+    },
+    {
+      "heading": "Alles zusammen prüfen",
+      "narration": "Ein Integrationstest verbindet die Stufen. Er beginnt beim echten Quelltext und endet beim Ergebniswert. Wir wählen dafür einfache Zahlen, Additionen, Subtraktionen und geschachtelte Ausdrücke. Zusätzliche Leerzeichen und Kommentare sollten das erwartete Resultat nicht verändern. Ein solcher Test prüft besonders gut, ob die Schnittstellen zwischen unseren Bausteinen zusammenpassen.",
+      "kind": "cards",
+      "items": [
+        "Quelltext → scan → parse → eval",
+        "„(- 10 (+ 3 5))“ → IntVal(2)",
+        "mit Leerraum und Kommentaren ebenfalls IntVal(2)"
+      ],
+      "caption": "Ein Integrationstest prüft das Zusammenspiel.",
+      "index": 9,
+      "start": 257.8333333333333,
+      "duration": 32.291666666666664,
+      "speech_end": 289.5713333333333
+    },
+    {
+      "heading": "Ungültige Eingaben gehören dazu",
+      "narration": "Wir testen auch absichtlich falsche Eingaben. Ein unbekanntes At-Zeichen muss beim Lexer auffallen. Eine Addition mit nur einem Operanden muss der Parser ablehnen. Dasselbe gilt für eine fehlende Schlussklammer und für eine zusätzliche Zahl nach einem fertigen Ausdruck. Hier erwarten wir eine Fehlermeldung statt eines Zahlenwerts.",
+      "kind": "table",
+      "items": [
+        "(+ 1 @) → unbekanntes Zeichen",
+        "(+ 1) → zweiter Operand fehlt",
+        "(+ 1 2 → Schlussklammer fehlt",
+        "(+ 1 2) 3 → unerlaubter Rest"
+      ],
+      "caption": "Ein guter Fehlertest erwartet gezielt eine Ablehnung.",
+      "index": 10,
+      "start": 290.125,
+      "duration": 27.083333333333332,
+      "speech_end": 316.655
+    },
+    {
+      "heading": "Den Fehler eingrenzen",
+      "narration": "Wenn das Endergebnis falsch ist, gehen wir die Zwischenstufen durch. Stimmen die Token nicht, prüfen wir den Lexer. Stimmen die Token, aber der Baum nicht, prüfen wir den Parser. Stimmen Token und Baum, aber das Ergebnis nicht, prüfen wir die Auswertung. Dieses Vorgehen ist einfacher als überall gleichzeitig nach einem Fehler zu suchen.",
+      "kind": "cards",
+      "items": [
+        "falsche Token → Lexer untersuchen",
+        "richtige Token, falscher AST → Parser untersuchen",
+        "richtiger AST, falscher Wert → Interpreter untersuchen"
+      ],
+      "caption": "Die erste falsche Zwischenstufe zeigt die Suchrichtung.",
+      "index": 11,
+      "start": 317.2083333333333,
+      "duration": 29.541666666666668,
+      "speech_end": 346.1623333333333
+    },
+    {
+      "heading": "Eine kurze Fehlerdetektiv-Aufgabe",
+      "narration": "Die gemeinte Rechnung ist sieben minus zwei. Die Token sind korrekt, und der Baum hat sieben links sowie zwei rechts unter einem Sub-Knoten. Trotzdem erscheint als Ergebnis minus fünf. In welcher Stufe suchst du zuerst? Wir haben die beiden vorherigen Ergebnisse bereits ausdrücklich kontrolliert. Nutze genau diese Information für deine Entscheidung.",
+      "kind": "quiz",
+      "items": [
+        "AST: Sub(Int 7, Int 2)",
+        "angezeigter Wert: -5",
+        "Welche Stufe zuerst untersuchen?"
+      ],
+      "caption": "Suche hinter der letzten nachweislich richtigen Zwischenstufe.",
+      "pause_seconds": 5,
+      "index": 12,
+      "start": 346.75,
+      "duration": 35.5,
+      "speech_end": 376.664
+    },
+    {
+      "heading": "Die Auswertung ist der erste Verdacht",
+      "narration": "Wir schauen zuerst in den Interpreter. Der Baum beschreibt korrekt sieben minus zwei, also fünf. Wenn stattdessen minus fünf erscheint, könnte die Auswertung rechts minus links gerechnet haben. Das ist ein konkreter Verdacht, noch kein bewiesener Codefehler. Ein Test mit den vertauschten Kindern hilft, die Ursache zu bestätigen.",
+      "kind": "compare",
+      "items": [
+        "Baum richtig: links 7, rechts 2",
+        "erwartet: 7 - 2 = 5",
+        "Verdacht: fälschlich 2 - 7 gerechnet"
+      ],
+      "caption": "Ein richtiges Zwischenprodukt grenzt den Fehler stark ein.",
+      "index": 13,
+      "start": 382.25,
+      "duration": 28.041666666666668,
+      "speech_end": 409.74
+    },
+    {
+      "heading": "Was diese Prüfung dir bringt",
+      "narration": "Du hast jetzt einen vollständigen Interpreterweg mit kontrollierbaren Zwischenstationen. Du musst nicht darauf hoffen, dass am Ende zufällig die richtige Zahl erscheint. Du kannst erklären, wie Text, Token, Baum und Wert zusammenhängen. Genau diese Trennung hilft im nächsten Schritt, die Schreibweise zu wechseln und Teile der bisherigen Umsetzung weiterzuverwenden.",
+      "kind": "cards",
+      "items": [
+        "Text ist nicht Token",
+        "Token sind nicht AST",
+        "AST ist nicht Ergebniswert"
+      ],
+      "caption": "Klare Zwischenformen machen Fehler verständlich und Änderungen leichter.",
+      "index": 14,
+      "start": 410.2916666666667,
+      "duration": 29.25,
+      "speech_end": 438.9816666666667
+    }
+  ],
+  "slug": "vorlesung-2-video-07",
+  "build_signature": "bf580700dc54c6bbc362ad04c01191676b89ec13ff1c3016873f0c4e188a65d2"
+}

@@ -1,0 +1,278 @@
+{
+  "lecture": 3,
+  "date": "23.11.2026",
+  "video": 9,
+  "count": 9,
+  "title": "Visitor-Fallen und die vollständige C-Expr-Pipeline",
+  "duration": 498.20833333333337,
+  "scenes": [
+    {
+      "heading": "Wenn der Baum plötzlich fehlt",
+      "narration": "Manchmal erkennt der Parser eine Eingabe, aber unser AST-Builder liefert keinen Baum zurück. Eine häufige Ursache liegt im Standardverhalten der Visitor-Basisklasse. Wir klären heute, was dieses Verhalten macht, wie wir Startregeln und Klammern richtig behandeln und wie die ganze Verarbeitung bis zum berechneten Wert zusammenpasst.",
+      "kind": "flow",
+      "items": [
+        "Parser erkennt die Eingabe",
+        "Visitor soll einen AST liefern",
+        "Trotzdem kommt null zurück?"
+      ],
+      "caption": "Ein erkannter Parse-Tree garantiert noch keinen zurückgegebenen AST.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 26.0,
+      "speech_end": 28.426
+    },
+    {
+      "heading": "Was die Standardmethode macht",
+      "narration": "Wenn wir eine generierte Besuchsmethode nicht überschreiben, ruft sie normalerweise visitChildren auf. Diese Standardstrategie besucht nacheinander alle Kinder des aktuellen Knotens. In der unveränderten ANTLR-Basisklasse ersetzt jedes nächste Kindergebnis das bisherige Ergebnis. Am Ende bleibt daher das Ergebnis des letzten Kindes. Das ist keine automatische Kombination zu einem Rechenbaum.",
+      "kind": "flow",
+      "items": [
+        "Kind 1 besuchen → Ergebnis 1",
+        "Kind 2 besuchen → ersetzt Ergebnis 1",
+        "Letztes Kind → bestimmt die Rückgabe"
+      ],
+      "caption": "Die Standardkombination behält das letzte Kindergebnis.",
+      "index": 1,
+      "start": 29.0,
+      "duration": 32.458333333333336,
+      "speech_end": 60.882000000000005
+    },
+    {
+      "heading": "Ein Token liefert standardmäßig null",
+      "narration": "Ein Terminal ist ein Blatt, das direkt für ein Token steht, zum Beispiel eine schließende Klammer oder das Eingabeende. Ein normaler Terminalbesuch liefert im unveränderten Visitor standardmäßig null. Gemeint ist hier ein fehlendes Java-Objekt, nicht die Zahl null. Wenn dieses Ergebnis zuletzt kommt, kann es einen zuvor gebauten AST als Rückgabe verdrängen.",
+      "kind": "compare",
+      "items": [
+        "Token-Blatt: zum Beispiel ) oder EOF",
+        "Standardbesuch → null",
+        "null bedeutet hier: kein Ergebnisobjekt"
+      ],
+      "caption": "Ein fehlendes Objekt ist etwas anderes als der Zahlenwert 0.",
+      "index": 2,
+      "start": 61.458333333333336,
+      "duration": 29.458333333333332,
+      "speech_end": 90.34033333333333
+    },
+    {
+      "heading": "Die Falle in der Startregel",
+      "narration": "Unsere Startregel enthält zuerst eform und danach EOF. Angenommen, der Besuch von eform baut korrekt einen AST. Die Standardstrategie besucht danach trotzdem noch EOF. Dieses Terminal liefert null. Damit wird am Ende null zurückgegeben. Der Fehler liegt dann nicht zwingend in der Addition oder Zahl, sondern darin, welches Kindergebnis die Startmethode zuletzt zurückgibt.",
+      "kind": "flow",
+      "items": [
+        "lexpr : eform EOF;",
+        "eform besuchen → gültiger AST",
+        "EOF besuchen → null",
+        "Standardrückgabe → null"
+      ],
+      "caption": "EOF ist für die Syntax wichtig, liefert aber keinen AST.",
+      "index": 3,
+      "start": 90.91666666666667,
+      "duration": 33.666666666666664,
+      "speech_end": 124.02266666666668
+    },
+    {
+      "heading": "Die Startmethode gezielt schreiben",
+      "narration": "Wir überschreiben deshalb visitLexpr und besuchen gezielt das Ausdruckskind. Dessen Ergebnis geben wir zurück. Bei unserem Object-Visitor prüft asExpr zusätzlich, ob wirklich ein Ausdrucksknoten entstanden ist. EOF wird dadurch nicht aus der Grammatik entfernt. Der Parser prüft weiterhin das Eingabeende; nur der AST-Builder nimmt es nicht als Ergebnis seiner Übersetzung.",
+      "kind": "code",
+      "items": [
+        "Parser prüft weiterhin EOF",
+        "Builder gibt gezielt den Ausdrucksbaum zurück",
+        "asExpr prüft die erwartete Ergebnisart"
+      ],
+      "caption": "Syntaxprüfung und Rückgabewahl sind getrennte Aufgaben.",
+      "code": [
+        "public Expr visitLexpr(LexprContext ctx) {",
+        "  return asExpr(visit(ctx.eform()));",
+        "}"
+      ],
+      "index": 4,
+      "start": 124.58333333333334,
+      "duration": 32.083333333333336,
+      "speech_end": 156.10533333333333
+    },
+    {
+      "heading": "Die gleiche Falle bei Klammern",
+      "narration": "Die Klammerregel enthält eine öffnende Klammer, einen Ausdruck und eine schließende Klammer. Der Ausdruck kann einen gültigen AST liefern. Aber das letzte Kind ist die schließende Klammer, deren Standardbesuch wieder null liefert. Wir möchten stattdessen den inneren Ausdruck weitergeben, denn die Klammern sollen die Struktur beeinflussen, aber keinen eigenen Rechenwert erzeugen.",
+      "kind": "flow",
+      "items": [
+        "parens : '(' expr ')';",
+        "Innerer expr → AST",
+        "Letztes Token ) → null",
+        "Gewünscht: AST des inneren Ausdrucks"
+      ],
+      "caption": "Eine schließende Klammer darf den Ausdrucksbaum nicht verdrängen.",
+      "index": 5,
+      "start": 156.66666666666669,
+      "duration": 29.416666666666668,
+      "speech_end": 185.5006666666667
+    },
+    {
+      "heading": "Den inneren Ausdruck durchreichen",
+      "narration": "In der passenden Klammermethode besuchen wir ausdrücklich ctx Punkt expr und geben genau dieses Ergebnis zurück. Ein zusätzlicher Klammerknoten ist in unserem AST nicht nötig. Der innere Baum ist bereits richtig aufgebaut. Wenn er anschließend als Operand einer äußeren Multiplikation verwendet wird, bleibt die gewünschte Gruppierung durch diese Baumstruktur erhalten.",
+      "kind": "code",
+      "items": [
+        "Nur das innere Ausdruckskind besuchen",
+        "Dessen AST unverändert weitergeben",
+        "Kein zusätzlicher Klammer-AST-Knoten"
+      ],
+      "caption": "Die Klammerregel liefert den Baum ihrer inneren Rechnung.",
+      "code": [
+        "public Expr visitParens(ParensContext ctx) {",
+        "  return asExpr(visit(ctx.expr()));",
+        "}"
+      ],
+      "index": 6,
+      "start": 186.08333333333334,
+      "duration": 30.166666666666668,
+      "speech_end": 215.66133333333335
+    },
+    {
+      "heading": "Wann das Standardverhalten ausreichen kann",
+      "narration": "Eine reine Durchreichregel mit genau einem Ausdruckskind kann mit dem Standardverhalten auskommen, sofern der Besuch dieses Kindes schon den richtigen AST liefert. Dann ist das einzige Kindergebnis zugleich das letzte. Eine Operationsregel ist anders: Sie muss mehrere Operanden miteinander verbinden. VisitChildren baut aus ihnen nicht automatisch einen AddExpr- oder MulExpr-Knoten.",
+      "kind": "compare",
+      "items": [
+        "wrapper : expr; → Durchreichen kann reichen",
+        "expr + expr → eigenen Knoten bauen",
+        "expr EOF → Ergebnis gezielt auswählen"
+      ],
+      "caption": "Die richtige Strategie hängt von den Kindern und der gewünschten Rückgabe ab.",
+      "index": 7,
+      "start": 216.25,
+      "duration": 31.208333333333332,
+      "speech_end": 246.88400000000001
+    },
+    {
+      "heading": "Die erste Hälfte der Verarbeitung",
+      "narration": "Setzen wir nun die gesamte Verarbeitung zusammen. Ausgangspunkt ist unser Programm als Zeichenkette. CharStreams macht daraus eine Zeichenquelle für ANTLR. Der Lexer erkennt Tokens. CommonTokenStream stellt diese Tokens dem Parser bereit. Der Parser verarbeitet dann die gewählte Startregel, die bei einem vollständigen Programm auch EOF enthalten soll.",
+      "kind": "flow",
+      "items": [
+        "String → CharStreams",
+        "Lexer → Tokens",
+        "CommonTokenStream → Parser",
+        "Startregel mit EOF → Parse-Tree"
+      ],
+      "caption": "Aus Zeichen wird zunächst eine erkannte Grammatikstruktur.",
+      "index": 8,
+      "start": 247.45833333333334,
+      "duration": 30.25,
+      "speech_end": 277.15633333333335
+    },
+    {
+      "heading": "Die zweite Hälfte der Verarbeitung",
+      "narration": "Auf dem Parse-Tree rufen wir unseren AST-Builder auf. Seine Besuchsmethoden erzeugen Zahlenknoten und verbinden die passenden Operationen. Das Ergebnis ist ein Expr, unser eigener Ausdrucksbaum. Erst danach bekommt der Interpreter diesen AST. Er wertet die Kinder und Operationen aus und liefert einen Value, beispielsweise einen IntVal mit sieben.",
+      "kind": "flow",
+      "items": [
+        "Parse-Tree → AST-Builder",
+        "AST-Builder → Expr",
+        "Interpreter.eval(Expr) → Value",
+        "Beispielwert: IntVal(7)"
+      ],
+      "caption": "Der AST ist die Verbindung zwischen Erkennung und Ausführung.",
+      "index": 9,
+      "start": 277.70833333333337,
+      "duration": 30.291666666666668,
+      "speech_end": 307.43033333333335
+    },
+    {
+      "heading": "Fehler nicht vom Baum verdecken lassen",
+      "narration": "ANTLR kann bei Syntaxfehlern versuchen, weiterzuarbeiten und trotzdem einen Parse-Tree zurückgeben. Ein vorhandener Baum ist deshalb noch kein Beweis für eine gültige Eingabe. Wir müssen die Fehlermeldungen von Lexer und Parser berücksichtigen. Erst wenn die Eingabe als gültig geprüft ist, behandeln wir den daraus gebauten AST als reguläres ausführbares Programm.",
+      "kind": "cards",
+      "items": [
+        "Lexer-Fehler beachten",
+        "Parser-Fehler beachten",
+        "ANTLR kann trotz Fehlern einen Parse-Tree liefern",
+        "Erst danach regulär übersetzen und ausführen"
+      ],
+      "caption": "Ein Parse-Tree allein ist kein Erfolgssignal für gültige Syntax.",
+      "index": 10,
+      "start": 308.00000000000006,
+      "duration": 29.083333333333332,
+      "speech_end": 336.49800000000005
+    },
+    {
+      "heading": "C-Expr auf drei Wegen umsetzen",
+      "narration": "Im Übungsblatt übertragen wir die Ideen auf C Expr mit Infix-Schreibweise. Dafür betrachten wir drei Wege: einen handgeschriebenen rekursiv absteigenden Parser, eine gestufte ANTLR-Grammatik und eine direkt linksrekursive ANTLR-Grammatik. Die beiden ANTLR-Varianten brauchen zu ihren unterschiedlichen Parse-Trees passende Builder. Am Ende dürfen alle denselben AST und damit denselben Interpreter verwenden.",
+      "kind": "cards",
+      "items": [
+        "Handgeschriebener Parser",
+        "ANTLR mit gestufter Grammatik",
+        "ANTLR mit direkter Linksrekursion",
+        "Gemeinsames Ziel: derselbe AST"
+      ],
+      "caption": "Verschiedene Frontends können dieselbe Ausführung verwenden.",
+      "index": 11,
+      "start": 337.08333333333337,
+      "duration": 33.041666666666664,
+      "speech_end": 369.54133333333334
+    },
+    {
+      "heading": "Die Erweiterung praktisch einordnen",
+      "narration": "C Expr verwendet die vertraute Schreibweise und unterstützt auch Zeilenkommentare mit zwei Schrägstrichen. Beim Parser darf man die frühere Implementierung kopieren und passend umbauen, statt alles durch Vererbung zu erzwingen. Der Interpreter erweitert dagegen den C-Int-Interpreter um die neuen Fälle. Wichtig bleibt, dass die vereinbarten AST-Knoten und ihre Bedeutung zusammenpassen.",
+      "kind": "compare",
+      "items": [
+        "C-Expr: 1 + 2 * 3",
+        "Zeilenkommentar beginnt mit //",
+        "Parser: kopieren und passend anpassen ist erlaubt",
+        "Interpreter: C-Int-Fälle weiterverwenden"
+      ],
+      "caption": "Die Erweiterung muss zur jeweiligen Aufgabe des Bausteins passen.",
+      "index": 12,
+      "start": 370.12500000000006,
+      "duration": 30.958333333333332,
+      "speech_end": 400.51900000000006
+    },
+    {
+      "heading": "Eine letzte Diagnoseübung",
+      "narration": "Eine Startregel lautet expr gefolgt von EOF. Der Besuch von expr liefert bereits einen korrekten AddExpr. Trotzdem erhalten wir nach einem Standardbesuch der ganzen Startregel null. Welches Kind verursacht die letzte Rückgabe? Und welche konkrete Änderung in der Startmethode bewahrt den richtigen AST? Du kennst beide Teile der Lösung bereits.",
+      "kind": "quiz",
+      "items": [
+        "start : expr EOF;",
+        "visit(expr) liefert einen AddExpr",
+        "Gesamtergebnis ist trotzdem null",
+        "Welches Kind muss gezielt zurückgegeben werden?"
+      ],
+      "caption": "Suche das letzte Kindergebnis und die gewünschte Rückgabe.",
+      "pause_seconds": 5,
+      "index": 13,
+      "start": 401.08333333333337,
+      "duration": 35.625,
+      "speech_end": 431.11733333333336
+    },
+    {
+      "heading": "Die Diagnose auflösen",
+      "narration": "Das letzte Kind ist EOF. Sein Standardbesuch liefert null und ersetzt damit das bisherige Ergebnis. Die Startmethode soll deshalb gezielt den Ausdruck besuchen und dessen Ergebnis zurückgeben. Wir lassen EOF in der Grammatik stehen. So prüft der Parser weiterhin die vollständige Eingabe, während der Builder genau den benötigten Ausdrucksbaum liefert.",
+      "kind": "code",
+      "items": [
+        "Ursache: EOF liefert zuletzt null",
+        "Lösung: Ergebnis von expr zurückgeben",
+        "EOF bleibt Teil der Syntaxprüfung"
+      ],
+      "caption": "Wir korrigieren die Rückgabe, nicht die Vollständigkeitsprüfung.",
+      "code": [
+        "public Expr visitStart(StartContext ctx) {",
+        "  return asExpr(visit(ctx.expr()));",
+        "}"
+      ],
+      "index": 14,
+      "start": 436.70833333333337,
+      "duration": 30.333333333333332,
+      "speech_end": 466.45433333333335
+    },
+    {
+      "heading": "Die ganze Vorlesung überprüfbar machen",
+      "narration": "Wir prüfen Tokens, AST und Werte. Eins plus zwei mal drei ergibt sieben; mit Klammern um eins plus zwei wird es neun. Acht durch vier durch zwei ergibt eins, rechts geklammert vier. Negieren wir die Summe aus eins und zwei und multiplizieren dann mit drei, erhalten wir minus neun. So verbinden wir alle Schritte.",
+      "kind": "table",
+      "items": [
+        "1 + 2 * 3 = 7 · (1 + 2) * 3 = 9",
+        "8 / 4 / 2 = 1 · 8 / (4 / 2) = 4",
+        "7 − 2 − 1 = 4",
+        "−(1 + 2) * 3 = −9",
+        "Prüfe: Tokens → AST → Wert"
+      ],
+      "caption": "Du kannst den gesamten Weg vom Eingabetext bis zum Ergebnis verfolgen.",
+      "index": 15,
+      "start": 467.0416666666667,
+      "duration": 28.166666666666668,
+      "speech_end": 494.6276666666667
+    }
+  ],
+  "slug": "vorlesung-3-video-09",
+  "build_signature": "895c7de36a3eaeeef3fb600e83cc5b0bd7596d91f2626480cbce92e1451e02be"
+}

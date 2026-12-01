@@ -1,0 +1,285 @@
+{
+  "lecture": 2,
+  "date": "16.11.2026",
+  "video": 6,
+  "count": 8,
+  "title": "Linksrekursion erkennen und beseitigen",
+  "duration": 448.49999999999994,
+  "scenes": [
+    {
+      "heading": "Eine Regel ruft sofort sich selbst",
+      "narration": "Jetzt betrachten wir einen typischen Stolperstein beim handgeschriebenen Parser. Eine Regel für einen Ausdruck könnte sagen: Ein Ausdruck ist ein Ausdruck plus eine Zahl oder einfach eine Zahl. Das klingt zunächst vernünftig. Beim direkten Übersetzen in Methoden entsteht aber ein Problem, wenn der erste Methodenaufruf sofort wieder dieselbe Regel startet.",
+      "kind": "code",
+      "items": [
+        "expr beginnt in einer Alternative wieder mit expr",
+        "vor dem erneuten Aufruf wurde nichts gelesen"
+      ],
+      "caption": "Ein sofortiger Selbstaufruf kann den Parser festhalten.",
+      "code": [
+        "expr ::= expr '+' INT | INT"
+      ],
+      "index": 0,
+      "start": 3.0,
+      "duration": 27.833333333333332,
+      "speech_end": 30.274
+    },
+    {
+      "heading": "Was Linksrekursion bedeutet",
+      "narration": "Linksrekursion heißt: Eine Regel kann am linken Anfang ihrer Ableitung wieder bei sich selbst landen. Links meint hier den Anfang der rechten Regelseite. In unserem Beispiel steht expr dort gleich als Erstes. Es geht nicht darum, ob die spätere Rechenoperation links oder rechts im Bild steht.",
+      "kind": "compare",
+      "items": [
+        "expr → expr + INT",
+        "der erste Teil rechts ist wieder expr"
+      ],
+      "caption": "Linksrekursion beschreibt eine Eigenschaft der Grammatik.",
+      "index": 1,
+      "start": 30.833333333333332,
+      "duration": 25.458333333333332,
+      "speech_end": 55.73133333333333
+    },
+    {
+      "heading": "So entsteht die endlose Aufrufkette",
+      "narration": "Stell dir die Eingabe eins plus zwei vor. ParseExpr möchte zunächst das erste expr der Regel lesen und ruft deshalb parseExpr auf. Dieser neue Aufruf tut dasselbe. Der Cursor steht währenddessen immer noch vor der eins. Es wurde kein Token verbraucht. Die Liste wartender Aufrufe wächst, ohne dass wir der Lösung näherkommen.",
+      "kind": "flow",
+      "items": [
+        "parseExpr → parseExpr → parseExpr → …",
+        "Cursor bleibt auf INT „1“"
+      ],
+      "caption": "Die Methodenaufrufe wachsen, der Token-Cursor bleibt stehen.",
+      "tokens": [
+        "1",
+        "+",
+        "2",
+        "EOF"
+      ],
+      "active": 0,
+      "index": 2,
+      "start": 56.291666666666664,
+      "duration": 30.0,
+      "speech_end": 85.70166666666667
+    },
+    {
+      "heading": "Warum das irgendwann abstürzt",
+      "narration": "Für jeden noch nicht beendeten Methodenaufruf muss Java Informationen aufbewahren. Diesen Bereich nennen wir Aufrufstapel oder Call Stack. Wenn sich die Aufrufe endlos stapeln, ist der verfügbare Platz irgendwann verbraucht. Dann kann ein StackOverflowError auftreten. Die Ursache liegt hier im Regelaufbau, nicht darin, dass die Eingabe zu viele Zahlen enthält.",
+      "kind": "cards",
+      "items": [
+        "Aufruf 1 wartet auf Aufruf 2",
+        "Aufruf 2 wartet auf Aufruf 3",
+        "kein Aufruf verbraucht ein Token"
+      ],
+      "caption": "Die direkte Umsetzung der Linksrekursion kommt nicht voran.",
+      "index": 3,
+      "start": 86.29166666666666,
+      "duration": 31.125,
+      "speech_end": 116.82966666666665
+    },
+    {
+      "heading": "Rekursion allein ist erlaubt",
+      "narration": "Nicht jede rekursive Regel ist problematisch. Bei einer geklammerten Rechnung liest der Parser erst die öffnende Klammer und ruft dann die Ausdrucksmethode erneut auf. Der Cursor ist vorher also weitergewandert. Später gibt es eine passende Schlussklammer. Diese Art von Rekursion brauchen wir gerade, um geschachtelte Ausdrücke natürlich abzubilden.",
+      "kind": "compare",
+      "items": [
+        "problematisch: expr → expr + INT",
+        "mit Fortschritt: atom → ( expr )"
+      ],
+      "caption": "Entscheidend ist der Fortschritt vor dem erneuten Aufruf.",
+      "index": 4,
+      "start": 117.41666666666666,
+      "duration": 28.666666666666668,
+      "speech_end": 145.53066666666666
+    },
+    {
+      "heading": "Erst eine Zahl, dann Wiederholungen",
+      "narration": "Für unsere einfache Additionsregel können wir die Linksrekursion entfernen. Wir verlangen zuerst eine Zahl. Danach darf beliebig oft ein Plus mit einer weiteren Zahl folgen. Auf dem Bildschirm kennzeichnet der Stern diese Wiederholung: nullmal, einmal oder mehrfach. So lesen wir immer erst ein echtes Token, bevor wir die nächste Runde beginnen.",
+      "kind": "code",
+      "items": [
+        "Start: genau ein INT",
+        "danach: beliebig oft PLUS und INT"
+      ],
+      "caption": "Die Wiederholung ersetzt den sofortigen Selbstaufruf.",
+      "code": [
+        "expr ::= INT ('+' INT)*"
+      ],
+      "index": 5,
+      "start": 146.08333333333331,
+      "duration": 29.208333333333332,
+      "speech_end": 174.7013333333333
+    },
+    {
+      "heading": "Eine Schleife passt zur neuen Regel",
+      "narration": "Unsere Hilfsmethode parseInt baut aus einem Zahlentoken einen Zahlenknoten. Danach schaut eine Schleife, ob ein Plus folgt. Wenn ja, verbraucht sie das Plus und liest die nächste Zahl. Wenn kein Plus folgt, endet sie. Jede erfolgreiche Runde verbraucht neue Token. Deshalb bleibt der Cursor nicht an der gleichen Stelle hängen.",
+      "kind": "code",
+      "items": [
+        "erst parseInt()",
+        "danach pro Runde: PLUS und weitere Zahl"
+      ],
+      "caption": "Eine Wiederholungsregel wird zu einer Schleife.",
+      "code": [
+        "Expr result = parseInt();",
+        "while (check(PLUS)) {",
+        "    advance();",
+        "    Expr right = parseInt();",
+        "    result = new AddExpr(result, right);",
+        "}",
+        "return result;"
+      ],
+      "index": 6,
+      "start": 175.29166666666666,
+      "duration": 28.916666666666668,
+      "speech_end": 203.62166666666667
+    },
+    {
+      "heading": "Die Schleife baut auch den Baum",
+      "narration": "Die Variable result enthält nicht bloß eine Zahl, sondern den bisher gebauten Ausdrucksbaum. Nach dem ersten Zahlentoken ist das nur ein Zahlenblatt. Bei jedem Plus setzen wir den bisherigen Baum als linkes Kind und die neue Zahl als rechtes Kind unter einen frischen Add-Knoten. So wächst der Baum nach links verschachtelt.",
+      "kind": "tree",
+      "items": [
+        "bisheriger Baum links",
+        "neuer Operand rechts"
+      ],
+      "caption": "Die Baumrichtung entsteht durch die Zuweisung an result.",
+      "tree": {
+        "label": "Add",
+        "children": [
+          {
+            "label": "bisheriger Baum"
+          },
+          {
+            "label": "neue Zahl"
+          }
+        ]
+      },
+      "index": 7,
+      "start": 204.20833333333331,
+      "duration": 26.333333333333332,
+      "speech_end": 229.97033333333331
+    },
+    {
+      "heading": "Wiederholung legt die Baumform nicht allein fest",
+      "narration": "Die neue Grammatik beschreibt zunächst eine Folge von Zahlen und Operatoren. Dass daraus ein links verschachtelter binärer Baum entsteht, legen wir durch unsere Konstruktion fest. Binär bedeutet: Ein Operationsknoten hat zwei Kinder. Bei Minus ist diese Entscheidung besonders wichtig, weil links und rechts geschachtelte Rechnungen verschiedene Ergebnisse haben können.",
+      "kind": "compare",
+      "items": [
+        "Tokenfolge: 7 - 2 - 1",
+        "links gebaut: (7 - 2) - 1",
+        "rechts gebaut: 7 - (2 - 1)"
+      ],
+      "caption": "Eine Tokenfolge braucht eine ausdrücklich gewählte Baumstruktur.",
+      "index": 8,
+      "start": 230.54166666666666,
+      "duration": 29.666666666666668,
+      "speech_end": 259.63966666666664
+    },
+    {
+      "heading": "Das allgemeine Umformungsmuster",
+      "narration": "Es gibt auch ein allgemeines Muster. Nennen wir die Regel A. Eine Alternative beginnt mit A und hängt danach einen Rest alpha an. Die andere beginnt mit beta. Wenn beta nicht selbst linksrekursiv beginnt, können wir zuerst beta lesen und danach einen Hilfsrest wiederholen. Alpha und beta stehen hier für Regelstücke, nicht für bestimmte Buchstaben der Eingabe. Dabei darf alpha nicht leer sein.",
+      "kind": "code",
+      "items": [
+        "A ist ein Regelname",
+        "α und β stehen für Regelstücke"
+      ],
+      "caption": "Das Schema trennt den Einstieg von den Wiederholungen.",
+      "code": [
+        "A → A α | β",
+        "wird zu:",
+        "A → β Rest",
+        "Rest → α Rest | ε"
+      ],
+      "index": 9,
+      "start": 260.2083333333333,
+      "duration": 33.833333333333336,
+      "speech_end": 293.4823333333333
+    },
+    {
+      "heading": "Was das leere Zeichen bedeutet",
+      "narration": "Das kleine griechische Epsilon am Ende bedeutet: Hier kommt nichts mehr. Es ist kein Zeichen, das der Benutzer eintippen muss. Die Rest-Regel kann also noch einmal alpha lesen und weitermachen oder leer enden. Bei unserer Addition ist beta eine Zahl, und alpha besteht aus Plus gefolgt von einer weiteren Zahl.",
+      "kind": "table",
+      "items": [
+        "β = INT",
+        "α = PLUS INT",
+        "ε = nichts mehr lesen"
+      ],
+      "caption": "Epsilon beschreibt einen leeren Regelteil.",
+      "index": 10,
+      "start": 294.04166666666663,
+      "duration": 26.25,
+      "speech_end": 319.7076666666666
+    },
+    {
+      "heading": "Zwei verschiedene Reparaturen",
+      "narration": "Wir haben nun zwei unterschiedliche Umbauten gesehen. Linksfaktorisierung zieht einen gemeinsamen Anfang vor eine Entscheidung, etwa die gemeinsame öffnende Klammer. Das Beseitigen von Linksrekursion verhindert dagegen den unmittelbaren Selbstaufruf ohne Fortschritt. Die Namen klingen ähnlich, lösen aber verschiedene Probleme. Eine Grammatik kann sogar beide Umbauten benötigen.",
+      "kind": "compare",
+      "items": [
+        "Linksfaktorisierung: gemeinsamen Anfang ausklammern",
+        "Linksrekursion beseitigen: Selbstaufruf am Anfang entfernen"
+      ],
+      "caption": "Ähnliche Namen bedeuten unterschiedliche Aufgaben.",
+      "index": 11,
+      "start": 320.29166666666663,
+      "duration": 31.166666666666668,
+      "speech_end": 350.87766666666664
+    },
+    {
+      "heading": "Welche Rechnung baut die Schleife?",
+      "narration": "Unsere Schleife merkt sich zuerst die sieben. Dann baut sie einen Sub-Knoten mit dem bisherigen Baum links und der zwei rechts. Anschließend folgt noch minus eins. Welches Ergebnis beschreibt der fertige Baum? Denk zuerst an die Konstruktion und rechne dann Schritt für Schritt. Die Auflösung folgt direkt nach der Pause.",
+      "kind": "quiz",
+      "items": [
+        "7 - 2 - 1",
+        "result = Sub(result, neuerOperand)",
+        "Ergebnis: 4 oder 6?"
+      ],
+      "caption": "Verfolge, wo der bisherige Baum jeweils eingesetzt wird.",
+      "pause_seconds": 5,
+      "index": 12,
+      "start": 351.4583333333333,
+      "duration": 32.875,
+      "speech_end": 378.7563333333333
+    },
+    {
+      "heading": "Die Auflösung ergibt vier",
+      "narration": "Nach dem ersten Minus beschreibt result die Rechnung sieben minus zwei. Der neue Knoten nimmt genau diesen Baum als linkes Kind und die eins als rechtes Kind. Damit rechnen wir fünf minus eins und erhalten vier. Für sechs müsste die eins stattdessen innerhalb der rechten Teilrechnung stehen. Das baut unsere Schleife ausdrücklich nicht.",
+      "kind": "tree",
+      "items": [
+        "(7 - 2) - 1 = 4",
+        "linkes Kind ist der vollständige bisherige Baum"
+      ],
+      "caption": "Der Akkumulator erzeugt die Linksfaltung.",
+      "tree": {
+        "label": "Sub",
+        "children": [
+          {
+            "label": "Sub",
+            "children": [
+              {
+                "label": "Int 7"
+              },
+              {
+                "label": "Int 2"
+              }
+            ]
+          },
+          {
+            "label": "Int 1"
+          }
+        ]
+      },
+      "index": 13,
+      "start": 384.3333333333333,
+      "duration": 27.208333333333332,
+      "speech_end": 410.9593333333333
+    },
+    {
+      "heading": "Nicht mit Mehrdeutigkeit verwechseln",
+      "narration": "Eine Grammatik ist mehrdeutig, wenn dieselbe Eingabe mehrere mögliche Ableitungsbäume besitzt. Linksrekursion ist dagegen die gerade untersuchte Form eines Regelanfangs. Diese Eigenschaften sind verschieden. Zum Beispiel kann eine Regel mit Ausdruck plus Ausdruck zusätzlich eine unklare Klammerung erlauben. Unser heutiges Werkzeug entfernt Linksrekursion; weitere Entscheidungen können trotzdem notwendig bleiben.",
+      "kind": "compare",
+      "items": [
+        "Linksrekursion: Problem beim direkten Methodenaufruf",
+        "Mehrdeutigkeit: mehrere mögliche Ableitungsbäume"
+      ],
+      "caption": "Prüfe Regelstruktur und Bedeutung getrennt.",
+      "index": 14,
+      "start": 411.54166666666663,
+      "duration": 33.958333333333336,
+      "speech_end": 444.91166666666663
+    }
+  ],
+  "slug": "vorlesung-2-video-06",
+  "build_signature": "ab82497868df96bf56f91321dd62703566c738d5fad27305f763e25e66ec3b32"
+}

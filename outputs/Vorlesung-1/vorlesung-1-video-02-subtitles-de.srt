@@ -1,0 +1,453 @@
+1
+00:00:03,354 --> 00:00:07,265
+Du kannst inzwischen Plus, eins, zwei lesen.
+
+2
+00:00:08,101 --> 00:00:12,831
+Aber unser Programm muss auch erkennen, dass
+Plus mit nur einer Zahl nicht
+
+3
+00:00:12,856 --> 00:00:18,089
+erlaubt ist. Dafür brauchen wir Regeln, die
+keine Vermutungen
+
+4
+00:00:18,114 --> 00:00:23,076
+erfordern. Eine Grammatik ist genau so eine
+Sammlung von
+
+5
+00:00:23,101 --> 00:00:27,695
+Aufbauregeln. Sie beschreibt, wie gültige
+Eingaben
+
+6
+00:00:27,720 --> 00:00:29,416
+zusammengesetzt werden.
+
+7
+00:00:31,188 --> 00:00:33,726
+Wir beginnen mit einer kleinen Regel.
+
+8
+00:00:34,562 --> 00:00:39,519
+Links steht der Name einer Struktur, rechts
+steht ihr erlaubter Aufbau.
+
+9
+00:00:40,350 --> 00:00:45,107
+Die Zeichen mit den zwei Doppelpunkten und dem
+Gleichheitszeichen liest du als
+
+10
+00:00:45,132 --> 00:00:50,279
+besteht aus. Eform ist hier nur ein Name für
+Ausdrucksform.
+
+11
+00:00:51,110 --> 00:00:55,144
+Dieser Name wird nicht in ein Lispy Programm
+hineingeschrieben.
+
+12
+00:00:56,896 --> 00:01:01,531
+Bevor ein Parser mit der Grammatik arbeitet,
+werden Zeichen in kleine
+
+13
+00:01:01,556 --> 00:01:06,124
+Einheiten zerlegt. Diese Einheiten heißen
+Token.
+
+14
+00:01:06,955 --> 00:01:11,576
+Die Zahl zweiundvierzig besteht aus zwei
+Zeichen, wird aber als ein
+
+15
+00:01:11,601 --> 00:01:16,803
+Zahlen-Token behandelt. Die Tokenart heißt im
+Skript Int.
+
+16
+00:01:17,620 --> 00:01:22,985
+Der tatsächlich geschriebene Text, hier
+zweiundvierzig, heißt Lexem.
+
+17
+00:01:23,803 --> 00:01:25,784
+Mehr Details kommen später.
+
+18
+00:01:27,521 --> 00:01:31,486
+Die Zahlenschreibweise wird mit der gezeigten
+Regel beschrieben.
+
+19
+00:01:32,308 --> 00:01:36,789
+Null bis neun bedeutet: Wähle eine Ziffer aus
+diesem Bereich.
+
+20
+00:01:37,607 --> 00:01:43,121
+Das Plus dahinter bedeutet: mindestens einmal,
+gegebenenfalls öfter.
+
+21
+00:01:43,952 --> 00:01:48,243
+Damit passen sieben, zweiundvierzig und
+tausend.
+
+22
+00:01:49,061 --> 00:01:52,333
+Ein Minuszeichen vor der Zahl passt nicht dazu.
+
+23
+00:01:53,150 --> 00:01:55,784
+Hier werden nur Ziffern zugelassen.
+
+24
+00:01:57,521 --> 00:02:02,319
+Ein Terminal ist ein Baustein, den wir beim
+Prüfen direkt als Token
+
+25
+00:02:02,344 --> 00:02:07,043
+wiederfinden, etwa eine öffnende Klammer oder
+ein Zahlen-Token.
+
+26
+00:02:07,879 --> 00:02:12,894
+Ein Nichtterminal ist ein Name für eine
+zusammengesetzte Struktur, die wir
+
+27
+00:02:12,919 --> 00:02:15,118
+nach Regeln weiter auflösen.
+
+28
+00:02:15,949 --> 00:02:18,800
+Eform ist ein solches Nichtterminal.
+
+29
+00:02:19,631 --> 00:02:23,433
+Es kann für verschiedene vollständige Ausdrücke
+stehen.
+
+30
+00:02:25,188 --> 00:02:27,835
+Jetzt siehst du die drei Alternativen.
+
+31
+00:02:28,657 --> 00:02:34,121
+Eine Ausdrucksform kann eine Addition sein,
+eine Subtraktion oder einfach eine
+
+32
+00:02:34,146 --> 00:02:38,206
+Zahl. Der senkrechte Strich bedeutet oder.
+
+33
+00:02:39,037 --> 00:02:41,834
+Du wählst also eine Möglichkeit aus.
+
+34
+00:02:42,651 --> 00:02:47,173
+Nicht alle Zeilen müssen hintereinander in der
+Eingabe vorkommen.
+
+35
+00:02:48,005 --> 00:02:51,725
+Jede Alternative ist ein eigener erlaubter
+Aufbau.
+
+36
+00:02:53,479 --> 00:02:58,020
+In der Additionsregel erscheinen zwei
+Pluszeichen mit unterschiedlichen
+
+37
+00:02:58,045 --> 00:03:03,078
+Aufgaben. Das Plus in Anführungszeichen
+verlangt ein echtes
+
+38
+00:03:03,103 --> 00:03:05,139
+Pluszeichen in der Eingabe.
+
+39
+00:03:05,957 --> 00:03:10,633
+Das Plus direkt hinter eform ist dagegen eine
+Anweisung in unserer
+
+40
+00:03:10,658 --> 00:03:14,840
+Beschreibung: Wiederhole diese Struktur
+mindestens einmal.
+
+41
+00:03:15,671 --> 00:03:20,796
+Dieses Wiederholungszeichen wird nicht als
+zusätzliches Plus in die Eingabe
+
+42
+00:03:20,821 --> 00:03:21,620
+geschrieben.
+
+43
+00:03:23,354 --> 00:03:26,341
+Zähle die vorgeschriebenen Ausdrucksformen.
+
+44
+00:03:27,163 --> 00:03:30,924
+Das erste eform liefert genau einen Operanden.
+
+45
+00:03:31,755 --> 00:03:34,009
+Dahinter steht eform plus.
+
+46
+00:03:34,826 --> 00:03:39,389
+Dieser zweite Teil liefert mindestens einen
+weiteren Operanden.
+
+47
+00:03:40,220 --> 00:03:44,090
+Eins plus mindestens eins ergibt mindestens
+zwei.
+
+48
+00:03:44,908 --> 00:03:48,723
+Deshalb ist nur eine Zahl nach dem Operator zu
+wenig.
+
+49
+00:03:49,541 --> 00:03:53,017
+Drei oder vier Zahlen sind dagegen möglich.
+
+50
+00:03:54,771 --> 00:03:58,206
+Wir setzen die Additionsregel jetzt konkret um.
+
+51
+00:03:59,042 --> 00:04:02,830
+Die öffnende Klammer und das Plus sind fest
+vorgegeben.
+
+52
+00:04:03,661 --> 00:04:08,129
+Für das erste eform wählen wir die
+Zahlenalternative mit eins.
+
+53
+00:04:08,947 --> 00:04:13,704
+Für die Wiederholung wählen wir genau ein
+weiteres eform, diesmal die Zahl
+
+54
+00:04:13,729 --> 00:04:17,341
+zwei. Danach schließen wir die Klammer.
+
+55
+00:04:18,158 --> 00:04:21,268
+So entsteht Plus, eins, zwei.
+
+56
+00:04:23,021 --> 00:04:26,701
+Bei drei Zahlen ändern wir nicht die ganze
+Grammatik.
+
+57
+00:04:27,536 --> 00:04:30,768
+Wir nutzen nur die vorhandene Wiederholung
+öfter.
+
+58
+00:04:31,599 --> 00:04:34,382
+Das erste eform bleibt die Eins.
+
+59
+00:04:35,199 --> 00:04:40,514
+Eform plus liefert jetzt zwei weitere
+Ausdrucksformen, nämlich zwei
+
+60
+00:04:40,539 --> 00:04:44,463
+und drei. Die Regel erlaubt das bereits.
+
+61
+00:04:45,281 --> 00:04:49,327
+Genau dafür ist die Wiederholung in der
+Beschreibung praktisch.
+
+62
+00:04:51,063 --> 00:04:54,348
+Ein eform muss keine einzelne Zahl werden.
+
+63
+00:04:55,184 --> 00:05:00,671
+Es darf wieder die vollständige Additions- oder
+Subtraktionsregel verwenden.
+
+64
+00:05:01,502 --> 00:05:06,776
+Das nennt man Rekursion: Eine Struktur kann
+kleinere Strukturen derselben
+
+65
+00:05:06,801 --> 00:05:11,730
+Art enthalten. So entsteht ein Ausdruck im
+Ausdruck.
+
+66
+00:05:12,548 --> 00:05:17,577
+Die inneren Klammern markieren, wo diese
+kleinere Einheit anfängt und
+
+67
+00:05:17,602 --> 00:05:18,456
+aufhört.
+
+68
+00:05:20,188 --> 00:05:22,468
+Die Startregel heißt lint.
+
+69
+00:05:23,290 --> 00:05:26,766
+Sie verlangt einen Ausdruck und danach E O F.
+
+70
+00:05:27,597 --> 00:05:30,842
+Diese Abkürzung steht für Ende der Eingabe.
+
+71
+00:05:31,659 --> 00:05:36,159
+Es handelt sich um eine künstliche Markierung,
+die unser Werkzeug
+
+72
+00:05:36,184 --> 00:05:41,671
+bereitstellt. Du tippst die Buchstaben nicht
+selbst ans Programmende.
+
+73
+00:05:42,488 --> 00:05:46,997
+Die Regel verlangt damit: Nach dem Ausdruck
+darf nichts mehr kommen.
+
+74
+00:05:48,771 --> 00:05:53,714
+Betrachte Plus, eins, zwei, und danach noch
+eine Drei.
+
+75
+00:05:54,550 --> 00:05:57,795
+Die erste Klammergruppe ist für sich korrekt.
+
+76
+00:05:58,612 --> 00:06:03,624
+Wenn der Prüfer dort einfach aufhört, übersieht
+er die zusätzliche Zahl.
+
+77
+00:06:04,455 --> 00:06:08,094
+Die Forderung nach dem Eingabeende verhindert
+das.
+
+78
+00:06:08,911 --> 00:06:13,451
+An der Stelle des erwarteten Endes findet er
+die Drei und meldet einen
+
+79
+00:06:13,476 --> 00:06:14,643
+Syntaxfehler.
+
+80
+00:06:16,396 --> 00:06:20,551
+Leerzeichen helfen uns, die Schreibweise zu
+lesen.
+
+81
+00:06:21,387 --> 00:06:24,183
+Kommentare erklären sie für Menschen.
+
+82
+00:06:25,001 --> 00:06:29,840
+In unserer Verarbeitung werden beide vor der
+eigentlichen Grammatikprüfung
+
+83
+00:06:29,865 --> 00:06:35,107
+übersprungen. Die Grammatik arbeitet dann mit
+den wichtigen Token.
+
+84
+00:06:35,925 --> 00:06:39,867
+Deshalb muss nach einem Kommentar nicht
+plötzlich ein zusätzlicher
+
+85
+00:06:39,892 --> 00:06:45,098
+Rechenknoten entstehen. Der Kommentar verändert
+den Recheninhalt
+
+86
+00:06:45,123 --> 00:06:45,651
+nicht.
+
+87
+00:06:47,396 --> 00:06:50,057
+Jetzt prüfst du zwei Eingaben.
+
+88
+00:06:50,892 --> 00:06:55,143
+Die erste enthält eine Subtraktion mit drei
+Zahlen.
+
+89
+00:06:55,960 --> 00:07:00,007
+Die zweite enthält eine Addition mit nur einer
+Zahl.
+
+90
+00:07:00,838 --> 00:07:06,302
+Welche Eingabe passt zur Regel mit einem eform
+und mindestens einem weiteren
+
+91
+00:07:06,327 --> 00:07:09,817
+eform? Denke nur an die Form.
+
+92
+00:07:10,648 --> 00:07:13,403
+Du musst noch keinen Zahlenwert berechnen.
+
+93
+00:07:20,145 --> 00:07:22,384
+Die Eingabe A ist gültig.
+
+94
+00:07:23,207 --> 00:07:27,893
+Ein erster Operand und zwei weitere erfüllen
+die Mindestanzahl.
+
+95
+00:07:28,724 --> 00:07:33,640
+Die Eingabe B ist ungültig, weil der zweite
+Operand fehlt.
+
+96
+00:07:34,471 --> 00:07:38,912
+Du kannst jetzt die Grammatik lesen und
+Entscheidungen begründen.
+
+97
+00:07:39,743 --> 00:07:44,174
+Im nächsten Video halten wir die erkannte
+Struktur als Baum fest und
+
+98
+00:07:44,199 --> 00:07:47,213
+vereinfachen sie für die weitere Verarbeitung.

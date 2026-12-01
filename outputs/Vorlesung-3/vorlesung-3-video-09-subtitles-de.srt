@@ -1,0 +1,472 @@
+1
+00:00:03,354 --> 00:00:08,669
+Manchmal erkennt der Parser eine Eingabe, aber
+unser AST-Builder liefert
+
+2
+00:00:08,694 --> 00:00:14,230
+keinen Baum zurück. Eine häufige Ursache liegt
+im Standardverhalten der
+
+3
+00:00:14,255 --> 00:00:19,837
+Visitor-Basisklasse. Wir klären heute, was
+dieses Verhalten macht,
+
+4
+00:00:19,976 --> 00:00:24,149
+wie wir Startregeln und Klammern richtig
+behandeln und wie die ganze
+
+5
+00:00:24,174 --> 00:00:27,596
+Verarbeitung bis zum berechneten Wert
+zusammenpasst.
+
+6
+00:00:29,354 --> 00:00:33,732
+Wenn wir eine generierte Besuchsmethode nicht
+überschreiben, ruft sie
+
+7
+00:00:33,757 --> 00:00:39,266
+normalerweise visitChildren auf. Diese
+Standardstrategie besucht
+
+8
+00:00:39,291 --> 00:00:42,481
+nacheinander alle Kinder des aktuellen Knotens.
+
+9
+00:00:43,299 --> 00:00:48,546
+In der unveränderten ANTLR-Basisklasse ersetzt
+jedes nächste Kindergebnis das
+
+10
+00:00:48,571 --> 00:00:53,831
+bisherige Ergebnis. Am Ende bleibt daher das
+Ergebnis des
+
+11
+00:00:53,856 --> 00:00:59,062
+letzten Kindes. Das ist keine automatische
+Kombination zu einem
+
+12
+00:00:59,087 --> 00:01:00,036
+Rechenbaum.
+
+13
+00:01:01,813 --> 00:01:07,290
+Ein Terminal ist ein Blatt, das direkt für ein
+Token steht, zum Beispiel eine
+
+14
+00:01:07,315 --> 00:01:10,275
+schließende Klammer oder das Eingabeende.
+
+15
+00:01:11,097 --> 00:01:16,249
+Ein normaler Terminalbesuch liefert im
+unveränderten Visitor standardmäßig
+
+16
+00:01:16,274 --> 00:01:21,778
+null. Gemeint ist hier ein fehlendes Java-
+Objekt, nicht die Zahl
+
+17
+00:01:21,803 --> 00:01:26,874
+null. Wenn dieses Ergebnis zuletzt kommt, kann
+es einen zuvor
+
+18
+00:01:26,899 --> 00:01:29,505
+gebauten AST als Rückgabe verdrängen.
+
+19
+00:01:31,271 --> 00:01:36,078
+Unsere Startregel enthält zuerst eform und
+danach EOF.
+
+20
+00:01:36,900 --> 00:01:41,355
+Angenommen, der Besuch von eform baut korrekt
+einen AST.
+
+21
+00:01:42,186 --> 00:01:46,314
+Die Standardstrategie besucht danach trotzdem
+noch EOF.
+
+22
+00:01:47,131 --> 00:01:49,425
+Dieses Terminal liefert null.
+
+23
+00:01:50,243 --> 00:01:53,134
+Damit wird am Ende null zurückgegeben.
+
+24
+00:01:53,952 --> 00:01:59,004
+Der Fehler liegt dann nicht zwingend in der
+Addition oder Zahl, sondern darin,
+
+25
+00:01:59,169 --> 00:02:03,189
+welches Kindergebnis die Startmethode zuletzt
+zurückgibt.
+
+26
+00:02:04,938 --> 00:02:10,153
+Wir überschreiben deshalb visitLexpr und
+besuchen gezielt das Ausdruckskind.
+
+27
+00:02:10,975 --> 00:02:13,255
+Dessen Ergebnis geben wir zurück.
+
+28
+00:02:14,059 --> 00:02:19,428
+Bei unserem Object-Visitor prüft asExpr
+zusätzlich, ob wirklich ein
+
+29
+00:02:19,453 --> 00:02:24,890
+Ausdrucksknoten entstanden ist. EOF wird
+dadurch nicht aus der
+
+30
+00:02:24,915 --> 00:02:30,483
+Grammatik entfernt. Der Parser prüft weiterhin
+das Eingabeende;
+
+31
+00:02:30,689 --> 00:02:35,266
+nur der AST-Builder nimmt es nicht als Ergebnis
+seiner Übersetzung.
+
+32
+00:02:37,021 --> 00:02:42,118
+Die Klammerregel enthält eine öffnende Klammer,
+einen Ausdruck und eine
+
+33
+00:02:42,143 --> 00:02:47,431
+schließende Klammer. Der Ausdruck kann einen
+gültigen AST liefern.
+
+34
+00:02:48,248 --> 00:02:53,210
+Aber das letzte Kind ist die schließende
+Klammer, deren Standardbesuch wieder
+
+35
+00:02:53,235 --> 00:02:58,721
+null liefert. Wir möchten stattdessen den
+inneren Ausdruck weitergeben,
+
+36
+00:02:58,928 --> 00:03:03,128
+denn die Klammern sollen die Struktur
+beeinflussen, aber keinen eigenen
+
+37
+00:03:03,153 --> 00:03:04,659
+Rechenwert erzeugen.
+
+38
+00:03:06,438 --> 00:03:11,318
+In der passenden Klammermethode besuchen wir
+ausdrücklich ctx Punkt
+
+39
+00:03:11,343 --> 00:03:14,968
+expr und geben genau dieses Ergebnis zurück.
+
+40
+00:03:15,790 --> 00:03:20,013
+Ein zusätzlicher Klammerknoten ist in unserem
+AST nicht nötig.
+
+41
+00:03:20,831 --> 00:03:24,361
+Der innere Baum ist bereits richtig aufgebaut.
+
+42
+00:03:25,178 --> 00:03:30,394
+Wenn er anschließend als Operand einer äußeren
+Multiplikation verwendet wird,
+
+43
+00:03:30,586 --> 00:03:34,836
+bleibt die gewünschte Gruppierung durch diese
+Baumstruktur erhalten.
+
+44
+00:03:36,604 --> 00:03:40,968
+Eine reine Durchreichregel mit genau einem
+Ausdruckskind kann mit dem
+
+45
+00:03:40,993 --> 00:03:45,492
+Standardverhalten auskommen, sofern der Besuch
+dieses Kindes schon den
+
+46
+00:03:45,517 --> 00:03:51,013
+richtigen AST liefert. Dann ist das einzige
+Kindergebnis zugleich
+
+47
+00:03:51,038 --> 00:03:56,393
+das letzte. Eine Operationsregel ist anders:
+Sie muss mehrere
+
+48
+00:03:56,418 --> 00:04:02,005
+Operanden miteinander verbinden. VisitChildren
+baut aus ihnen nicht
+
+49
+00:04:02,030 --> 00:04:06,036
+automatisch einen AddExpr- oder MulExpr-Knoten.
+
+50
+00:04:07,813 --> 00:04:11,126
+Setzen wir nun die gesamte Verarbeitung
+zusammen.
+
+51
+00:04:11,961 --> 00:04:15,614
+Ausgangspunkt ist unser Programm als
+Zeichenkette.
+
+52
+00:04:16,445 --> 00:04:20,328
+CharStreams macht daraus eine Zeichenquelle für
+ANTLR.
+
+53
+00:04:21,159 --> 00:04:23,263
+Der Lexer erkennt Tokens.
+
+54
+00:04:24,081 --> 00:04:27,747
+CommonTokenStream stellt diese Tokens dem
+Parser bereit.
+
+55
+00:04:28,564 --> 00:04:32,846
+Der Parser verarbeitet dann die gewählte
+Startregel, die bei einem
+
+56
+00:04:32,871 --> 00:04:36,320
+vollständigen Programm auch EOF enthalten soll.
+
+57
+00:04:38,063 --> 00:04:42,001
+Auf dem Parse-Tree rufen wir unseren AST-
+Builder auf.
+
+58
+00:04:42,822 --> 00:04:47,689
+Seine Besuchsmethoden erzeugen Zahlenknoten und
+verbinden die passenden
+
+59
+00:04:47,714 --> 00:04:53,164
+Operationen. Das Ergebnis ist ein Expr, unser
+eigener
+
+60
+00:04:53,189 --> 00:04:58,241
+Ausdrucksbaum. Erst danach bekommt der
+Interpreter diesen AST.
+
+61
+00:04:59,072 --> 00:05:03,730
+Er wertet die Kinder und Operationen aus und
+liefert einen Value,
+
+62
+00:05:03,937 --> 00:05:06,597
+beispielsweise einen IntVal mit sieben.
+
+63
+00:05:08,354 --> 00:05:13,357
+ANTLR kann bei Syntaxfehlern versuchen,
+weiterzuarbeiten und trotzdem einen
+
+64
+00:05:13,382 --> 00:05:18,701
+Parse-Tree zurückgeben. Ein vorhandener Baum
+ist deshalb noch kein
+
+65
+00:05:18,726 --> 00:05:21,033
+Beweis für eine gültige Eingabe.
+
+66
+00:05:21,851 --> 00:05:26,495
+Wir müssen die Fehlermeldungen von Lexer und
+Parser berücksichtigen.
+
+67
+00:05:27,313 --> 00:05:32,029
+Erst wenn die Eingabe als gültig geprüft ist,
+behandeln wir den daraus
+
+68
+00:05:32,054 --> 00:05:35,653
+gebauten AST als reguläres ausführbares
+Programm.
+
+69
+00:05:37,438 --> 00:05:42,802
+Im Übungsblatt übertragen wir die Ideen auf C
+Expr mit Infix-Schreibweise.
+
+70
+00:05:43,624 --> 00:05:48,776
+Dafür betrachten wir drei Wege: einen
+handgeschriebenen rekursiv absteigenden
+
+71
+00:05:48,801 --> 00:05:53,789
+Parser, eine gestufte ANTLR-Grammatik und eine
+direkt linksrekursive
+
+72
+00:05:53,814 --> 00:05:58,803
+ANTLR-Grammatik. Die beiden ANTLR-Varianten
+brauchen zu ihren
+
+73
+00:05:58,828 --> 00:06:01,923
+unterschiedlichen Parse-Trees passende Builder.
+
+74
+00:06:02,741 --> 00:06:07,784
+Am Ende dürfen alle denselben AST und damit
+denselben Interpreter
+
+75
+00:06:07,809 --> 00:06:08,703
+verwenden.
+
+76
+00:06:10,479 --> 00:06:15,006
+C Expr verwendet die vertraute Schreibweise und
+unterstützt auch
+
+77
+00:06:15,031 --> 00:06:17,732
+Zeilenkommentare mit zwei Schrägstrichen.
+
+78
+00:06:18,568 --> 00:06:24,096
+Beim Parser darf man die frühere
+Implementierung kopieren und passend umbauen,
+
+79
+00:06:24,274 --> 00:06:27,030
+statt alles durch Vererbung zu erzwingen.
+
+80
+00:06:27,861 --> 00:06:32,927
+Der Interpreter erweitert dagegen den C-Int-
+Interpreter um die neuen Fälle.
+
+81
+00:06:33,745 --> 00:06:38,529
+Wichtig bleibt, dass die vereinbarten AST-
+Knoten und ihre Bedeutung
+
+82
+00:06:38,554 --> 00:06:39,680
+zusammenpassen.
+
+83
+00:06:41,438 --> 00:06:45,498
+Eine Startregel lautet expr gefolgt von EOF.
+
+84
+00:06:46,320 --> 00:06:51,100
+Der Besuch von expr liefert bereits einen
+korrekten AddExpr.
+
+85
+00:06:51,918 --> 00:06:56,548
+Trotzdem erhalten wir nach einem Standardbesuch
+der ganzen Startregel null.
+
+86
+00:06:57,366 --> 00:07:00,448
+Welches Kind verursacht die letzte Rückgabe?
+
+87
+00:07:01,265 --> 00:07:06,548
+Und welche konkrete Änderung in der
+Startmethode bewahrt den richtigen AST?
+
+88
+00:07:07,366 --> 00:07:10,285
+Du kennst beide Teile der Lösung bereits.
+
+89
+00:07:17,063 --> 00:07:19,479
+Das letzte Kind ist EOF.
+
+90
+00:07:20,301 --> 00:07:25,720
+Sein Standardbesuch liefert null und ersetzt
+damit das bisherige Ergebnis.
+
+91
+00:07:26,551 --> 00:07:30,969
+Die Startmethode soll deshalb gezielt den
+Ausdruck besuchen und dessen
+
+92
+00:07:30,994 --> 00:07:36,548
+Ergebnis zurückgeben. Wir lassen EOF in der
+Grammatik stehen.
+
+93
+00:07:37,380 --> 00:07:42,585
+So prüft der Parser weiterhin die vollständige
+Eingabe, während der Builder
+
+94
+00:07:42,610 --> 00:07:45,638
+genau den benötigten Ausdrucksbaum liefert.
+
+95
+00:07:47,396 --> 00:07:50,424
+Wir prüfen Tokens, AST und Werte.
+
+96
+00:07:51,259 --> 00:07:56,614
+Eins plus zwei mal drei ergibt sieben; mit
+Klammern um eins plus zwei
+
+97
+00:07:56,639 --> 00:08:01,818
+wird es neun. Acht durch vier durch zwei ergibt
+eins, rechts
+
+98
+00:08:01,843 --> 00:08:07,036
+geklammert vier. Negieren wir die Summe aus
+eins und zwei und
+
+99
+00:08:07,061 --> 00:08:10,971
+multiplizieren dann mit drei, erhalten wir
+minus neun.
+
+100
+00:08:11,803 --> 00:08:13,811
+So verbinden wir alle Schritte.

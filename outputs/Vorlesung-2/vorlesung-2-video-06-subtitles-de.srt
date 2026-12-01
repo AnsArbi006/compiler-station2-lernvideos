@@ -1,0 +1,428 @@
+1
+00:00:03,354 --> 00:00:07,501
+Jetzt betrachten wir einen typischen
+Stolperstein beim handgeschriebenen
+
+2
+00:00:07,526 --> 00:00:12,980
+Parser. Eine Regel für einen Ausdruck könnte
+sagen: Ein Ausdruck
+
+3
+00:00:13,005 --> 00:00:16,699
+ist ein Ausdruck plus eine Zahl oder einfach
+eine Zahl.
+
+4
+00:00:17,530 --> 00:00:19,851
+Das klingt zunächst vernünftig.
+
+5
+00:00:20,668 --> 00:00:25,630
+Beim direkten Übersetzen in Methoden entsteht
+aber ein Problem, wenn der erste
+
+6
+00:00:25,655 --> 00:00:29,430
+Methodenaufruf sofort wieder dieselbe Regel
+startet.
+
+7
+00:00:31,188 --> 00:00:36,394
+Linksrekursion heißt: Eine Regel kann am linken
+Anfang ihrer Ableitung
+
+8
+00:00:36,419 --> 00:00:38,319
+wieder bei sich selbst landen.
+
+9
+00:00:39,154 --> 00:00:42,725
+Links meint hier den Anfang der rechten
+Regelseite.
+
+10
+00:00:43,543 --> 00:00:47,956
+In unserem Beispiel steht expr dort gleich als
+Erstes.
+
+11
+00:00:48,774 --> 00:00:54,292
+Es geht nicht darum, ob die spätere
+Rechenoperation links oder rechts im Bild
+
+12
+00:00:54,317 --> 00:00:54,899
+steht.
+
+13
+00:00:56,646 --> 00:01:00,217
+Stell dir die Eingabe eins plus zwei vor.
+
+14
+00:01:01,039 --> 00:01:06,557
+ParseExpr möchte zunächst das erste expr der
+Regel lesen und ruft deshalb
+
+15
+00:01:06,582 --> 00:01:11,702
+parseExpr auf. Dieser neue Aufruf tut dasselbe.
+
+16
+00:01:12,520 --> 00:01:16,050
+Der Cursor steht währenddessen immer noch vor
+der eins.
+
+17
+00:01:16,868 --> 00:01:19,121
+Es wurde kein Token verbraucht.
+
+18
+00:01:19,952 --> 00:01:24,868
+Die Liste wartender Aufrufe wächst, ohne dass
+wir der Lösung näherkommen.
+
+19
+00:01:26,646 --> 00:01:31,200
+Für jeden noch nicht beendeten Methodenaufruf
+muss Java Informationen
+
+20
+00:01:31,225 --> 00:01:36,435
+aufbewahren. Diesen Bereich nennen wir
+Aufrufstapel oder Call
+
+21
+00:01:36,460 --> 00:01:41,163
+Stack. Wenn sich die Aufrufe endlos stapeln,
+ist der
+
+22
+00:01:41,188 --> 00:01:45,674
+verfügbare Platz irgendwann verbraucht. Dann
+kann ein
+
+23
+00:01:45,699 --> 00:01:50,620
+StackOverflowError auftreten. Die Ursache liegt
+hier im
+
+24
+00:01:50,645 --> 00:01:55,982
+Regelaufbau, nicht darin, dass die Eingabe zu
+viele Zahlen enthält.
+
+25
+00:01:57,771 --> 00:02:01,070
+Nicht jede rekursive Regel ist problematisch.
+
+26
+00:02:01,892 --> 00:02:06,460
+Bei einer geklammerten Rechnung liest der
+Parser erst die öffnende Klammer und
+
+27
+00:02:06,485 --> 00:02:09,376
+ruft dann die Ausdrucksmethode erneut auf.
+
+28
+00:02:10,207 --> 00:02:13,670
+Der Cursor ist vorher also weitergewandert.
+
+29
+00:02:14,487 --> 00:02:17,433
+Später gibt es eine passende Schlussklammer.
+
+30
+00:02:18,264 --> 00:02:23,049
+Diese Art von Rekursion brauchen wir gerade, um
+geschachtelte Ausdrücke
+
+31
+00:02:23,074 --> 00:02:24,702
+natürlich abzubilden.
+
+32
+00:02:26,438 --> 00:02:31,721
+Für unsere einfache Additionsregel können wir
+die Linksrekursion entfernen.
+
+33
+00:02:32,556 --> 00:02:35,000
+Wir verlangen zuerst eine Zahl.
+
+34
+00:02:35,831 --> 00:02:40,312
+Danach darf beliebig oft ein Plus mit einer
+weiteren Zahl folgen.
+
+35
+00:02:41,143 --> 00:02:46,580
+Auf dem Bildschirm kennzeichnet der Stern diese
+Wiederholung: nullmal, einmal
+
+36
+00:02:46,605 --> 00:02:52,124
+oder mehrfach. So lesen wir immer erst ein
+echtes Token, bevor wir
+
+37
+00:02:52,149 --> 00:02:53,885
+die nächste Runde beginnen.
+
+38
+00:02:55,646 --> 00:03:01,051
+Unsere Hilfsmethode parseInt baut aus einem
+Zahlentoken einen Zahlenknoten.
+
+39
+00:03:01,873 --> 00:03:05,512
+Danach schaut eine Schleife, ob ein Plus folgt.
+
+40
+00:03:06,330 --> 00:03:10,376
+Wenn ja, verbraucht sie das Plus und liest die
+nächste Zahl.
+
+41
+00:03:11,194 --> 00:03:13,773
+Wenn kein Plus folgt, endet sie.
+
+42
+00:03:14,591 --> 00:03:18,202
+Jede erfolgreiche Runde verbraucht neue Token.
+
+43
+00:03:19,033 --> 00:03:22,808
+Deshalb bleibt der Cursor nicht an der gleichen
+Stelle hängen.
+
+44
+00:03:24,563 --> 00:03:29,823
+Die Variable result enthält nicht bloß eine
+Zahl, sondern den bisher gebauten
+
+45
+00:03:29,848 --> 00:03:34,691
+Ausdrucksbaum. Nach dem ersten Zahlentoken ist
+das nur ein
+
+46
+00:03:34,716 --> 00:03:39,936
+Zahlenblatt. Bei jedem Plus setzen wir den
+bisherigen Baum als
+
+47
+00:03:39,961 --> 00:03:44,270
+linkes Kind und die neue Zahl als rechtes Kind
+unter einen frischen
+
+48
+00:03:44,295 --> 00:03:49,144
+Add-Knoten. So wächst der Baum nach links
+verschachtelt.
+
+49
+00:03:50,896 --> 00:03:56,328
+Die neue Grammatik beschreibt zunächst eine
+Folge von Zahlen und Operatoren.
+
+50
+00:03:57,164 --> 00:04:01,922
+Dass daraus ein links verschachtelter binärer
+Baum entsteht, legen wir durch
+
+51
+00:04:01,947 --> 00:04:06,582
+unsere Konstruktion fest. Binär bedeutet: Ein
+
+52
+00:04:06,607 --> 00:04:09,227
+Operationsknoten hat zwei Kinder.
+
+53
+00:04:10,044 --> 00:04:14,856
+Bei Minus ist diese Entscheidung besonders
+wichtig, weil links und rechts
+
+54
+00:04:14,881 --> 00:04:18,819
+geschachtelte Rechnungen verschiedene
+Ergebnisse haben können.
+
+55
+00:04:20,563 --> 00:04:23,074
+Es gibt auch ein allgemeines Muster.
+
+56
+00:04:23,896 --> 00:04:25,565
+Nennen wir die Regel A.
+
+57
+00:04:26,382 --> 00:04:31,081
+Eine Alternative beginnt mit A und hängt danach
+einen Rest alpha an.
+
+58
+00:04:31,911 --> 00:04:34,151
+Die andere beginnt mit beta.
+
+59
+00:04:34,969 --> 00:04:40,325
+Wenn beta nicht selbst linksrekursiv beginnt,
+können wir zuerst beta lesen und
+
+60
+00:04:40,350 --> 00:04:42,657
+danach einen Hilfsrest wiederholen.
+
+61
+00:04:43,488 --> 00:04:48,776
+Alpha und beta stehen hier für Regelstücke,
+nicht für bestimmte Buchstaben der
+
+62
+00:04:48,801 --> 00:04:52,671
+Eingabe. Dabei darf alpha nicht leer sein.
+
+63
+00:04:54,396 --> 00:04:59,652
+Das kleine griechische Epsilon am Ende
+bedeutet: Hier kommt nichts mehr.
+
+64
+00:05:00,487 --> 00:05:04,303
+Es ist kein Zeichen, das der Benutzer eintippen
+muss.
+
+65
+00:05:05,120 --> 00:05:10,136
+Die Rest-Regel kann also noch einmal alpha
+lesen und weitermachen oder leer
+
+66
+00:05:10,161 --> 00:05:15,571
+enden. Bei unserer Addition ist beta eine Zahl,
+und alpha
+
+67
+00:05:15,596 --> 00:05:18,882
+besteht aus Plus gefolgt von einer weiteren
+Zahl.
+
+68
+00:05:20,646 --> 00:05:24,136
+Wir haben nun zwei unterschiedliche Umbauten
+gesehen.
+
+69
+00:05:24,957 --> 00:05:30,435
+Linksfaktorisierung zieht einen gemeinsamen
+Anfang vor eine Entscheidung, etwa
+
+70
+00:05:30,460 --> 00:05:32,645
+die gemeinsame öffnende Klammer.
+
+71
+00:05:33,476 --> 00:05:38,125
+Das Beseitigen von Linksrekursion verhindert
+dagegen den unmittelbaren
+
+72
+00:05:38,150 --> 00:05:43,669
+Selbstaufruf ohne Fortschritt. Die Namen
+klingen ähnlich, lösen
+
+73
+00:05:43,694 --> 00:05:49,117
+aber verschiedene Probleme. Eine Grammatik kann
+sogar beide Umbauten
+
+74
+00:05:49,142 --> 00:05:50,064
+benötigen.
+
+75
+00:05:51,813 --> 00:05:54,867
+Unsere Schleife merkt sich zuerst die sieben.
+
+76
+00:05:55,703 --> 00:06:00,596
+Dann baut sie einen Sub-Knoten mit dem
+bisherigen Baum links und der zwei
+
+77
+00:06:00,621 --> 00:06:04,695
+rechts. Anschließend folgt noch minus eins.
+
+78
+00:06:05,513 --> 00:06:08,730
+Welches Ergebnis beschreibt der fertige Baum?
+
+79
+00:06:09,548 --> 00:06:13,921
+Denk zuerst an die Konstruktion und rechne dann
+Schritt für Schritt.
+
+80
+00:06:14,738 --> 00:06:17,942
+Die Auflösung folgt direkt nach der Pause.
+
+81
+00:06:24,688 --> 00:06:29,305
+Nach dem ersten Minus beschreibt result die
+Rechnung sieben minus zwei.
+
+82
+00:06:30,127 --> 00:06:35,075
+Der neue Knoten nimmt genau diesen Baum als
+linkes Kind und die eins als
+
+83
+00:06:35,100 --> 00:06:40,804
+rechtes Kind. Damit rechnen wir fünf minus eins
+und erhalten vier.
+
+84
+00:06:41,621 --> 00:06:45,659
+Für sechs müsste die eins stattdessen innerhalb
+der rechten Teilrechnung
+
+85
+00:06:45,684 --> 00:06:50,138
+stehen. Das baut unsere Schleife ausdrücklich
+nicht.
+
+86
+00:06:51,896 --> 00:06:56,885
+Eine Grammatik ist mehrdeutig, wenn dieselbe
+Eingabe mehrere mögliche
+
+87
+00:06:56,910 --> 00:07:02,201
+Ableitungsbäume besitzt. Linksrekursion ist
+dagegen die gerade
+
+88
+00:07:02,226 --> 00:07:04,969
+untersuchte Form eines Regelanfangs.
+
+89
+00:07:05,786 --> 00:07:08,216
+Diese Eigenschaften sind verschieden.
+
+90
+00:07:09,047 --> 00:07:13,682
+Zum Beispiel kann eine Regel mit Ausdruck plus
+Ausdruck zusätzlich eine
+
+91
+00:07:13,707 --> 00:07:18,805
+unklare Klammerung erlauben. Unser heutiges
+Werkzeug entfernt
+
+92
+00:07:18,830 --> 00:07:24,086
+Linksrekursion; weitere Entscheidungen können
+trotzdem notwendig bleiben.

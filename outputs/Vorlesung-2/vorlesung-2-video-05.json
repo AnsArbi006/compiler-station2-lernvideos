@@ -1,0 +1,320 @@
+{
+  "lecture": 2,
+  "date": "16.11.2026",
+  "video": 5,
+  "count": 8,
+  "title": "Geschachtelte Ausdrücke parsen",
+  "duration": 428.5833333333333,
+  "scenes": [
+    {
+      "heading": "Eine Rechnung steckt in einer Rechnung",
+      "narration": "Unser Beispiel lautet: acht minus die Summe aus zwei und eins, danach noch minus eins. In L-Int steht der Operator jeweils vorn. Wir zeichnen jetzt langsam nach, wie der Parser daraus einen Baum baut. Die eigentliche Rechnung kommt erst danach. Zuerst müssen wir verstehen, was zusammengehört.",
+      "kind": "expression",
+      "items": [
+        "(- 8 (+ 2 1) 1)",
+        "gemeint: (8 - (2 + 1)) - 1"
+      ],
+      "caption": "Klammern bestimmen, welche Teile zusammengehören.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 26.708333333333332,
+      "speech_end": 29.146
+    },
+    {
+      "heading": "Die äußere Subtraktion beginnt",
+      "narration": "Der Parser sieht die öffnende Klammer und direkt danach Minus. Er wählt deshalb die Methode für eine Subtraktion. Diese Methode verbraucht zuerst die Klammer und dann das Minus-Token. Danach steht der Cursor auf der acht. Der Operator ist erkannt, seine beteiligten Ausdrücke fehlen aber noch.",
+      "kind": "flow",
+      "items": [
+        "match(LPAREN) → match(MINUS)",
+        "nächster Ausdruck beginnt bei 8"
+      ],
+      "caption": "Jede Methode verbraucht ihren eigenen Anfang.",
+      "tokens": [
+        "(",
+        "-",
+        "8",
+        "(",
+        "+",
+        "2",
+        "1",
+        ")",
+        "1",
+        ")",
+        "EOF"
+      ],
+      "active": 2,
+      "index": 1,
+      "start": 29.708333333333332,
+      "duration": 24.833333333333332,
+      "speech_end": 53.98233333333333
+    },
+    {
+      "heading": "Zwei Operanden sind Pflicht",
+      "narration": "Ein Operand ist ein Ausdruck, auf den ein Operator angewendet wird. Für unsere Addition und Subtraktion verlangt die Grammatik mindestens zwei Operanden. Deshalb rufen wir parseEform zweimal verpflichtend auf. Eine Schleife nur für beliebig viele zusätzliche Operanden reicht dafür nicht. Sonst könnte versehentlich auch eine Operation mit nur einem Ausdruck durchrutschen.",
+      "kind": "code",
+      "items": [
+        "Operand = beteiligter Ausdruck",
+        "zwei Pflichtaufrufe, danach optionale weitere"
+      ],
+      "caption": "Mindestens zwei Operanden müssen wirklich gelesen werden.",
+      "code": [
+        "Expr first = parseEform();",
+        "Expr second = parseEform();",
+        "Expr result = new SubExpr(first, second);"
+      ],
+      "index": 2,
+      "start": 54.541666666666664,
+      "duration": 30.416666666666668,
+      "speech_end": 84.38366666666667
+    },
+    {
+      "heading": "Der erste Operand ist einfach",
+      "narration": "Der erste Aufruf von parseEform steht auf der acht. Er erkennt das Zahlentoken und baut einen IntLiteral-Knoten mit dem Wert acht. Dieser Aufruf ist damit fertig. Er gibt den Knoten zurück und hinterlässt den gemeinsamen Token-Cursor direkt vor der nächsten öffnenden Klammer. Die äußere Subtraktionsmethode arbeitet nun weiter.",
+      "kind": "tree",
+      "items": [
+        "erster Operand: IntLiteral(8)",
+        "Cursor danach: vor „(+ 2 1)“"
+      ],
+      "caption": "Ein fertiger Unteraufruf liefert einen Baum zurück.",
+      "tree": {
+        "label": "Int 8"
+      },
+      "index": 3,
+      "start": 84.95833333333333,
+      "duration": 27.625,
+      "speech_end": 111.99233333333333
+    },
+    {
+      "heading": "Der zweite Operand ist selbst eine Rechnung",
+      "narration": "Beim zweiten Pflichtaufruf sieht parseEform eine öffnende Klammer und Plus. Deshalb startet eine innere Additionsmethode. Die äußere Subtraktion wartet jetzt auf deren Ergebnis. Warten heißt hier nur: Der Methodenaufruf ist noch nicht fertig. Wir rechnen nichts parallel, sondern bearbeiten erst den inneren Ausdruck vollständig.",
+      "kind": "flow",
+      "items": [
+        "äußere Subtraktion wartet",
+        "innerer Aufruf: parseAddExpr()",
+        "innerer Text: (+ 2 1)"
+      ],
+      "caption": "Ein Unterausdruck wird vollständig als eigener Auftrag gelesen.",
+      "tokens": [
+        "(",
+        "-",
+        "8",
+        "(",
+        "+",
+        "2",
+        "1",
+        ")",
+        "1",
+        ")",
+        "EOF"
+      ],
+      "active": 3,
+      "index": 4,
+      "start": 112.58333333333333,
+      "duration": 28.583333333333332,
+      "speech_end": 140.57733333333334
+    },
+    {
+      "heading": "Die innere Addition baut ihren Baum",
+      "narration": "Die innere Methode verbraucht ihre öffnende Klammer und Plus. Danach liest sie die zwei und die eins als ihre beiden Pflichtoperanden. Sie baut einen Add-Knoten mit diesen zwei Zahlenkindern. Vor der nächsten schließenden Klammer sind keine weiteren Operanden übrig. Diese Klammer gehört genau zu dieser inneren Addition.",
+      "kind": "tree",
+      "items": [
+        "innere Rechnung: (+ 2 1)",
+        "Add bekommt links 2 und rechts 1"
+      ],
+      "caption": "Die innere Addition liefert einen eigenen Teilbaum.",
+      "tree": {
+        "label": "Add",
+        "children": [
+          {
+            "label": "Int 2"
+          },
+          {
+            "label": "Int 1"
+          }
+        ]
+      },
+      "index": 5,
+      "start": 141.16666666666666,
+      "duration": 26.416666666666668,
+      "speech_end": 167.00066666666666
+    },
+    {
+      "heading": "Die innere Klammer wird geschlossen",
+      "narration": "Die Additionsmethode verlangt und verbraucht jetzt ihre schließende Klammer. Dann gibt sie den fertigen Add-Baum zurück. Der gemeinsame Token-Cursor steht danach auf der letzten eins. Die äußere Subtraktion erhält diesen Baum als zweiten Operanden. Sie muss die inneren Token nicht noch einmal lesen und auch nicht selbst die innere Klammer schließen.",
+      "kind": "flow",
+      "items": [
+        "inneres „)“ verbrauchen",
+        "Add-Baum zurückgeben",
+        "äußerer Aufruf setzt bei der letzten 1 fort"
+      ],
+      "caption": "Jeder Aufruf schließt nur seine eigenen Klammern.",
+      "tokens": [
+        "(",
+        "-",
+        "8",
+        "(",
+        "+",
+        "2",
+        "1",
+        ")",
+        "1",
+        ")",
+        "EOF"
+      ],
+      "active": 8,
+      "index": 6,
+      "start": 167.58333333333331,
+      "duration": 27.541666666666668,
+      "speech_end": 194.5693333333333
+    },
+    {
+      "heading": "Der erste Subtraktionsbaum steht",
+      "narration": "Jetzt kennt die äußere Methode ihre ersten beiden Operanden: links die acht, rechts den ganzen Add-Baum. Daraus entsteht ein Sub-Knoten. Seine rechte Seite ist also keine einzelne Zahl im Quelltext, sondern eine vollständige Rechnung. Der Parser speichert diese Struktur. Erst der Interpreter wird aus der Addition später den Wert drei machen.",
+      "kind": "tree",
+      "items": [
+        "bisher: 8 - (2 + 1)",
+        "der Add-Baum bleibt als rechtes Kind erhalten"
+      ],
+      "caption": "Ein Operand kann ein ganzer Teilbaum sein.",
+      "tree": {
+        "label": "Sub",
+        "children": [
+          {
+            "label": "Int 8"
+          },
+          {
+            "label": "Add",
+            "children": [
+              {
+                "label": "Int 2"
+              },
+              {
+                "label": "Int 1"
+              }
+            ]
+          }
+        ]
+      },
+      "index": 7,
+      "start": 195.12499999999997,
+      "duration": 29.291666666666668,
+      "speech_end": 223.83899999999997
+    },
+    {
+      "heading": "Ein weiterer Operand kommt hinzu",
+      "narration": "Vor der äußeren Schlussklammer steht noch eine eins. Wir lesen sie als weiteren Operanden. Jetzt bauen wir einen neuen Sub-Knoten: Links liegt der gesamte bisherige Subtraktionsbaum, rechts die neue eins. Den bisherigen Baum zeichnen wir hier kurz als acht minus Summe. Diese Zusammenfassung steht für den gerade ausführlich gebauten Teilbaum.",
+      "kind": "tree",
+      "items": [
+        "neuer Baum: bisheriger Baum minus 1",
+        "linker Teilbaum = 8 - (2 + 1)"
+      ],
+      "caption": "Jeder Zusatzoperand hängt rechts an einem neuen Knoten.",
+      "tree": {
+        "label": "Sub",
+        "children": [
+          {
+            "label": "8 - Summe"
+          },
+          {
+            "label": "Int 1"
+          }
+        ]
+      },
+      "index": 8,
+      "start": 224.41666666666663,
+      "duration": 28.791666666666668,
+      "speech_end": 252.62666666666664
+    },
+    {
+      "heading": "Das ist eine Linksfaltung",
+      "narration": "Dieses schrittweise Zusammenbauen heißt Linksfaltung. Wir starten mit den ersten beiden Operanden. Danach wird das bisherige Ergebnis zum linken Kind einer neuen Operation. So entsteht bei zwanzig, fünf, drei, zwei und fünf die Rechnung zwanzig minus fünf, dann minus drei, dann minus zwei, dann minus fünf. Wir bilden keine unabhängigen Zweierpaare.",
+      "kind": "expression",
+      "items": [
+        "(- 20 5 3 2 5)",
+        "20 - 5 = 15 → 12 → 10 → 5",
+        "Baumstruktur: ((((20 - 5) - 3) - 2) - 5)"
+      ],
+      "caption": "Immer den bisherigen Stand mit dem nächsten Operand verbinden.",
+      "index": 9,
+      "start": 253.2083333333333,
+      "duration": 31.833333333333332,
+      "speech_end": 284.4903333333333
+    },
+    {
+      "heading": "Die äußere Klammer und das Ende",
+      "narration": "Wenn der Cursor die äußere schließende Klammer erreicht, ist die Wiederholung zusätzlicher Operanden fertig. Die Subtraktionsmethode verbraucht diese Klammer und gibt den ganzen Baum zurück. Erst die übergeordnete Parse-Methode verlangt danach E O F. Damit wissen wir: Der Ausdruck ist abgeschlossen und hinter ihm liegt kein unerlaubter Rest.",
+      "kind": "flow",
+      "items": [
+        "äußeres RPAREN verbrauchen",
+        "fertigen Baum zurückgeben",
+        "ganz außen: EOF verlangen"
+      ],
+      "caption": "Klammerprüfung und Endprüfung ergänzen sich.",
+      "index": 10,
+      "start": 285.04166666666663,
+      "duration": 27.625,
+      "speech_end": 312.0996666666666
+    },
+    {
+      "heading": "Fehlende Teile sichtbar machen",
+      "narration": "Fehlt eine Schlussklammer, kann unser Parser stattdessen auf E O F stoßen. Dann muss er einen Syntaxfehler melden, also einen Fehler im Aufbau. Er darf dort nicht endlos nach weiteren Operanden suchen. Bei Plus mit nur einer eins scheitert bereits der zweite Pflichtaufruf, weil an dieser Stelle kein zweiter Ausdruck beginnt.",
+      "kind": "compare",
+      "items": [
+        "(+ 1 2 → Schlussklammer fehlt",
+        "(+ 1) → zweiter Operand fehlt"
+      ],
+      "caption": "Fehlermeldungen brauchen klare erwartete Grenzen.",
+      "index": 11,
+      "start": 312.66666666666663,
+      "duration": 26.583333333333332,
+      "speech_end": 338.66866666666664
+    },
+    {
+      "heading": "Jetzt wird der Baum ausgewertet",
+      "narration": "Unser fertiger Baum beschreibt acht minus die Summe aus zwei und eins, danach minus eins. Der Interpreter wertet zuerst den benötigten inneren Add-Baum aus: zwei plus eins ergibt drei. Dann ergibt acht minus drei den Wert fünf. Schließlich wird von dieser fünf noch eins abgezogen. Das Gesamtergebnis ist vier.",
+      "kind": "flow",
+      "items": [
+        "2 + 1 = 3",
+        "8 - 3 = 5",
+        "5 - 1 = 4"
+      ],
+      "caption": "Der Parser baut; der Interpreter berechnet.",
+      "index": 12,
+      "start": 339.24999999999994,
+      "duration": 27.916666666666668,
+      "speech_end": 366.59599999999995
+    },
+    {
+      "heading": "Eine Pause zur Reihenfolge",
+      "narration": "Nimm als kleinere Probe die Subtraktion mit acht, drei und eins. Welcher Baum ist nach unserer Regel gemeint: erst acht minus drei und davon eins abziehen, oder zuerst drei minus eins und diese Zahl von acht abziehen? Beide wären rechenbar, aber nur einer folgt unserer ausdrücklich gewählten Linksfaltung.",
+      "kind": "quiz",
+      "items": [
+        "(- 8 3 1)",
+        "A: (8 - 3) - 1",
+        "B: 8 - (3 - 1)"
+      ],
+      "caption": "Welche Klammerung erzeugt die Linksfaltung?",
+      "pause_seconds": 5,
+      "index": 13,
+      "start": 367.16666666666663,
+      "duration": 31.375,
+      "speech_end": 392.97666666666663
+    },
+    {
+      "heading": "Die Antwort ist links aufgebaut",
+      "narration": "Richtig ist die erste Variante. Acht minus drei ergibt fünf. Von der fünf ziehen wir eins ab und erhalten vier. Die andere Klammerung ergäbe sechs und wäre hier falsch. Genau deshalb prüfen wir Subtraktion besonders sorgfältig: Eine andere Baumstruktur kann die Bedeutung und damit das Ergebnis verändern.",
+      "kind": "compare",
+      "items": [
+        "richtig: (8 - 3) - 1 = 4",
+        "andere Struktur: 8 - (3 - 1) = 6"
+      ],
+      "caption": "Bei Minus ist die Baumrichtung am Ergebnis sichtbar.",
+      "index": 14,
+      "start": 398.54166666666663,
+      "duration": 27.041666666666668,
+      "speech_end": 424.9996666666666
+    }
+  ],
+  "slug": "vorlesung-2-video-05",
+  "build_signature": "4a1c5c62dd555b75d51224d725be89d58be599195b015bebaf53dfa8e48aa0da"
+}

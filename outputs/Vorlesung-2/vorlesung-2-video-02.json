@@ -1,0 +1,283 @@
+{
+  "lecture": 2,
+  "date": "16.11.2026",
+  "video": 2,
+  "count": 8,
+  "title": "Lexer mit Cursor und Lookahead",
+  "duration": 426.25,
+  "scenes": [
+    {
+      "heading": "Ein Finger unter dem Text",
+      "narration": "Stell dir einen Finger vor, der unter dem nächsten ungelesenen Zeichen steht. So arbeitet unser Lexer. Der Text selbst bleibt unverändert. Nur die Position unseres Fingers wandert weiter. Diese Position nennen wir Cursor. Im Java-Code speichert die Variable current den Index dieses nächsten Zeichens.",
+      "kind": "cards",
+      "items": [
+        "Text bleibt: 12+3",
+        "Cursor zeigt auf das nächste ungelesene Zeichen"
+      ],
+      "caption": "Der Cursor bewegt sich, der Quelltext bleibt gleich.",
+      "tokens": [
+        "1",
+        "2",
+        "+",
+        "3"
+      ],
+      "active": 0,
+      "index": 0,
+      "start": 3.0,
+      "duration": 27.583333333333332,
+      "speech_end": 30.01
+    },
+    {
+      "heading": "Positionen beginnen bei null",
+      "narration": "Java zählt die Stellen eines Texts ab null. In unserem Text eins, zwei, Plus, drei steht die eins deshalb an Position null, die zwei an Position eins, das Plus an Position zwei und die drei an Position drei. Das Beispiel dient nur zum Lexer-Lernen; als vollständiges L-Int-Programm ist diese Schreibweise nicht erlaubt.",
+      "kind": "table",
+      "items": [
+        "Index:  0 | 1 | 2 | 3",
+        "Zeichen: 1 | 2 | + | 3",
+        "12+3: hier nur ein Lexer-Beispiel"
+      ],
+      "caption": "Ein Zeichenindex ist eine Position, keine Zahl im Programm.",
+      "index": 1,
+      "start": 30.583333333333332,
+      "duration": 26.5,
+      "speech_end": 56.513333333333335
+    },
+    {
+      "heading": "peek schaut nur nach",
+      "narration": "Die Hilfsmethode peek bedeutet ungefähr: kurz nachschauen. Sie liest, welches Zeichen gerade unter dem Cursor liegt. Sie verschiebt den Cursor nicht. Wenn wir peek dreimal nacheinander aufrufen, sehen wir immer noch dieselbe eins. Das ist praktisch, wenn wir erst entscheiden wollen, welche Art von Token beginnt.",
+      "kind": "compare",
+      "items": [
+        "vorher: current = 0",
+        "peek() liefert „1“",
+        "nachher: current = 0"
+      ],
+      "caption": "Nachschauen verbraucht kein Zeichen.",
+      "tokens": [
+        "1",
+        "2",
+        "+",
+        "3"
+      ],
+      "active": 0,
+      "index": 2,
+      "start": 57.08333333333333,
+      "duration": 28.166666666666668,
+      "speech_end": 84.69333333333333
+    },
+    {
+      "heading": "advance geht einen Schritt weiter",
+      "narration": "Advance bedeutet weitergehen. Diese Methode liefert das aktuelle Zeichen und verschiebt danach den Cursor um eine Stelle. Beim ersten Aufruf erhalten wir die eins. Anschließend zeigt der Cursor auf die zwei. Anders als peek verändert advance also tatsächlich, wo wir als Nächstes lesen.",
+      "kind": "flow",
+      "items": [
+        "advance() liefert „1“",
+        "current: 0 → 1"
+      ],
+      "caption": "Lesen und Vorrücken sind eine bewusste Aktion.",
+      "tokens": [
+        "1",
+        "2",
+        "+",
+        "3"
+      ],
+      "active": 1,
+      "index": 3,
+      "start": 85.25,
+      "duration": 25.541666666666668,
+      "speech_end": 110.22
+    },
+    {
+      "heading": "Eine ganze Zahl sammeln",
+      "narration": "Wir wollen nicht einzelne Token für jede Ziffer einer langen Zahl erzeugen. Sobald eine Ziffer beginnt, lesen wir deshalb weitere Ziffern dazu. Dieser Vorgang heißt hier readWhile: Lies weiter, solange die Bedingung gilt. Unsere Bedingung lautet: Das nächste Zeichen ist eine Ziffer zwischen null und neun.",
+      "kind": "code",
+      "items": [
+        "Start: current = 0",
+        "solange nächste Stelle Ziffer ist: weitergehen"
+      ],
+      "caption": "Eine Schleife sammelt alle zusammengehörigen Ziffern.",
+      "code": [
+        "int start = current;",
+        "while (!isAtEnd() && isDigit(peek())) {",
+        "    advance();",
+        "}",
+        "String lexeme = source.substring(start, current);"
+      ],
+      "index": 4,
+      "start": 110.79166666666667,
+      "duration": 25.5,
+      "speech_end": 135.71366666666668
+    },
+    {
+      "heading": "Die Zahl zwölf entsteht",
+      "narration": "Wir beginnen an Position null und merken uns diese Startposition. Die eins ist eine Ziffer, also gehen wir weiter. Die zwei ist ebenfalls eine Ziffer, also gehen wir erneut weiter. Jetzt zeigt der Cursor auf das Pluszeichen. Das ist keine Ziffer. Wir stoppen und nehmen den Text zwischen Start und Cursor: zwölf.",
+      "kind": "flow",
+      "items": [
+        "Start = 0",
+        "Ziffern gelesen: 1, dann 2",
+        "current = 2 → Lexem „12“"
+      ],
+      "caption": "Der Bereich vor dem Cursor bildet das Zahlenlexem.",
+      "tokens": [
+        "1",
+        "2",
+        "+",
+        "3"
+      ],
+      "active": 2,
+      "index": 5,
+      "start": 136.29166666666669,
+      "duration": 29.25,
+      "speech_end": 164.95766666666668
+    },
+    {
+      "heading": "Das Plus bleibt liegen",
+      "narration": "Ganz wichtig: Die Zahlenschleife hat das Plus nur angesehen. Sie hat es nicht mit advance verbraucht. Der Cursor steht deshalb weiterhin auf dem Plus. Beim nächsten Aufruf von nextToken kann der Lexer es als eigenes Token erkennen. Würden wir es versehentlich mitlesen, fehlte der Rechenoperator später komplett.",
+      "kind": "compare",
+      "items": [
+        "richtig: Zahl endet vor „+“",
+        "nächstes Token beginnt bei „+“"
+      ],
+      "caption": "Das erste fremde Zeichen gehört zum nächsten Arbeitsschritt.",
+      "tokens": [
+        "1",
+        "2",
+        "+",
+        "3"
+      ],
+      "active": 2,
+      "index": 6,
+      "start": 165.54166666666669,
+      "duration": 26.5,
+      "speech_end": 191.4716666666667
+    },
+    {
+      "heading": "Ein einzelner Operator",
+      "narration": "Beim Pluszeichen ist die Sache kürzer. Wir kennen seine Kategorie sofort. Einmal advance verbraucht genau dieses Zeichen, danach liefern wir ein Plus-Token. Anschließend steht der Cursor auf der drei. Die nächste Zahlenschleife erzeugt daraus ein weiteres Zahlentoken. Noch wurde nichts addiert; wir sammeln nur Bausteine.",
+      "kind": "flow",
+      "items": [
+        "INT „12“ → PLUS „+“ → INT „3“",
+        "Cursor nach der 3: current = 4"
+      ],
+      "caption": "Token bilden ist noch keine Berechnung.",
+      "index": 7,
+      "start": 192.04166666666669,
+      "duration": 28.583333333333332,
+      "speech_end": 220.03566666666669
+    },
+    {
+      "heading": "Das Ende sicher erkennen",
+      "narration": "Unser Beispiel hat vier Zeichen. Wenn current den Wert vier erreicht, gibt es an dieser Stelle kein weiteres Zeichen. Die Methode isAtEnd prüft deshalb: Ist der Cursor mindestens so groß wie die Textlänge? Erst danach dürfen wir entscheiden, ob Lesen noch erlaubt ist oder ob das Endsignal erzeugt werden muss.",
+      "kind": "code",
+      "items": [
+        "Textlänge: 4",
+        "current = 4 → Ende erreicht"
+      ],
+      "caption": "Vor dem Lesen prüfen wir die Textgrenze.",
+      "code": [
+        "boolean isAtEnd() {",
+        "    return current >= source.length();",
+        "}"
+      ],
+      "index": 8,
+      "start": 220.62500000000003,
+      "duration": 25.5,
+      "speech_end": 245.54700000000003
+    },
+    {
+      "heading": "Ein Schutzzeichen ist kein Quelltext",
+      "narration": "Manche Hilfsmethoden liefern am Ende ein besonderes Schutzzeichen, beispielsweise das Nullzeichen. Das ist nicht die Ziffer null und auch kein Zeichen, das der Benutzer eingetippt hat. Es signalisiert nur intern: Hier gibt es nichts mehr zu lesen. Das öffentliche Endsignal in der Tokenliste bleibt das separate E-O-F-Token.",
+      "kind": "compare",
+      "items": [
+        "intern bei peek: Schutzzeichen „\\0“",
+        "in der Tokenliste: EOF"
+      ],
+      "caption": "Schutzzeichen und EOF-Token haben verschiedene Aufgaben.",
+      "index": 9,
+      "start": 246.12500000000003,
+      "duration": 27.416666666666668,
+      "speech_end": 272.96700000000004
+    },
+    {
+      "heading": "Lookahead schaut nach vorn",
+      "narration": "Lookahead heißt Vorausschau. Manchmal reicht das aktuelle Zeichen nicht. Soll ein Lexer zum Beispiel einfaches Gleich und doppeltes Gleich unterscheiden, schaut er ein Zeichen weiter. Peek mit Abstand eins betrachtet diese nächste Stelle, ohne den Cursor zu bewegen. Dieses Zusatzbeispiel erweitert unseren Blick; Gleichzeichen gehören noch nicht zu L-Int.",
+      "kind": "compare",
+      "items": [
+        "=  → ein Gleichzeichen",
+        "== → zwei zusammengehörige Zeichen",
+        "peek(1): ein Zeichen weiter nachschauen"
+      ],
+      "caption": "Beim Lexer zählt Lookahead einzelne Zeichen.",
+      "index": 10,
+      "start": 273.5416666666667,
+      "duration": 30.0,
+      "speech_end": 302.9516666666667
+    },
+    {
+      "heading": "Der komplette Ablauf",
+      "narration": "Die Methode scan startet mit dem Eingabetext und setzt current auf null. Danach fragt sie nextToken wiederholt nach dem nächsten Baustein. NextToken überspringt zuerst unwichtige Zeichen, prüft das Ende und erkennt dann Zahl, Operator oder Klammer. Sobald ein E-O-F-Token zurückkommt, ist die vollständige Tokenliste fertig.",
+      "kind": "flow",
+      "items": [
+        "scan → current = 0",
+        "nextToken wiederholt aufrufen",
+        "bei EOF die fertige Liste zurückgeben"
+      ],
+      "caption": "Jeder Aufruf liefert genau das nächste Token.",
+      "index": 11,
+      "start": 303.5416666666667,
+      "duration": 27.375,
+      "speech_end": 330.35966666666667
+    },
+    {
+      "heading": "Kurze Cursor-Probe",
+      "narration": "Unser Cursor steht im Text zwölf Plus drei auf dem Pluszeichen, also an Position zwei. Wir rufen zuerst peek auf und danach einmal advance. Wo steht der Cursor anschließend? Und welches Zeichen hat advance zurückgegeben? Überlege mit dem Fingerbild. Erst schauen, dann genau einen Schritt gehen.",
+      "kind": "quiz",
+      "items": [
+        "12+3, current = 2",
+        "peek(); danach advance();",
+        "Neuer Index? Zurückgegebenes Zeichen?"
+      ],
+      "caption": "Verfolge nur die Cursorbewegung.",
+      "pause_seconds": 5,
+      "index": 12,
+      "start": 330.9166666666667,
+      "duration": 32.833333333333336,
+      "speech_end": 358.1666666666667
+    },
+    {
+      "heading": "So bewegt sich der Cursor",
+      "narration": "Peek liefert das Pluszeichen, lässt die Position aber unverändert. Advance liefert ebenfalls das Pluszeichen und schiebt current von zwei auf drei. Jetzt ist die Ziffer drei als Nächstes dran. Wir haben den Operator genau einmal verbraucht. Diese Unterscheidung verhindert, dass Zeichen verloren gehen oder versehentlich doppelt verarbeitet werden.",
+      "kind": "flow",
+      "items": [
+        "peek: „+“, current bleibt 2",
+        "advance: „+“, current wird 3"
+      ],
+      "caption": "Nur advance verschiebt hier den Cursor.",
+      "tokens": [
+        "1",
+        "2",
+        "+",
+        "3"
+      ],
+      "active": 3,
+      "index": 13,
+      "start": 363.75,
+      "duration": 29.583333333333332,
+      "speech_end": 392.752
+    },
+    {
+      "heading": "Dein Bild vom Lexer",
+      "narration": "Merke dir drei kleine Werkzeuge. Peek schaut, advance geht weiter, isAtEnd erkennt die Grenze. Eine Schleife bündelt mehrere Ziffern zu einer Zahl. Der Lexer arbeitet auf Zeichenpositionen. Später bekommt der Parser einen eigenen Cursor, der über ganze Token läuft. Diese zwei Zeiger dürfen wir nicht miteinander verwechseln.",
+      "kind": "compare",
+      "items": [
+        "Lexer-Cursor → einzelne Zeichen",
+        "Parser-Cursor → vollständige Token"
+      ],
+      "caption": "Zeichen lesen und Token lesen sind zwei unterschiedliche Ebenen.",
+      "index": 14,
+      "start": 393.3333333333333,
+      "duration": 29.916666666666668,
+      "speech_end": 422.69533333333334
+    }
+  ],
+  "slug": "vorlesung-2-video-02",
+  "build_signature": "9999f80cbb654a413097004f27bd84ac33ca4af3352c627268d39aa17a405621"
+}

@@ -1,0 +1,426 @@
+1
+00:00:03,354 --> 00:00:06,504
+Wir verbinden jetzt die bisher getrennten
+Teile.
+
+2
+00:00:07,326 --> 00:00:10,109
+Aus eingetipptem Text werden Token.
+
+3
+00:00:10,927 --> 00:00:13,737
+Aus Token entsteht ein Ausdrucksbaum.
+
+4
+00:00:14,568 --> 00:00:17,935
+Aus dem Baum berechnet der Interpreter einen
+Wert.
+
+5
+00:00:18,753 --> 00:00:23,248
+Diesen Weg nennen wir Pipeline, also eine
+Verarbeitungskette.
+
+6
+00:00:24,079 --> 00:00:29,013
+Jede Stufe bekommt ein bestimmtes Eingabeformat
+und liefert ein bestimmtes
+
+7
+00:00:29,038 --> 00:00:31,155
+Ergebnis an die nächste Stufe.
+
+8
+00:00:32,896 --> 00:00:36,617
+Wir verwenden zehn minus die Summe aus drei und
+fünf.
+
+9
+00:00:37,438 --> 00:00:41,662
+Bevor wir Technik anschauen, rechnen wir das
+von Hand aus.
+
+10
+00:00:42,479 --> 00:00:45,140
+Drei plus fünf ergibt acht.
+
+11
+00:00:45,957 --> 00:00:48,469
+Zehn minus acht ergibt zwei.
+
+12
+00:00:49,300 --> 00:00:52,857
+Diese zwei ist unser erwartetes Endergebnis.
+
+13
+00:00:53,675 --> 00:00:58,786
+Sie hilft später, Fehler zu entdecken, ersetzt
+aber nicht die Prüfung der
+
+14
+00:00:58,811 --> 00:00:59,936
+Zwischenstufen.
+
+15
+00:01:01,688 --> 00:01:07,188
+Der Lexer liest zunächst die äußere Klammer,
+Minus und die ganze zehn.
+
+16
+00:01:08,024 --> 00:01:13,216
+Danach folgen die innere Klammer, Plus, drei,
+fünf und zwei
+
+17
+00:01:13,241 --> 00:01:18,442
+schließende Klammern. Abschließend fügt er das
+Endsignal an.
+
+18
+00:01:19,260 --> 00:01:22,315
+Das sind zehn Token einschließlich E O F.
+
+19
+00:01:23,132 --> 00:01:28,089
+Die beiden Zeichen der zehn sind in genau einem
+Zahlentoken zusammengefasst.
+
+20
+00:01:29,854 --> 00:01:33,031
+Der Parser erkennt die äußere Subtraktion.
+
+21
+00:01:33,867 --> 00:01:36,147
+Ihr linkes Kind ist die zehn.
+
+22
+00:01:36,965 --> 00:01:41,745
+Ihr rechtes Kind ist die gesamte innere
+Addition mit drei und fünf.
+
+23
+00:01:42,576 --> 00:01:46,174
+Die Klammern sind im Baum keine eigenen
+Rechenknoten.
+
+24
+00:01:46,992 --> 00:01:52,076
+Sie haben beim Einlesen bestimmt, dass die
+Addition zusammengehört und rechts
+
+25
+00:01:52,101 --> 00:01:54,096
+unter der Subtraktion sitzt.
+
+26
+00:01:55,854 --> 00:01:59,303
+Der Interpreter betrachtet den Wurzelknoten
+Sub.
+
+27
+00:02:00,125 --> 00:02:03,968
+Um ihn auszuwerten, braucht er beide
+Kinderwerte.
+
+28
+00:02:04,799 --> 00:02:06,577
+Links bekommt er zehn.
+
+29
+00:02:07,394 --> 00:02:11,807
+Rechts wertet er zuerst den Add-Knoten aus und
+bekommt acht.
+
+30
+00:02:12,639 --> 00:02:15,082
+Dann bildet er zehn minus acht.
+
+31
+00:02:15,899 --> 00:02:21,282
+Das Resultat ist ein IntVal mit dem Wert zwei,
+also ein Datenpaket für das
+
+32
+00:02:21,307 --> 00:02:22,174
+Ergebnis.
+
+33
+00:02:23,938 --> 00:02:27,998
+Ein Test vergleicht tatsächliches und
+erwartetes Verhalten.
+
+34
+00:02:28,820 --> 00:02:33,645
+Wir geben zum Beispiel einen bekannten Text
+hinein und erwarten ein bestimmtes
+
+35
+00:02:33,670 --> 00:02:39,243
+Ergebnis. Wenn beides nicht übereinstimmt,
+meldet der Test einen
+
+36
+00:02:39,268 --> 00:02:44,062
+Fehler. Das ist kein Beweis für alle denkbaren
+Programme.
+
+37
+00:02:44,893 --> 00:02:50,326
+Es ist eine gezielte Kontrolle für Fälle, die
+wir bewusst ausgewählt haben.
+
+38
+00:02:52,104 --> 00:02:55,512
+Für einen Lexer-Test brauchen wir noch keinen
+Parser.
+
+39
+00:02:56,334 --> 00:03:00,748
+Wir geben Text hinein und vergleichen die
+vollständige Tokenliste.
+
+40
+00:03:01,565 --> 00:03:06,581
+Bei zwölf erwarten wir ein I-N-T-Token mit dem
+Lexem zwölf und anschließend E
+
+41
+00:03:06,606 --> 00:03:12,324
+O F. Außerdem testen wir Plus, Minus und beide
+Klammern.
+
+42
+00:03:13,141 --> 00:03:17,786
+So sehen wir sofort, wenn ein Zeichenfall in
+nextToken fehlt.
+
+43
+00:03:19,521 --> 00:03:24,111
+Für einen Parser-Test können wir die Tokenliste
+direkt vorbereiten.
+
+44
+00:03:24,947 --> 00:03:29,324
+Danach vergleichen wir nicht nur irgendein
+Endergebnis, sondern die
+
+45
+00:03:29,349 --> 00:03:34,269
+Baumstruktur. Bei acht minus drei minus eins
+muss der
+
+46
+00:03:34,294 --> 00:03:36,724
+bisherige Sub-Baum links stehen.
+
+47
+00:03:37,555 --> 00:03:42,489
+Ein falsch rechts geschachtelter Baum kann an
+anderen Eingaben zufällig gleich
+
+48
+00:03:42,514 --> 00:03:47,770
+wirken. Die Strukturprüfung macht den Fehler
+trotzdem sichtbar.
+
+49
+00:03:49,521 --> 00:03:54,288
+Den Interpreter können wir mit einem von Hand
+gebauten Baum testen.
+
+50
+00:03:55,123 --> 00:03:58,925
+Dann sind Lexer und Parser überhaupt nicht
+beteiligt.
+
+51
+00:03:59,743 --> 00:04:04,509
+Für Sub mit sieben links und zwei rechts
+erwarten wir fünf.
+
+52
+00:04:05,327 --> 00:04:09,251
+Vertauschen wir die Kinder, erwarten wir minus
+fünf.
+
+53
+00:04:10,069 --> 00:04:15,275
+Diese zwei Tests prüfen, ob die
+Subtraktionsreihenfolge im Interpreter
+
+54
+00:04:15,300 --> 00:04:16,425
+wirklich stimmt.
+
+55
+00:04:18,188 --> 00:04:21,242
+Ein Integrationstest verbindet die Stufen.
+
+56
+00:04:22,078 --> 00:04:26,614
+Er beginnt beim echten Quelltext und endet beim
+Ergebniswert.
+
+57
+00:04:27,445 --> 00:04:33,031
+Wir wählen dafür einfache Zahlen, Additionen,
+Subtraktionen und geschachtelte
+
+58
+00:04:33,056 --> 00:04:38,276
+Ausdrücke. Zusätzliche Leerzeichen und
+Kommentare sollten das
+
+59
+00:04:38,301 --> 00:04:41,016
+erwartete Resultat nicht verändern.
+
+60
+00:04:41,833 --> 00:04:46,754
+Ein solcher Test prüft besonders gut, ob die
+Schnittstellen zwischen unseren
+
+61
+00:04:46,779 --> 00:04:48,733
+Bausteinen zusammenpassen.
+
+62
+00:04:50,479 --> 00:04:53,575
+Wir testen auch absichtlich falsche Eingaben.
+
+63
+00:04:54,410 --> 00:04:58,280
+Ein unbekanntes At-Zeichen muss beim Lexer
+auffallen.
+
+64
+00:04:59,111 --> 00:05:03,484
+Eine Addition mit nur einem Operanden muss der
+Parser ablehnen.
+
+65
+00:05:04,302 --> 00:05:09,236
+Dasselbe gilt für eine fehlende Schlussklammer
+und für eine zusätzliche Zahl
+
+66
+00:05:09,261 --> 00:05:11,147
+nach einem fertigen Ausdruck.
+
+67
+00:05:11,978 --> 00:05:15,821
+Hier erwarten wir eine Fehlermeldung statt
+eines Zahlenwerts.
+
+68
+00:05:17,563 --> 00:05:22,452
+Wenn das Endergebnis falsch ist, gehen wir die
+Zwischenstufen durch.
+
+69
+00:05:23,274 --> 00:05:26,695
+Stimmen die Token nicht, prüfen wir den Lexer.
+
+70
+00:05:27,526 --> 00:05:32,062
+Stimmen die Token, aber der Baum nicht, prüfen
+wir den Parser.
+
+71
+00:05:32,893 --> 00:05:37,732
+Stimmen Token und Baum, aber das Ergebnis
+nicht, prüfen wir die
+
+72
+00:05:37,757 --> 00:05:42,542
+Auswertung. Dieses Vorgehen ist einfacher als
+überall
+
+73
+00:05:42,567 --> 00:05:45,323
+gleichzeitig nach einem Fehler zu suchen.
+
+74
+00:05:47,104 --> 00:05:50,227
+Die gemeinte Rechnung ist sieben minus zwei.
+
+75
+00:05:51,062 --> 00:05:56,649
+Die Token sind korrekt, und der Baum hat sieben
+links sowie zwei rechts unter
+
+76
+00:05:56,674 --> 00:06:02,215
+einem Sub-Knoten. Trotzdem erscheint als
+Ergebnis minus fünf.
+
+77
+00:06:03,046 --> 00:06:05,761
+In welcher Stufe suchst du zuerst?
+
+78
+00:06:06,579 --> 00:06:11,617
+Wir haben die beiden vorherigen Ergebnisse
+bereits ausdrücklich kontrolliert.
+
+79
+00:06:12,448 --> 00:06:15,816
+Nutze genau diese Information für deine
+Entscheidung.
+
+80
+00:06:22,604 --> 00:06:25,333
+Wir schauen zuerst in den Interpreter.
+
+81
+00:06:26,168 --> 00:06:30,609
+Der Baum beschreibt korrekt sieben minus zwei,
+also fünf.
+
+82
+00:06:31,427 --> 00:06:36,361
+Wenn stattdessen minus fünf erscheint, könnte
+die Auswertung rechts minus
+
+83
+00:06:36,386 --> 00:06:41,633
+links gerechnet haben. Das ist ein konkreter
+Verdacht, noch kein
+
+84
+00:06:41,658 --> 00:06:47,135
+bewiesener Codefehler. Ein Test mit den
+vertauschten Kindern hilft, die
+
+85
+00:06:47,160 --> 00:06:48,911
+Ursache zu bestätigen.
+
+86
+00:06:50,646 --> 00:06:55,227
+Du hast jetzt einen vollständigen
+Interpreterweg mit kontrollierbaren
+
+87
+00:06:55,252 --> 00:07:00,816
+Zwischenstationen. Du musst nicht darauf
+hoffen, dass am Ende zufällig
+
+88
+00:07:00,841 --> 00:07:02,673
+die richtige Zahl erscheint.
+
+89
+00:07:03,490 --> 00:07:09,018
+Du kannst erklären, wie Text, Token, Baum und
+Wert zusammenhängen.
+
+90
+00:07:09,849 --> 00:07:14,484
+Genau diese Trennung hilft im nächsten Schritt,
+die Schreibweise zu wechseln
+
+91
+00:07:14,509 --> 00:07:18,162
+und Teile der bisherigen Umsetzung
+weiterzuverwenden.

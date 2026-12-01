@@ -1,0 +1,322 @@
+{
+  "lecture": 3,
+  "date": "23.11.2026",
+  "video": 8,
+  "count": 9,
+  "title": "Mit dem ANTLR-Visitor einen AST bauen",
+  "duration": 493.99999999999994,
+  "scenes": [
+    {
+      "heading": "Zwei Bäume mit unterschiedlichen Aufgaben",
+      "narration": "ANTLR liefert uns einen Parse-Tree. Dieser Baum zeigt, wie die Eingabe zu den Grammatikregeln passt, einschließlich vieler technischer Zwischenschritte. Unser Interpreter erwartet dagegen einen AST mit Bausteinen wie IntLiteral und AddExpr. Wir brauchen deshalb eine Übersetzung vom einen Baum in den anderen. Diese Übersetzung übernimmt unser AST-Builder.",
+      "kind": "flow",
+      "items": [
+        "Eingabe: (+ 1 2 3)",
+        "ANTLR → Parse-Tree",
+        "Unser Builder → AST",
+        "Interpreter → Wert"
+      ],
+      "caption": "Der Builder übersetzt erkannte Grammatikstruktur in unsere Bedeutungsknoten.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 29.541666666666668,
+      "speech_end": 31.978
+    },
+    {
+      "heading": "Ein Besucher mit passenden Werkzeugen",
+      "narration": "Visitor bedeutet Besucher. Stell dir vor, wir besuchen jeden wichtigen Knoten des Parse-Trees und wissen für jede Variante, was wir daraus bauen möchten. Bei einer Zahl bauen wir einen Zahlenknoten. Bei einer Addition besuchen wir erst die Operanden und verbinden deren Ergebnisse. ANTLR kann die passenden Visitor-Schnittstellen und eine Basisklasse dafür erzeugen.",
+      "kind": "cards",
+      "items": [
+        "Zahlenvariante besuchen → IntLiteral bauen",
+        "Additionsvariante besuchen → Kinder verbinden",
+        "ANTLR erzeugt die passenden Besuchsmethoden"
+      ],
+      "caption": "Ein Visitor ordnet jeder erkannten Variante eine Verarbeitung zu.",
+      "index": 1,
+      "start": 32.54166666666667,
+      "duration": 30.041666666666668,
+      "speech_end": 62.02366666666667
+    },
+    {
+      "heading": "Labels liefern die passenden Methodennamen",
+      "narration": "Unsere Grammatikvarianten heißen durch ihre Labels intLit und addExpr. Dazu erzeugt ANTLR unter anderem die Methoden visitIntLit und visitAddExpr. Wir schreiben eine eigene Klasse, die von LispyBaseVisitor erbt, und ersetzen die Methoden, in denen wir konkrete AST-Knoten bauen wollen. Ersetzen heißt in Java wieder Überschreiben einer geerbten Methode.",
+      "kind": "code",
+      "items": [
+        "#intLit → visitIntLit",
+        "#addExpr → visitAddExpr",
+        "Eigene Methoden liefern eigene AST-Knoten"
+      ],
+      "caption": "Die Grammatiklabels bestimmen, wo unsere Verarbeitung ansetzt.",
+      "code": [
+        "class AstBuilder",
+        "    extends LispyBaseVisitor<Object> {",
+        "  // passende visit-Methoden überschreiben",
+        "}"
+      ],
+      "index": 2,
+      "start": 62.58333333333334,
+      "duration": 29.833333333333332,
+      "speech_end": 91.84933333333333
+    },
+    {
+      "heading": "Was steckt in ctx?",
+      "narration": "Eine Besuchsmethode bekommt ein Kontextobjekt, oft kurz ctx genannt. Dieses Objekt enthält die erkannten Bestandteile genau dieser Regel oder Alternative. Beim Zahlenkontext können wir das INT-Token abfragen. Beim Additionskontext erhalten wir die erkannten Operanden. Du kannst ctx zunächst als geordnetes Paket mit den Teilen der gerade besuchten Eingabe verstehen.",
+      "kind": "table",
+      "items": [
+        "ctx: Kontext der gerade erkannten Variante",
+        "ctx.INT(): enthaltenes Zahlen-Token",
+        "ctx.eform(): enthaltene Ausdruckskinder"
+      ],
+      "caption": "Der Kontext gibt gezielten Zugriff auf die erkannten Bestandteile.",
+      "index": 3,
+      "start": 92.41666666666667,
+      "duration": 31.583333333333332,
+      "speech_end": 123.41066666666667
+    },
+    {
+      "heading": "Eine geschriebene Zahl umwandeln",
+      "narration": "Bei einer Zahl brauchen wir keine weiteren Ausdruckskinder zu besuchen. Wir holen mit getText den gelesenen Text, zum Beispiel zweiundvierzig. Integer Punkt parseInt wandelt diesen Text in eine Java-Zahl um. Danach erzeugen wir einen IntLiteral-Knoten mit dieser Zahl. Wir haben damit einen AST-Baustein gebaut, noch kein Ergebnis des Interpreters.",
+      "kind": "code",
+      "items": [
+        "Token-Text: \"42\"",
+        "Java-Zahl: 42",
+        "AST-Knoten: IntLiteral(42)"
+      ],
+      "caption": "Aus dem Zahlen-Token entsteht ein Blatt unseres AST.",
+      "code": [
+        "String text = ctx.INT().getText();",
+        "int value = Integer.parseInt(text);",
+        "return new IntLiteral(value);"
+      ],
+      "index": 4,
+      "start": 124.0,
+      "duration": 29.125,
+      "speech_end": 152.57
+    },
+    {
+      "heading": "Eine Addition enthält mehrere Ausdruckskinder",
+      "narration": "Bei der Eingabe Plus, eins, zwei, drei innerhalb einer Klammer enthält der Additionskontext drei eform-Kinder. Der Aufruf ctx Punkt eform liefert deshalb eine Liste. Diese Liste enthält zunächst Parse-Tree-Kontexte, keine fertigen AST-Knoten. Für jedes Kind müssen wir erst unseren Visitor aufrufen und dessen Ergebnis erhalten.",
+      "kind": "flow",
+      "items": [
+        "ctx.eform() → drei Ausdruckskontexte",
+        "visit(erstes Kind) → IntLiteral(1)",
+        "visit(zweites Kind) → IntLiteral(2)",
+        "visit(drittes Kind) → IntLiteral(3)"
+      ],
+      "caption": "Jedes Ausdruckskind wird zuerst selbst in einen AST übersetzt.",
+      "index": 5,
+      "start": 153.125,
+      "duration": 29.833333333333332,
+      "speech_end": 182.391
+    },
+    {
+      "heading": "Warum wir visit aufrufen",
+      "narration": "Die allgemeine Methode visit wählt für den tatsächlichen Kindtyp die passende Besuchsmethode. Ein Zahlenkind gelangt zu visitIntLit, eine verschachtelte Addition zu visitAddExpr. Wir müssen das bei jedem Aufruf nicht selbst erraten. Intern unterstützt der Knoten diese Auswahl über accept. Diese automatische Auswahl heißt Dispatch, also Weiterleitung zur passenden Verarbeitung.",
+      "kind": "cards",
+      "items": [
+        "visit(kind)",
+        "Zahlenkontext → visitIntLit",
+        "Additionskontext → visitAddExpr",
+        "Intern: kind.accept(this)"
+      ],
+      "caption": "Visit leitet den Knoten an die passende Methode weiter.",
+      "index": 6,
+      "start": 182.95833333333334,
+      "duration": 31.583333333333332,
+      "speech_end": 213.97633333333334
+    },
+    {
+      "heading": "Auch verschachtelte Rechnungen funktionieren",
+      "narration": "Wenn ein Operand selbst eine Addition ist, ruft visit für diesen Operanden wieder unsere Additionsmethode auf. Diese besucht wiederum ihre eigenen Kinder. So entsteht der AST von innen nach außen. Würden wir stattdessen jedes Kind starr an visitAddExpr schicken, passte das schon für eine einfache Zahl nicht. Der tatsächliche Kindtyp muss entscheiden.",
+      "kind": "tree",
+      "items": [
+        "(+ 1 (+ 2 3))",
+        "Rechtes Kind ist selbst eine Addition",
+        "visit wählt dort wieder visitAddExpr"
+      ],
+      "caption": "Rekursive Besuche verarbeiten auch ganze Teilrechnungen.",
+      "tree": {
+        "label": "AddExpr",
+        "children": [
+          {
+            "label": "1"
+          },
+          {
+            "label": "AddExpr",
+            "children": [
+              {
+                "label": "2"
+              },
+              {
+                "label": "3"
+              }
+            ]
+          }
+        ]
+      },
+      "index": 7,
+      "start": 214.54166666666669,
+      "duration": 28.75,
+      "speech_end": 242.7036666666667
+    },
+    {
+      "heading": "Drei Operanden, aber binäre AST-Knoten",
+      "narration": "Unsere AddExpr-Knoten haben immer genau zwei Kinder. Aus den drei Operanden eins, zwei und drei können wir daher nicht einen Knoten mit drei Kindern machen. Wir beginnen mit dem ersten Operanden. Danach verbinden wir ihn mit dem zweiten zu AddExpr. Diesen bisherigen Baum verbinden wir anschließend mit dem dritten. Das ist die vertraute Links-Faltung.",
+      "kind": "flow",
+      "items": [
+        "Operanden: [1, 2, 3]",
+        "Start: 1",
+        "Dann: Add(1, 2)",
+        "Dann: Add(Add(1, 2), 3)"
+      ],
+      "caption": "Mehrere Operanden werden durch mehrere binäre Knoten verbunden.",
+      "index": 8,
+      "start": 243.29166666666669,
+      "duration": 29.833333333333332,
+      "speech_end": 272.5336666666667
+    },
+    {
+      "heading": "Die Schleife verständlich lesen",
+      "narration": "Die Variable result hält den bisher gebauten Baum. Zu Beginn ist das der erste übersetzte Operand. In jedem weiteren Schritt nehmen wir den nächsten Operanden dazu und bauen einen neuen AddExpr. Links bleibt der bisherige Baum, rechts kommt der neue Operand hin. Die Grammatik garantiert uns hier bereits mindestens zwei Operanden.",
+      "kind": "code",
+      "items": [
+        "result: bisher gebauter AST",
+        "Links: bisheriger AST",
+        "Rechts: nächster Operand"
+      ],
+      "caption": "Der Baum wächst bei jedem Schritt um einen binären Knoten.",
+      "code": [
+        "Expr result = ops.get(0);",
+        "for (int i = 1; i < ops.size(); i++) {",
+        "  result = new AddExpr(result, ops.get(i));",
+        "}",
+        "return result;"
+      ],
+      "index": 9,
+      "start": 273.125,
+      "duration": 28.291666666666668,
+      "speech_end": 300.855
+    },
+    {
+      "heading": "Derselbe Gedanke in der Kurzschreibweise",
+      "narration": "In den Unterlagen wird diese Verarbeitung teilweise mit Streams und reduce geschrieben. Ein Stream verarbeitet die Elemente einer Folge. Reduce führt sie schrittweise zu einem Ergebnis zusammen. AddExpr mit zwei Doppelpunkten und new bezeichnet dabei den Bau eines AddExpr aus zwei Teilen. Für unser Verständnis reicht zunächst die ausgeschriebene Schleife mit demselben linken Aufbau.",
+      "kind": "compare",
+      "items": [
+        "Schleife: result = new AddExpr(result, next)",
+        "Unterlagen: reduce(AddExpr::new)",
+        "Beide bauen hier den Baum schrittweise von links"
+      ],
+      "caption": "Die Kurzschreibweise ersetzt keinen zusätzlichen fachlichen Schritt.",
+      "index": 10,
+      "start": 301.4166666666667,
+      "duration": 31.375,
+      "speech_end": 332.2186666666667
+    },
+    {
+      "heading": "Welchen Typ liefert ein Visitor zurück?",
+      "narration": "Der Typ in den spitzen Klammern der Visitor-Basisklasse beschreibt den Rückgabetyp ihrer Besuchsmethoden. Wenn unser Builder ausschließlich Ausdrucksknoten liefert, ist Expr eine genaue Wahl. Die Unterlagen verwenden Object, weil spätere Sprachstufen weitere Arten von Ergebnissen benötigen. Object ist allgemeiner; dadurch muss an den passenden Stellen geprüft werden, ob tatsächlich ein Expr zurückkam.",
+      "kind": "compare",
+      "items": [
+        "BaseVisitor<Expr>: nur Ausdrucksergebnisse",
+        "BaseVisitor<Object>: allgemeinere Ergebnisse",
+        "Unterlagen: Object für spätere Erweiterungen"
+      ],
+      "caption": "Der Rückgabetyp bestimmt, was Besuchsmethoden liefern dürfen.",
+      "index": 11,
+      "start": 332.7916666666667,
+      "duration": 33.125,
+      "speech_end": 365.3456666666667
+    },
+    {
+      "heading": "Was die Hilfsmethode asExpr tut",
+      "narration": "AsExpr prüft ein allgemeines Ergebnis. Ist es wirklich ein Expr, gibt die Hilfsmethode es als Ausdruck zurück. Andernfalls meldet sie einen Fehler. Damit können wir Ergebnisse eines Object-Visitors gezielt als AST-Ausdrücke verwenden. Eine überschriebene Methode darf außerdem den genaueren Rückgabetyp Expr angeben. Java nennt diese Spezialisierung einen kovarianten Rückgabetyp.",
+      "kind": "code",
+      "items": [
+        "Object-Ergebnis prüfen",
+        "Expr → als Ausdruck weiterverwenden",
+        "Etwas anderes → verständlich scheitern"
+      ],
+      "caption": "AsExpr sichert die erwartete Art des Visitor-Ergebnisses ab.",
+      "code": [
+        "Expr asExpr(Object value) {",
+        "  if (value instanceof Expr e) return e;",
+        "  throw new IllegalArgumentException(",
+        "      \"Ausdruck erwartet\");",
+        "}"
+      ],
+      "index": 12,
+      "start": 365.9166666666667,
+      "duration": 34.208333333333336,
+      "speech_end": 399.5506666666667
+    },
+    {
+      "heading": "Welcher Baum entsteht?",
+      "narration": "Wir üben den Baumaufbau, noch ohne etwas auszurechnen. Die Operanden eins, zwei und drei liegen bereits als AST-Knoten vor. Unser Builder verwendet die beschriebene Links-Faltung. Wo steht die Drei im fertigen Baum? Und welche beiden Zahlen verbindet der innere AddExpr-Knoten? Halte das Video kurz an und zeichne bei Bedarf drei kleine Kreise.",
+      "kind": "quiz",
+      "items": [
+        "Eingabe: (+ 1 2 3)",
+        "Links-Faltung mit binären AddExpr-Knoten",
+        "Wo steht die 3?",
+        "Welche Kinder hat der innere AddExpr?"
+      ],
+      "caption": "Beim Baumaufbau geht es zunächst um Struktur, nicht um den Zahlenwert.",
+      "pause_seconds": 5,
+      "index": 13,
+      "start": 400.125,
+      "duration": 35.708333333333336,
+      "speech_end": 430.255
+    },
+    {
+      "heading": "Der fertige Additionsbaum",
+      "narration": "Der innere AddExpr verbindet eins und zwei. Der äußere AddExpr erhält diesen ganzen Knoten links und die Drei rechts. Erst wenn der Interpreter später diesen Baum auswertet, entsteht sechs. Dasselbe Bauprinzip ist für Subtraktion besonders wichtig, weil ein anders gruppierter Baum dort auch einen anderen Zahlenwert liefern kann.",
+      "kind": "tree",
+      "items": [
+        "Innerer Knoten: Add(1, 2)",
+        "Äußerer Knoten: Add(bisheriger Baum, 3)",
+        "Erst der Interpreter berechnet 6"
+      ],
+      "caption": "Der Builder baut die Rechnung, der Interpreter führt sie aus.",
+      "tree": {
+        "label": "AddExpr",
+        "children": [
+          {
+            "label": "AddExpr",
+            "children": [
+              {
+                "label": "1"
+              },
+              {
+                "label": "2"
+              }
+            ]
+          },
+          {
+            "label": "3"
+          }
+        ]
+      },
+      "index": 14,
+      "start": 435.8333333333333,
+      "duration": 28.083333333333332,
+      "speech_end": 463.3473333333333
+    },
+    {
+      "heading": "Was im nächsten Schritt noch fehlt",
+      "narration": "Wir kennen nun die Verarbeitung von Zahlen und Operationen. Eine Gefahr bleibt: Die erzeugte Basisklasse hat ein Standardverhalten für nicht überschriebene Besuchsmethoden. Dieses baut unsere Operationen nicht selbst zusammen. Im nächsten Video prüfen wir Startregeln und Klammern, bei denen sonst ein leerer Rückgabewert entstehen kann.",
+      "kind": "cards",
+      "items": [
+        "Zahl → IntLiteral bauen",
+        "Operation → Kinder besuchen und verbinden",
+        "visit wählt die passende Besuchsmethode",
+        "Nächster Schritt: Standardverhalten gezielt prüfen"
+      ],
+      "caption": "Ein funktionierender Builder braucht bewusst ausgewählte Rückgaben.",
+      "index": 15,
+      "start": 463.91666666666663,
+      "duration": 27.083333333333332,
+      "speech_end": 490.4466666666666
+    }
+  ],
+  "slug": "vorlesung-3-video-08",
+  "build_signature": "7fa483e4fce3b0108275e5aeafe2d4fbb2a0f2eb7d43ac919299b375a744ddf9"
+}

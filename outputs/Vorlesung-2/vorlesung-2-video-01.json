@@ -1,0 +1,251 @@
+{
+  "lecture": 2,
+  "date": "16.11.2026",
+  "video": 1,
+  "count": 8,
+  "title": "Token, Lexem und Pattern",
+  "duration": 414.0,
+  "scenes": [
+    {
+      "heading": "Wie wird Text lesbar?",
+      "narration": "Stell dir vor, du gibst Klammer auf, Plus, eins, zweihundertzweiundzwanzig, Klammer zu ein. Für dich ist das schon eine Rechnung. Für das Programm ist es zunächst nur eine Reihe einzelner Zeichen. Wir bauen jetzt den ersten Helfer, der darin sinnvolle kleine Einheiten erkennt. Dieser Helfer heißt Lexer.",
+      "kind": "flow",
+      "items": [
+        "Quelltext: (+ 1 222)",
+        "einzelne Zeichen → erkennbare Einheiten"
+      ],
+      "caption": "Der Lexer zerlegt Quelltext.",
+      "index": 0,
+      "start": 3.0,
+      "duration": 27.166666666666668,
+      "speech_end": 29.602
+    },
+    {
+      "heading": "Ein Zeichen ist noch kein Token",
+      "narration": "Schau besonders auf die zweihundertzweiundzwanzig. Sie besteht aus drei Zeichen: zwei, zwei und zwei. Trotzdem soll sie später eine einzige Zahl sein. Der Lexer fasst diese drei Zeichen deshalb zusammen. Ein solches erkanntes Stück nennen wir Token. Ein Token kann also aus einem oder mehreren Zeichen bestehen.",
+      "kind": "compare",
+      "items": [
+        "Zeichen: 2 | 2 | 2",
+        "ein Token: INT mit Text „222“"
+      ],
+      "caption": "Mehrere Zeichen können ein Token bilden.",
+      "index": 1,
+      "start": 30.166666666666668,
+      "duration": 28.25,
+      "speech_end": 57.84866666666667
+    },
+    {
+      "heading": "Drei Begriffe, ein Beispiel",
+      "narration": "Wir trennen jetzt drei Dinge. Die Regel sagt, wie eine Zahl aussehen darf. Der tatsächlich gelesene Text ist hier zweihundertzweiundzwanzig. Die Kategorie sagt: Das ist eine ganze Zahl. Die Fachwörter dafür heißen Pattern, Lexem und Tokenart. Wir gehen jedes davon gleich einzeln durch.",
+      "kind": "table",
+      "items": [
+        "Pattern = Erkennungsregel",
+        "Lexem = tatsächlich gelesener Text",
+        "Tokenart = Kategorie des erkannten Stücks"
+      ],
+      "caption": "Regel, Fundstück und Kategorie sind verschieden.",
+      "index": 2,
+      "start": 58.41666666666667,
+      "duration": 27.625,
+      "speech_end": 85.45066666666668
+    },
+    {
+      "heading": "Pattern: die Erkennungsregel",
+      "narration": "Ein Pattern ist ein Muster. Unser Zahlenmuster erlaubt die Ziffern null bis neun. Das Pluszeichen hinter der eckigen Klammer bedeutet hier: eine oder mehrere dieser Ziffern. Es ist an dieser Stelle keine Rechenaddition. Dadurch passen sieben, zweiundvierzig und zweihundertzweiundzwanzig zum gleichen Muster.",
+      "kind": "expression",
+      "items": [
+        "[0-9]+",
+        "[0-9] → eine Ziffer",
+        "+ im Muster → mindestens eine Wiederholung"
+      ],
+      "caption": "Das Pattern beschreibt erlaubte Formen.",
+      "index": 3,
+      "start": 86.04166666666667,
+      "duration": 27.041666666666668,
+      "speech_end": 112.49966666666667
+    },
+    {
+      "heading": "Lexem: das konkrete Fundstück",
+      "narration": "Das Lexem ist der genaue Text, den der Lexer gerade gefunden hat. Bei zweiundvierzig sind das die beiden Schriftzeichen vier und zwei. Noch reden wir über Text, nicht über eine bereits ausgeführte Rechnung. Der Unterschied wird später wichtig, wenn wir den Zahlentext in einen Java-Zahlenwert umwandeln.",
+      "kind": "compare",
+      "items": [
+        "Quelltext: 42",
+        "Lexem: „42“",
+        "späterer Zahlenwert: 42"
+      ],
+      "caption": "Das Lexem bewahrt den konkreten Text.",
+      "index": 4,
+      "start": 113.08333333333334,
+      "duration": 25.375,
+      "speech_end": 137.88533333333334
+    },
+    {
+      "heading": "Tokenart: das Etikett",
+      "narration": "Die Tokenart ist ein Etikett für die Kategorie. Unser Etikett für ganze Zahlen heißt I N T, kurz für Integer. Sieben und zweihundertzweiundzwanzig erhalten beide dieses Etikett. Ihre Lexeme unterscheiden sie. Ein Pluszeichen bekommt dagegen die Tokenart Plus, eine öffnende Klammer die Tokenart LParen.",
+      "kind": "table",
+      "items": [
+        "INT | „7“",
+        "INT | „222“",
+        "PLUS | „+“",
+        "LPAREN | „(“"
+      ],
+      "caption": "Gleiche Kategorie, unterschiedliche Lexeme.",
+      "index": 5,
+      "start": 138.45833333333334,
+      "duration": 27.416666666666668,
+      "speech_end": 165.30033333333336
+    },
+    {
+      "heading": "Die gesamte Eingabe zerlegen",
+      "narration": "Jetzt zerlegen wir unser Beispiel von links nach rechts. Erst kommt die öffnende Klammer, dann das Pluszeichen, dann die eins und danach die ganze zweihundertzweiundzwanzig. Zum Schluss folgt die schließende Klammer. Die Leerzeichen helfen uns beim Lesen, ergeben in unserer kleinen Sprache aber keine eigenen Token.",
+      "kind": "flow",
+      "items": [
+        "(+ 1 222)",
+        "LPAREN → PLUS → INT → INT → RPAREN"
+      ],
+      "caption": "Die Zahl 222 bleibt ein zusammenhängendes Token.",
+      "tokens": [
+        "(",
+        "+",
+        "1",
+        "222",
+        ")"
+      ],
+      "active": 3,
+      "index": 6,
+      "start": 165.875,
+      "duration": 25.041666666666668,
+      "speech_end": 190.341
+    },
+    {
+      "heading": "Ein Schild für das Ende",
+      "narration": "Nach der letzten Klammer fügt der Lexer noch ein künstliches Token hinzu: E O F. Das bedeutet Ende der Eingabe. Dieses Schild steht nicht als Wort im eingetippten Programm. Es wird vom Lexer erzeugt, damit der Parser später ausdrücklich prüfen kann, ob wirklich alles verarbeitet wurde.",
+      "kind": "flow",
+      "items": [
+        "echte Eingabe: (+ 1 222)",
+        "künstliches Endsignal: EOF"
+      ],
+      "caption": "EOF markiert das Ende der Eingabe.",
+      "tokens": [
+        "(",
+        "+",
+        "1",
+        "222",
+        ")",
+        "EOF"
+      ],
+      "active": 5,
+      "index": 7,
+      "start": 190.91666666666666,
+      "duration": 24.0,
+      "speech_end": 214.35066666666665
+    },
+    {
+      "heading": "So speichern wir ein Token",
+      "narration": "In Java können wir ein Token als kleines Datenpaket speichern. Unser Record enthält zwei Felder. Kind speichert die Tokenart, Lexeme den gefundenen Text. Für die Zahl zweihundertzweiundzwanzig steht im ersten Feld I N T und im zweiten Feld der Text zweihundertzweiundzwanzig. Das Paket rechnet selbst noch nichts aus.",
+      "kind": "code",
+      "items": [
+        "kind → Kategorie",
+        "lexeme → ursprünglicher Text"
+      ],
+      "caption": "Ein Token bündelt Art und Lexem.",
+      "code": [
+        "record Token(TokenKind kind, String lexeme) {}",
+        "new Token(INT, \"222\")"
+      ],
+      "index": 8,
+      "start": 214.91666666666666,
+      "duration": 28.125,
+      "speech_end": 242.47866666666667
+    },
+    {
+      "heading": "Minus ist ein eigenes Token",
+      "narration": "In dieser Sprache besteht das Zahlenmuster nur aus Ziffern. Ein Minuszeichen gehört deshalb nicht zum Zahlentoken. Bei Klammer auf, Minus, null, fünf, Klammer zu erkennt der Lexer ein eigenes Minus-Token und zwei Zahlentoken. Dass die Rechnung minus fünf ergibt, entscheidet erst die spätere Auswertung.",
+      "kind": "expression",
+      "items": [
+        "(- 0 5)",
+        "MINUS | INT „0“ | INT „5“",
+        "Ergebnis später: -5"
+      ],
+      "caption": "Negatives Ergebnis und Zahlentoken sind verschieden.",
+      "index": 9,
+      "start": 243.04166666666666,
+      "duration": 26.291666666666668,
+      "speech_end": 268.7796666666667
+    },
+    {
+      "heading": "Bekannte Zeichen reichen nicht",
+      "narration": "Nehmen wir Klammer auf, Plus, eins, Klammer zu. Jedes einzelne Zeichen ist dem Lexer bekannt. Er kann passende Token liefern. Trotzdem fehlt ein zweiter Operand, also ein zweiter Ausdruck für die Addition. Diesen Aufbaufehler erkennt der Parser. Der Lexer prüft die Bausteine, der Parser ihre Anordnung.",
+      "kind": "compare",
+      "items": [
+        "Lexer: (, +, 1, ) sind bekannte Bausteine",
+        "Parser: zweiter Operand fehlt"
+      ],
+      "caption": "Lexikalisch erkennbar heißt noch nicht gültig.",
+      "index": 10,
+      "start": 269.3333333333333,
+      "duration": 29.0,
+      "speech_end": 297.7593333333333
+    },
+    {
+      "heading": "Wo endet eine Zahl?",
+      "narration": "Betrachte jetzt den Text zwölf a. Der Lexer liest zuerst die Ziffer eins, dann die Ziffer zwei. Beim Buchstaben a endet das Zahlenmuster. Damit hat er zunächst das Zahlentoken zwölf gefunden. Erst danach stößt er auf das unbekannte a. Er behandelt also nicht automatisch den ganzen Text zwölf a als eine Zahl.",
+      "kind": "flow",
+      "items": [
+        "12a → INT „12“",
+        "danach: unbekanntes Zeichen „a“"
+      ],
+      "caption": "Das Zahlenlexem endet vor dem ersten Nicht-Ziffernzeichen.",
+      "index": 11,
+      "start": 298.3333333333333,
+      "duration": 28.541666666666668,
+      "speech_end": 326.3033333333333
+    },
+    {
+      "heading": "Deine kleine Pause",
+      "narration": "Wir haben Regel, Fundstück und Kategorie auseinandergezogen. Jetzt darfst du es einmal selbst zuordnen. Im Quelltext steht dreiundvierzig. Was davon ist das Lexem, was ist die Tokenart, und was ist das Pattern? Pausiere kurz. Die drei passenden Antworten stehen direkt auf der nächsten Tafel.",
+      "kind": "quiz",
+      "items": [
+        "Quelltext: 43",
+        "Was ist Lexem, Tokenart und Pattern?"
+      ],
+      "caption": "Ordne die drei Begriffe zu.",
+      "pause_seconds": 5,
+      "index": 12,
+      "start": 326.875,
+      "duration": 33.208333333333336,
+      "speech_end": 354.533
+    },
+    {
+      "heading": "Die Auflösung",
+      "narration": "Das Lexem ist der konkrete Text dreiundvierzig. Die Tokenart ist I N T. Das Pattern ist unsere Regel: eine oder mehrere Ziffern von null bis neun. Die Zahl dreiundvierzig ist also ein Fundstück, das zum Muster passt und deshalb das passende Kategorieetikett bekommt.",
+      "kind": "table",
+      "items": [
+        "Lexem: „43“",
+        "Tokenart: INT",
+        "Pattern: [0-9]+"
+      ],
+      "caption": "Das Muster erkennt das Lexem und bestimmt seine Art.",
+      "index": 13,
+      "start": 360.0833333333333,
+      "duration": 24.25,
+      "speech_end": 383.7573333333333
+    },
+    {
+      "heading": "Was du jetzt mitnimmst",
+      "narration": "Du musst noch keinen Lexer auswendig programmieren können. Entscheidend ist dieses Bild: Links kommt Text hinein, rechts liegen beschriftete kleine Bausteine. Der Lexer überspringt hier Leerraum und Kommentare und hängt ein Endsignal an. Als Nächstes schauen wir langsam darauf, wie ein Zeiger über die einzelnen Zeichen läuft.",
+      "kind": "flow",
+      "items": [
+        "Quelltext → Lexer → Tokenliste",
+        "nächster Schritt: Zeichen für Zeichen lesen"
+      ],
+      "caption": "Der Lexer liefert die Bausteine für den Parser.",
+      "index": 14,
+      "start": 384.3333333333333,
+      "duration": 26.666666666666668,
+      "speech_end": 410.4313333333333
+    }
+  ],
+  "slug": "vorlesung-2-video-01",
+  "build_signature": "56dd49f09e14fa7545b44cff0b3a87ffad1933f54f835be9c76f067dd47deaf3"
+}

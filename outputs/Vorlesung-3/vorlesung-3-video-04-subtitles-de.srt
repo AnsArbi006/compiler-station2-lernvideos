@@ -1,0 +1,408 @@
+1
+00:00:03,354 --> 00:00:08,642
+Eine Grammatik beschreibt, aus welchen Teilen
+gültige Eingaben zusammengesetzt
+
+2
+00:00:08,667 --> 00:00:14,108
+sein dürfen. Heute bauen wir eine Grammatik für
+die gewohnte Schreibweise
+
+3
+00:00:14,133 --> 00:00:16,536
+mit Operatoren zwischen den Zahlen.
+
+4
+00:00:17,353 --> 00:00:22,478
+Unser Ziel ist ganz konkret: Eins plus zwei mal
+drei soll einen Baum
+
+5
+00:00:22,503 --> 00:00:25,870
+ergeben, in dem zwei mal drei zusammengehört.
+
+6
+00:00:26,688 --> 00:00:30,177
+Dafür verteilen wir Aufgaben auf drei Stufen.
+
+7
+00:00:31,938 --> 00:00:34,395
+Expr ist kurz für Ausdruck.
+
+8
+00:00:35,216 --> 00:00:40,368
+Term nennen wir hier eine Teilrechnung, die
+Multiplikation und Division
+
+9
+00:00:40,393 --> 00:00:45,907
+zusammenhält. Atom ist der kleinste Baustein
+dieser Einteilung:
+
+10
+00:00:46,113 --> 00:00:47,701
+zum Beispiel eine Zahl.
+
+11
+00:00:48,532 --> 00:00:51,722
+Die Namen allein erzeugen noch keine Bedeutung.
+
+12
+00:00:52,553 --> 00:00:57,130
+Entscheidend ist, welche Regel welche andere
+Regel aufruft.
+
+13
+00:00:57,947 --> 00:01:02,035
+Expr verwendet term, und term verwendet atom.
+
+14
+00:01:03,771 --> 00:01:06,119
+Hier steht die gesamte Grammatik.
+
+15
+00:01:06,941 --> 00:01:09,683
+Lies sie zunächst von oben nach unten.
+
+16
+00:01:10,514 --> 00:01:15,444
+Ein Programm enthält einen Ausdruck und danach
+das Eingabeende.
+
+17
+00:01:16,262 --> 00:01:19,520
+Ein Ausdruck enthält mindestens einen term.
+
+18
+00:01:20,351 --> 00:01:23,067
+Ein term enthält mindestens ein atom.
+
+19
+00:01:23,898 --> 00:01:29,212
+Ein atom kann eine Zahl, ein Minus vor einem
+atom oder eine geklammerte
+
+20
+00:01:29,237 --> 00:01:31,083
+vollständige Rechnung sein.
+
+21
+00:01:32,854 --> 00:01:35,474
+Betrachten wir nur die expr-Regel.
+
+22
+00:01:36,310 --> 00:01:38,631
+Zuerst brauchen wir einen term.
+
+23
+00:01:39,462 --> 00:01:43,305
+Danach darf eine Gruppe beliebig oft wiederholt
+werden.
+
+24
+00:01:44,136 --> 00:01:49,269
+Jede solche Gruppe besteht aus Plus oder Minus
+und einem weiteren term.
+
+25
+00:01:50,101 --> 00:01:54,745
+Das Sternchen außerhalb der Anführungszeichen
+bedeutet hier Wiederholung.
+
+26
+00:01:55,562 --> 00:02:00,972
+Es ist kein Multiplikationszeichen aus unserem
+Eingabetext, sondern ein
+
+27
+00:02:00,997 --> 00:02:03,590
+Zeichen unserer Grammatikbeschreibung.
+
+28
+00:02:05,354 --> 00:02:09,170
+Jetzt zerlegen wir eins plus zwei mal drei
+minus vier.
+
+29
+00:02:10,005 --> 00:02:15,470
+Die expr-Stufe sieht drei ganze terms: zuerst
+eins, danach zwei
+
+30
+00:02:15,495 --> 00:02:17,503
+mal drei und schließlich vier.
+
+31
+00:02:18,334 --> 00:02:21,919
+Sie zerlegt die mittlere Multiplikation nicht
+selbst.
+
+32
+00:02:22,736 --> 00:02:25,519
+Diese Aufgabe gehört zur term-Stufe.
+
+33
+00:02:26,337 --> 00:02:30,768
+So bleibt die Multiplikation als ein
+gemeinsamer Operand der Addition
+
+34
+00:02:30,793 --> 00:02:31,552
+zusammen.
+
+35
+00:02:33,313 --> 00:02:38,242
+Ein rekursiv absteigender Parser kann diese
+Stufen als Methoden umsetzen.
+
+36
+00:02:39,064 --> 00:02:42,309
+ParseExpr fragt zunächst parseTerm.
+
+37
+00:02:43,140 --> 00:02:48,210
+ParseTerm fragt parseAtom. Für die erste Eins
+liefert
+
+38
+00:02:48,235 --> 00:02:53,736
+parseAtom einen Zahlenknoten. Weil als Nächstes
+Plus kommt,
+
+39
+00:02:53,793 --> 00:02:55,652
+ist dieser term fertig.
+
+40
+00:02:56,483 --> 00:03:01,562
+Die Kontrolle geht zurück zur expr-Stufe, die
+das Plus behandeln darf.
+
+41
+00:03:03,313 --> 00:03:08,569
+Nach dem Plus fordert parseExpr einen weiteren
+vollständigen term an.
+
+42
+00:03:09,390 --> 00:03:11,644
+Dieser beginnt mit der Zwei.
+
+43
+00:03:12,475 --> 00:03:16,983
+Nun folgt ein Sternchen, also bleibt parseTerm
+zuständig.
+
+44
+00:03:17,801 --> 00:03:21,358
+Es liest die Drei und baut einen MulExpr-
+Knoten.
+
+45
+00:03:22,176 --> 00:03:25,665
+Erst beim folgenden Minus endet dieser term.
+
+46
+00:03:26,496 --> 00:03:31,580
+ParseExpr erhält die gesamte Multiplikation als
+einen einzigen rechten
+
+47
+00:03:31,605 --> 00:03:32,581
+Operanden.
+
+48
+00:03:34,313 --> 00:03:39,704
+Die Wiederholung liefert zunächst eine Folge
+von Operanden und Operatoren.
+
+49
+00:03:40,540 --> 00:03:45,252
+Für einen binären AST müssen wir daraus
+ausdrücklich einen Baum bauen.
+
+50
+00:03:46,083 --> 00:03:50,130
+Wir speichern den ersten term als bisheriges
+Ergebnis.
+
+51
+00:03:50,947 --> 00:03:56,067
+Beim Plus bauen wir AddExpr aus diesem Ergebnis
+und dem nächsten term.
+
+52
+00:03:56,899 --> 00:04:02,467
+Beim Minus wird dieser bisherige Baum das linke
+Kind eines neuen SubExpr.
+
+53
+00:04:04,229 --> 00:04:08,113
+Den fertigen Baum führt anschließend der
+Interpreter aus.
+
+54
+00:04:08,935 --> 00:04:12,329
+Zuerst liefert zwei mal drei den Wert sechs.
+
+55
+00:04:13,147 --> 00:04:16,691
+Die Addition von eins und sechs ergibt sieben.
+
+56
+00:04:17,522 --> 00:04:22,098
+Danach folgt die äußere Subtraktion von vier
+und ergibt drei.
+
+57
+00:04:22,929 --> 00:04:28,063
+Die Links-Faltung und die Grammatikstufen
+erfüllen unterschiedliche Aufgaben:
+
+58
+00:04:28,269 --> 00:04:32,972
+Die Stufen regeln den Vorrang, die Faltung die
+Gruppierung innerhalb einer
+
+59
+00:04:32,997 --> 00:04:33,729
+Stufe.
+
+60
+00:04:35,479 --> 00:04:40,332
+Wenn parseAtom eine öffnende Klammer sieht,
+darf innen wieder eine ganze
+
+61
+00:04:40,357 --> 00:04:45,128
+Rechnung stehen. Deshalb ruft es parseExpr auf.
+
+62
+00:04:45,946 --> 00:04:48,715
+Danach erwartet es die schließende Klammer.
+
+63
+00:04:49,546 --> 00:04:52,968
+Als Ergebnis reicht es den inneren AST weiter.
+
+64
+00:04:53,799 --> 00:04:58,706
+Ein eigener Klammerknoten ist dafür nicht
+nötig: Die gewünschte Gruppierung
+
+65
+00:04:58,731 --> 00:05:01,582
+steckt schon in der Form des inneren Baums.
+
+66
+00:05:03,354 --> 00:05:07,931
+Beim unären Minus ruft parseAtom wieder
+parseAtom auf.
+
+67
+00:05:08,766 --> 00:05:14,063
+Dadurch umfasst das Vorzeichen genau den
+folgenden eng gebundenen Baustein.
+
+68
+00:05:14,894 --> 00:05:19,457
+Bei minus eins plus zwei entsteht zunächst null
+minus eins.
+
+69
+00:05:20,274 --> 00:05:24,117
+Das Plus bleibt für die äußere expr-Stufe
+übrig.
+
+70
+00:05:24,935 --> 00:05:29,896
+Würden wir stattdessen nach dem Minus parseExpr
+aufrufen, könnte
+
+71
+00:05:29,921 --> 00:05:32,935
+versehentlich die ganze Summe negiert werden.
+
+72
+00:05:34,688 --> 00:05:39,699
+Wende dieselbe Idee auf acht geteilt durch vier
+geteilt durch zwei an.
+
+73
+00:05:40,521 --> 00:05:46,089
+Alle drei Zahlen gehören zu einem term, weil
+nur Divisionen dazwischenstehen.
+
+74
+00:05:46,920 --> 00:05:49,567
+Der Baum wird von links aufgebaut.
+
+75
+00:05:50,385 --> 00:05:54,336
+Welche beiden Werte verbindet der erste
+Divisionsknoten?
+
+76
+00:05:55,168 --> 00:05:59,649
+Und was wird danach zum linken Kind des zweiten
+Divisionsknotens?
+
+77
+00:06:06,396 --> 00:06:10,130
+Der erste Divisionsknoten verbindet acht und
+vier.
+
+78
+00:06:10,966 --> 00:06:15,085
+Dieser ganze Knoten wird anschließend das linke
+Kind des zweiten
+
+79
+00:06:15,110 --> 00:06:19,251
+Divisionsknotens. Rechts kommt die Zwei dazu.
+
+80
+00:06:20,082 --> 00:06:24,867
+Beim Auswerten rechnen wir deshalb acht durch
+vier gleich zwei und danach zwei
+
+81
+00:06:24,892 --> 00:06:26,439
+durch zwei gleich eins.
+
+82
+00:06:27,270 --> 00:06:32,567
+Eine flache Folge wurde so in einen eindeutig
+gruppierten Baum umgewandelt.
+
+83
+00:06:34,354 --> 00:06:39,723
+Eine letzte Kleinigkeit verhindert versteckte
+Reste: Unsere Startregel endet
+
+84
+00:06:39,748 --> 00:06:45,027
+mit EOF. Nach einem vollständigen Ausdruck
+dürfen also keine
+
+85
+00:06:45,052 --> 00:06:47,780
+weiteren normalen Tokens übrig bleiben.
+
+86
+00:06:48,611 --> 00:06:53,867
+Die Eingabe eins plus zwei, gefolgt von einer
+zusätzlichen Drei,
+
+87
+00:06:54,046 --> 00:06:59,347
+muss beanstandet werden. Damit haben wir eine
+klare Struktur für
+
+88
+00:06:59,372 --> 00:07:04,741
+einen handgeschriebenen Parser. Dieselben
+Regeln können wir anschließend
+
+89
+00:07:04,766 --> 00:07:05,756
+ANTLR geben.
