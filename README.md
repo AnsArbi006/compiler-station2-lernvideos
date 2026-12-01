@@ -36,3 +36,5 @@ Der Videokopf zeigt Anzahl und Laufzeit der ausgewählten Vorlesung (6 / 8 / 9 V
 Die sechs vertiefenden Klausurfilme folgen dem Weg vom Quelltext bis zur Auswertung. Jeder Film hat eine eigene Adresse (z. B. `klausur/?film=4`), zuschaltbare deutsche Untertitel, Aufgabensprünge, begründete Lösungen und einen MP4-Download. Filme 5 und 6 behandeln ANTLR und eine Probeprüfung entlang von Blatt 3 und 4. Das [Praxisprojekt](klausur/praxis/) ergänzt die Videos um ausführbare Aufgaben.
 
 Das Klausurtraining führt einen **eigenen lokalen Filmstand**. Jedes der sechs Häkchen zählt gleich viel. Das Wiedergabeende setzt das Häkchen automatisch. Der Export der ursprünglichen Station-2-Videothek umfasst deren 23 Videos und Übungsstand.
+
+Der [Abschlusstest](klausur/abschlusstest/index.html) enthält 15 Fragen zu allen sechs Filmen. Nach jeder Abgabe erklärt er den Lösungsweg. Die Auswertung nennt die Punktzahl und verlinkt für jede Aufgabe den passenden Film. Angefangene Versuche lassen sich im selben Browser fortsetzen.

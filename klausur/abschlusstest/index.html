@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Abschlusstest · Klausurtraining Compilerbau</title>
+  <link rel="stylesheet" href="../kurs.css">
+  <link rel="stylesheet" href="test.css">
+  <script defer src="fragen.js"></script>
+  <script defer src="test.js"></script>
+</head>
+<body>
+  <main class="exam-shell">
+    <a class="back" href="../index.html">← Zum Klausurtraining</a>
+    <div class="test-heading">
+      <p class="course-label">Compilerbau · Station 2</p>
+      <h1>Abschlusstest</h1>
+    </div>
+    <noscript>Bitte aktiviere JavaScript, um die 15 Fragen zu beantworten und deine Auswertung zu sehen.</noscript>
+    <div id="test-view" hidden>
+      <div class="test-progress">
+        <div class="progress-row"><strong id="step"></strong><span id="percent"></span></div>
+        <progress id="progress" max="15" value="0" aria-label="Beantwortete Fragen"></progress>
+      </div>
+      <section id="question" aria-labelledby="question-title">
+        <p class="topic" id="topic"></p>
+        <h2 tabindex="-1" id="question-title"></h2>
+        <pre id="code" hidden><code></code></pre>
+        <form id="form">
+          <fieldset id="choices" aria-labelledby="question-title"></fieldset>
+          <button type="submit" class="primary" id="check" disabled>Antwort prüfen</button>
+        </form>
+        <section id="feedback" aria-labelledby="verdict" hidden>
+          <h3 id="verdict" tabindex="-1"></h3>
+          <p id="reason"></p>
+          <div id="correction" hidden><strong>Richtige Antwort</strong><p id="right-answer"></p><p id="solution"></p></div>
+          <p class="takeaway"><strong>Merksatz</strong> <span id="takeaway"></span></p>
+        </section>
+        <button type="button" class="primary" id="next" hidden>Weiter zur nächsten Frage →</button>
+      </section>
+      <section id="result" aria-labelledby="result-title" hidden>
+        <p class="topic">Deine Auswertung</p>
+        <h2 id="result-title" tabindex="-1"></h2>
+        <p id="result-message"></p>
+        <ol id="review"></ol>
+        <button type="button" class="primary" id="restart">Test nochmal machen</button>
+      </section>
+      <p id="storage-note" role="status" hidden>Dein Browser kann diesen Versuch nur so lange behalten, wie diese Seite geöffnet ist.</p>
+    </div>
+  </main>
+</body>
+</html>
